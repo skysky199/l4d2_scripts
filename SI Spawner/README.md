@@ -18,9 +18,9 @@
 Use "z_spawn" to spawn SIs (sepcial infecteds) based on time/distance instead of spawning by director, or mix them together. (Optional)
 Effective in campaign type modes only.
 
-※Optional: Requires Sourcemod
-Includes a simple menu. Unpack the .vpk and compile the .sp file yourself.
-You can customize the menu contents in `\sourcemod\data\si_spawner_menu.cfg`, and the menu text in `\sourcemod\translations\si spawner.phrases.txt`.
+※Optional: Requires Sourcemod  
+Includes a simple menu. Unpack the .vpk and compile the .sp file yourself.  
+You can customize the menu contents in `\sourcemod\data\si_spawner_menu.cfg`, and the menu text in `\sourcemod\translations\si spawner.phrases.txt`.  
 
 ### Setting file
 
@@ -87,11 +87,11 @@ Translation phrases can be customized (like SourceMod), file is located at `\ems
 All valid **API language code** can be found at
 https://partner.steamgames.com/doc/store/localization/languages
 
-Color Codes:
-Beige (default color) = `"\x01"` = `"{default}"`
-Bright green = `"\x03"` = `"{lightgreen}"`
-Orange = `"\x04"` = `"{orange}"`
-Olive green = `"\x05"` = `"{olive}"`
+Color Codes:  
+Beige (default color) = `"\x01"` = `"{default}"`  
+Bright green = `"\x03"` = `"{lightgreen}"`  
+Orange = `"\x04"` = `"{orange}"`  
+Olive green = `"\x05"` = `"{olive}"`  
 
 ---
 
@@ -107,14 +107,14 @@ Olive green = `"\x05"` = `"{olive}"`
 使用 "z_spawn" 基於時間/距離生成特感而非讓導演決定生成 或者混在一起 (可選)
 僅於戰役類模式生效
 
-※選擇性 需有Sourcemod
-內附簡易菜單 自行拆包 .vpk 並編譯 .sp 檔
-可於 `\sourcemod\data\si_spawner_menu.cfg` 自行調整菜單內容
-於 `\sourcemod\translations\si spawner.phrases.txt` 調整菜單文字
+※選擇性 需有Sourcemod  
+內附簡易菜單 自行拆包 .vpk 並編譯 .sp 檔  
+可於 `\sourcemod\data\si_spawner_menu.cfg` 自行調整菜單內容  
+於 `\sourcemod\translations\si spawner.phrases.txt` 調整菜單文字  
 
 ### 設定檔
 
-Setting file path:
+路徑:
 - `\ems\si spawner\option.tbl`
 - `\ems\si spawner\settings.tbl`
 - `\ems\si spawner\maps\(map name).tbl`
@@ -177,7 +177,8 @@ Setting file path:
 所有可用的**API 語言碼**可在下面的網址找到
 https://partner.steamgames.com/doc/store/localization/languages
 
-顏色代碼:
-Beige (default color) = `"\x01"` = `"{default}"`
-Bright green = `"\x03"` = `"{lightgreen}"`
-Orange = `"\x04
+顏色代碼:  
+Beige (default color) = `"\x01"` = `"{default}"`  
+Bright green = `"\x03"` = `"{lightgreen}"`  
+Orange = `"\x04"` = `"{orange}"`  
+Olive green = `"\x05"` = `"{olive}"`  
