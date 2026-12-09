@@ -12,6 +12,10 @@
 
 Change using duration of medkits, defibrillators, upgrade ammo packs and reviving incapped survivors.
 
+### Requirements
+
+- [Lib Collections](https://steamcommunity.com/workshop/filedetails/?id=3426183287) (`steam://url/CommunityFilePage/3426183287`)
+
 ### Enable conditions
 
 1. In safe (start) area.
@@ -35,6 +39,10 @@ Path: `\ems\fastactions\settings.tbl`
 ## 中文
 
 > 僅於區域/專用伺服器生效
+
+### 需求
+
+- [Lib Collections](https://steamcommunity.com/workshop/filedetails/?id=3426183287) (`steam://url/CommunityFilePage/3426183287`)
 
 變更醫療包/電擊器/彈藥包/拉人的執行時間
 
