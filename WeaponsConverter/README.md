@@ -42,9 +42,14 @@ Paths:
 Can be `""` (represents delete), code name or `rng_(code name)`.<br>※The difference between having or not having `rng_` is shown in the two images above.
 
 Examples:
-
-| :--- |
-| weapon_smg = "weapon_pipe_bomb"<br>weapon_smg_silenced = "weapon_gascan"<br>weapon_grenade_launcher = "tier2_any"<br>electric_guitar = "any_upgrade"<br>weapon_first_aid_kit = ""<br>weapon_gascan = "rng_any_item"<br>|
+```
+weapon_smg = "weapon_pipe_bomb"
+weapon_smg_silenced = "weapon_gascan"
+weapon_grenade_launcher = "tier2_any"
+electric_guitar = "any_upgrade"
+weapon_first_aid_kit = ""
+weapon_gascan = "rng_any_item"
+```
 
 #### `codenames.tbl`
 
@@ -55,15 +60,30 @@ Examples:
 
 Example:
 Set following code name in codenames.tbl.
-| :--- |
-|{<br>NoPipe =<br>[<br>	"weapon_vomitjar"<br>	"weapon_molotov"<br>]<br>}<br>|
+```
+{
+    NoPipe =
+    [
+        "weapon_vomitjar"
+        "weapon_molotov"
+    ]
+}
+```
 
 Set the convert.tbl like this
-| :--- | ...<br>	weapon_pipe_bomb = "NoPipe"<br>...<br>|
+```
+...
+	weapon_pipe_bomb = "NoPipe"
+...
+```
 
 or
 
-| :--- | ...<br>	weapon_pipe_bomb = "rng_NoPipe"<br>...<br>|
+```
+...
+	weapon_pipe_bomb = "rng_NoPipe"
+...
+```
 
 This converts pipe bombs to molotovs or vomit jars randomly.
 
@@ -105,9 +125,14 @@ This converts pipe bombs to molotovs or vomit jars randomly.
 可以是 `""`（代表刪除）、代號，或是 `rng_代號`。<br>※有無 `rng_` 的差別看上面 2 圖。
 
 範例：
-
-| :--- |
-| weapon_smg = "weapon_pipe_bomb"<br>weapon_smg_silenced = "weapon_gascan"<br>weapon_grenade_launcher = "tier2_any"<br>electric_guitar = "any_upgrade"<br>weapon_first_aid_kit = ""<br>weapon_gascan = "rng_any_item"<br>|
+```
+weapon_smg = "weapon_pipe_bomb"
+weapon_smg_silenced = "weapon_gascan"
+weapon_grenade_launcher = "tier2_any"
+electric_guitar = "any_upgrade"
+weapon_first_aid_kit = ""
+weapon_gascan = "rng_any_item"
+```
 
 #### `codenames.tbl`
 
@@ -118,14 +143,30 @@ This converts pipe bombs to molotovs or vomit jars randomly.
 
 範例:
 在 codenames.tbl 設定以下:
-| :--- |
-|{<br>NoPipe =<br>[<br>	"weapon_vomitjar"<br>	"weapon_molotov"<br>]<br>}<br>|
+```
+{
+    NoPipe =
+    [
+        "weapon_vomitjar"
+        "weapon_molotov"
+    ]
+}
+```
 
 然後在 convert.tbl 設定以下
-| :--- | ...<br>	weapon_pipe_bomb = "NoPipe"<br>...<br>|
+```
+...
+	weapon_pipe_bomb = "NoPipe"
+...
+```
+
 
 或
 
-| :--- | ...<br>	weapon_pipe_bomb = "rng_NoPipe"<br>...<br>|
+```
+...
+	weapon_pipe_bomb = "rng_NoPipe"
+...
+```
 
 這會將土製炸彈隨機轉換為汽油彈或膽汁罐
