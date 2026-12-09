@@ -1,0 +1,98 @@
+//
+// 1st big waterfall
+//
+"water.fall"
+{
+	"dsp"	"1"
+
+	// underlying area "tone"
+	"playlooping"
+	{
+		"volume"	"1"
+		"pitch"		"100"
+		"wave"		"ambient/water/waterfountain_loop.wav"
+	}
+	"playlooping"
+	{
+		"volume"	"0.6"
+		"pitch"		"100"
+		"wave"		"ambient/Ambience/crucial_Urban_Rooftop_AmbLoop01.wav"
+	}
+	"playsoundscape"
+	{
+		"name"		"urban.util_metalslams 2"
+		"volume"	".6"
+	}
+	"playsoundscape"
+	{
+		"name"		"urban.util_metalslams"
+		"volume"	".5"
+	}
+}
+
+
+//
+// Long tunnel after elevator bottom
+//
+"curved.tunnel"
+{
+	"dsp"	"1"
+
+	// underlying area "tone"
+	"playlooping"
+	{
+		"volume"	"0.9"
+		"pitch"		"100"
+		"wave"		"ambient/atmosphere/tone_alley.wav"
+	}
+	"playlooping"
+	{
+		"volume"	"0.6"
+		"pitch"		"100"
+		"wave"		"ambient/Ambience/crucial_Urban_Rooftop_AmbLoop01.wav"
+	}
+	"playsoundscape"
+	{
+		"name"		"urban.util_metalslams 2"
+		"volume"	".69"
+	}
+	"playsoundscape"
+	{
+		"name"		"urban.util_metalslams"
+		"volume"	".5"
+	}
+
+
+	// wind gusts
+	"playrandom"
+	{
+		"time"		"15,21"
+		"volume"	"0.3"
+		"pitch"		"90,110"
+
+		"rndwave"
+		{
+			"wave"	"ambient/wind/wind_snippet1.wav"
+			"wave"	"ambient/wind/wind_snippet2.wav"
+			"wave"	"ambient/wind/wind_snippet3.wav"
+		}
+	}
+
+	// creatures
+	"playrandom"
+	{
+		"time"		"5,20"
+		"volume"	".2,.4"
+		"pitch"		"90,100"
+
+		"rndwave"
+		{
+			"wave"	"ambient/creatures/flies1.wav"
+			"wave"	"ambient/creatures/flies2.wav"
+			"wave"	"ambient/creatures/flies3.wav"
+			"wave"	"ambient/creatures/rats1.wav"
+			"wave"	"ambient/creatures/rats2.wav"
+			"wave"	"ambient/creatures/rats3.wav"
+		}
+	}
+}

@@ -1,0 +1,15 @@
+// The addoninfo.txt file is a metadata file that is required by all Source Engine Add-ons.
+
+"AddonInfo"
+{
+     addonSteamAppID         550
+     addontitle              "2019 (Anniversary Edition)"
+     addonversion	     	 4.2
+     addontagline            "The future is now, and it's not pretty."
+     addonauthor             "DasMaddi/Mckelio23"
+     addonSteamGroupName     ""
+     addonauthorSteamID      "DasMaddi"
+     addonContent_Campaign   1
+     addonURL0               "https://www.gamemaps.com/details/2599"
+     addonDescription        "The future is now, and it's not pretty. Newly remastered for an improved campaign experience."
+}

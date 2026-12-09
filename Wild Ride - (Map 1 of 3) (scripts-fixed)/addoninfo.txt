@@ -1,0 +1,28 @@
+"AddonInfo"
+{
+     addonSteamAppID         550                    					// 500 is the app ID for Left 4 Dead, 550 for Left 4 Dead 2
+     addontitle              "Wild Ride V3"            					// Add-on title that shows up in Add-ons list. ~20 chars max
+     addonversion	         "3"                    					// Add-on version.
+     addontagline            "The long weekend just got longer."	  	 // Add-on tagline or wrap-up- a short description. ~100 chars max
+     addonauthor             "Chatyak"             		// Name/alias of the author
+     addonSteamGroupName     "backdatyakup"   		// (Optional) Steam group. We use this to construct a URL to the group page.
+     addonauthorSteamID      "STEAM_0:1:23336276"    // (Optional) Steam ID of author. We use this to construct a URL to the author's page.
+     addonDescription        "The long weekend just got longer. A late night out almost left them for dead... almost."
+     addonURL0               "https://steamcommunity.com/workshop/filedetails/?id=1607313394" // An html home page for the add-on that includes a download link.
+     addonContent_Campaign 1                            // This addon provides muliple connected maps with a finale
+	addonContent_Versus 1
+     addonContent_Music    1
+     addonContent_Script   1
+     addonContent_Skin     1
+     addonContent_Sound    1
+     addonContent_prop 1 
+
+
+     addonContent_CommonInfected 0
+     addonContent_Survivor 0
+     addonContent_Weapon      1 
+     addonContent_WeaponModel 1
+     addonContent_BackgroundMovie 0
+     addonContent_BossInfected 0
+     addonContent_Spray    0
+}

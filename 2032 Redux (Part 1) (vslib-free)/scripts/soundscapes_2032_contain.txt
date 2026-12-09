@@ -1,0 +1,198 @@
+//2032 SOUNDSCAPES
+//UPDATED FEB 4 2016
+
+"2032.water" //NEW GAMEPLAY AREA
+{
+	"dsp" "1"
+
+	// underlying area "tone"
+	"playlooping"
+	{
+		"volume"	"0.8"
+		"pitch"		"100"
+		"wave"		"2032/update/flooded_amb_2.wav"
+	}
+	"playlooping"
+	{
+		"volume"	"0.35"
+		"pitch"		"100"
+		"wave"		"ambient/atmosphere/sewer_air1.wav"
+	}
+	"playlooping"
+	{
+		"volume"	".4"
+		"pitch"		"100"
+		"wave"		"ambient/Ambience/crucial_drainage_WaterLaps_loop.wav"
+	}
+	"playlooping"
+	{
+		"volume"	".6"
+		"pitch"		"110"
+		"wave"		"ambient/Ambience/crucial_Underground_Wet_Loop.wav"
+	}
+	"playlooping"
+	{
+		"volume"	"0.9"
+		"pitch"		"100"
+		"wave"		"2032/update/water_spack_loop.wav"
+	}
+	// drips
+	"playrandom"
+	{
+		"time"		"1,9"
+		"volume"	"0.7"
+		"pitch"		"90,110"
+		"position"	"random"
+
+		"rndwave"
+		{
+			"wave"	"ambient/water/distant_drip1.wav"
+			"wave"	"ambient/water/distant_drip2.wav"
+			"wave"	"ambient/water/distant_drip3.wav"
+			"wave"	"ambient/water/distant_drip4.wav"
+		}
+	}
+	// ambient fx
+	"playrandom"
+	{
+		"time"		"6,12"
+		"volume"	"0.5,.5"
+		"pitch"		"40,110"
+		"position"	"random"
+
+		"rndwave"
+		{
+			"wave"	"ambient/Random_Amb_SFX/MetalScrapeVerb01.wav"
+			"wave"	"ambient/Random_Amb_SFX/MetalScrapeVerb02.wav"
+			"wave"	"ambient/Random_Amb_SFX/MetalScrapeVerb03.wav"
+			"wave"	"ambient/Random_Amb_SFX/MetalScrapeVerb04.wav"
+		}
+	}
+}
+
+"2032.distantwater" //NEW GAMEPLAY AREA
+{
+	"dsp" "1"
+
+	// underlying area "tone"
+	"playlooping"
+	{
+		"volume"	"0.15"
+		"pitch"		"100"
+		"wave"		"ambient/atmosphere/sewer_air1.wav"
+	}
+	"playlooping"
+	{
+		"volume"	".2"
+		"pitch"		"100"
+		"wave"		"ambient/Ambience/crucial_drainage_WaterLaps_loop.wav"
+	}
+	"playlooping"
+	{
+		"volume"	".5"
+		"pitch"		"110"
+		"wave"		"ambient/Ambience/crucial_Underground_Wet_Loop.wav"
+	}
+	"playlooping"
+	{
+		"volume"	"0.3"
+		"pitch"		"100"
+		"wave"		"2032/update/water_spack_loop.wav"
+	}
+	// ambient fx
+	"playrandom"
+	{
+		"time"		"6,12"
+		"volume"	"0.2,0.2"
+		"pitch"		"40,110"
+		"position"	"random"
+
+		"rndwave"
+		{
+			"wave"	"ambient/Random_Amb_SFX/MetalScrapeVerb01.wav"
+			"wave"	"ambient/Random_Amb_SFX/MetalScrapeVerb02.wav"
+			"wave"	"ambient/Random_Amb_SFX/MetalScrapeVerb03.wav"
+			"wave"	"ambient/Random_Amb_SFX/MetalScrapeVerb04.wav"
+		}
+	}
+}
+
+"2032.machinery" //should only be used in the generator room
+{
+	"dsp"	"1"
+	"playlooping"
+	{
+		"volume"	"1.0"
+		"pitch"		"100"
+
+		"position"	"0"
+
+		"wave"	"2032/amb/amb_distantmachinery.wav"
+	}
+	"playlooping"
+	{
+		"volume"	"1.0"
+		"pitch"		"100"
+
+		"wave"	"2032/amb/amb_deepdrone.wav"
+	}
+}
+"2032.lowhorror" //used in security station during power failure
+{
+	"dsp"	"1"
+	"playlooping"
+	{
+		"volume"	"1.0"
+		"pitch"		"100"
+
+		"wave"	"2032/amb/amb_lowhorror.wav"
+	}
+	"playlooping"
+	{
+		"volume"	"0.4"
+		"pitch"		"100"
+
+		"wave"	"2032/amb/amb_movingair.wav"
+	}
+}
+"2032.deeploop"
+{
+	"dsp"	"1"
+	"playlooping"
+	{
+		"volume"	"1.0"
+		"pitch"		"100"
+
+		"wave"	"2032/amb/amb_deeploop.wav"
+	}
+}
+"2032.movingair" //location generic
+{
+	"dsp"	"1"
+	"playlooping"
+	{
+		"volume"	"1.0"
+		"pitch"		"100"
+
+		"wave"	"2032/amb/amb_movingair.wav"
+	}
+}
+
+"2032.cityair" //used for san marino city section
+{
+	"dsp"	"1"
+	"playlooping"
+	{
+		"volume"	"1.0"
+		"pitch"		"100"
+
+		"wave"	"2032/amb/amb_city_wind.wav"
+	}
+	"playlooping"
+	{
+		"volume"	"0.2"
+		"pitch"		"100"
+
+		"wave"	"2032/amb/amb_toxic_cloud.wav"
+	}
+}

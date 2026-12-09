@@ -1,0 +1,58 @@
+"Event.Tank"
+{
+	"channel"		"CHAN_STATIC"
+	"volume"		"1.0"
+	"soundlevel"	"SNDLVL_NONE"
+	"wave"			"@#sound/2019_dlc1/new_assets/music/boss_tank.wav"
+	
+	GameData
+	{
+		"MusicTrack"            "tank"
+		"MusicPriority"			"CRITICAL"
+	}
+}
+// tank midpoint
+// half way through the finale a tank shows up
+"Event.TankMidpoint"
+{
+	"channel"		"CHAN_STATIC"
+	"volume"		"1.0"
+	"soundlevel"	"SNDLVL_NONE"
+	"wave"			"@#sound/2019_dlc1/new_assets/music/boss_tank.wav"
+	
+	GameData
+	{
+		"MusicTrack"            "tank"
+		"MusicPriority"			"HIGH"
+	}
+}
+
+// tank brothers
+// Before the final zombie battle 2 tanks show up
+"Event.TankBrothers"
+{
+	"channel"		"CHAN_STATIC"
+	"volume"		"1.0"
+	"soundlevel"	"SNDLVL_NONE"
+	"wave"			"@#sound/2019_dlc1/new_assets/music/boss_tank.wav"
+	
+	GameData
+	{
+		"MusicTrack"            "tank"
+		"MusicPriority"			"HIGH"
+	}
+}
+
+"Event.TankDead"
+{
+	"channel"		"CHAN_STATIC"
+	"volume"		"1.0"
+	"soundlevel"	"SNDLVL_NONE"
+
+	"wave"			"common/null.wav"
+
+	GameData
+	{
+		"MusicTrack"            "tank"
+	}
+}

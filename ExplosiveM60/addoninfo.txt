@@ -1,0 +1,11 @@
+"AddonInfo"
+{
+     addonSteamAppID          550
+     addontitle               "Explosive M60"
+     addonversion	          1
+     addonContent_Campaign    0
+	 addonContent_Script      1
+	 addonauthor              "Everice"
+     addonauthorSteamID       "blazeraptors"
+     addonDescription         "World War Starts here"
+}

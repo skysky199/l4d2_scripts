@@ -1,0 +1,271 @@
+//
+// Rain Inside Big Room With Fan
+//
+"rain.insidebigroomwithfan"
+{
+	"dsp"	"1"
+
+	// underlying area "tone"
+	"playlooping"
+	{
+		"volume"	"0.4"
+		"pitch"		"89"
+		"wave"		"ambient/atmosphere/elev_shaft1.wav"
+	}
+	"playlooping"
+	{
+		"volume"	"0.4"
+		"pitch"		"100"
+		"wave"		"ambient/Ambience/crucial_BigWarehouseAmb_loop.wav"
+	}
+	"playlooping"
+	{
+		"position"	"1"
+		"volume"	"0.9"
+		"pitch"		"100"
+		"wave"		"ambient/ambience/rainscapes/metal_rainverb_med_loop.wav"
+	}
+	"playlooping"
+	{
+		"position"	"2"
+		"volume"	"0.9"
+		"pitch"		"100"
+		"wave"		"ambient/ambience/rainscapes/crucial_waterrain_light_loop.wav"
+	}
+	"playlooping"
+	{
+		"position"	"3"
+		"volume"	"0.9"
+		"pitch"		"100"
+		"wave"		"ambient/spacial_loops/water_pour_loop.wav"
+	}
+	"playlooping"
+	{
+		"position"	"4"
+		"volume"	"0.9"
+		"pitch"		"100"
+		"wave"		"ambient/spacial_loops/plumbing_run_loop.wav"
+	}
+	"playlooping"
+	{
+		"position"	"6"
+		"volume"	"0.9"
+		"pitch"		"100"
+		"wave"		"ambient/spacial_loops/water_pour_loop.wav"
+	}
+	"playlooping"
+	{
+		"position"	"7"
+		"volume"	"0.5"
+		"pitch"		"100"
+		"wave"		"vehicles/diesel_loop2.wav"
+	}
+	"playlooping"
+	{
+		"volume"	"0.4"
+		"pitch"		"100"
+		"wave"		")ambient/Ambience/Urban_Rooftop_AmbLoop02.wav"
+	}
+	"playrandom"
+	{
+		"time"		"7,17"
+		"volume"	".08,1"
+		"pitch"		"50,100"
+
+		"rndwave"
+		{
+			"wave"	"ambient/Random_Amb_SFX/MetalScrapeVerb01.wav"
+			"wave"	"ambient/Random_Amb_SFX/MetalScrapeVerb02.wav"
+			"wave"	"ambient/Random_Amb_SFX/MetalScrapeVerb03.wav"
+			"wave"	"ambient/Random_Amb_SFX/MetalScrapeVerb04.wav"
+			"wave"	"ambient/Random_Amb_SFX/MetalScrapeVerb05.wav"
+			"wave"	"ambient/Random_Amb_SFX/MetalScrapeVerb06.wav"
+			"wave"	"ambient/Random_Amb_SFX/MetalScrapeVerb07.wav"
+			"wave"	"ambient/Random_Amb_SFX/MetalScrapeVerb08.wav"
+			"wave"	"ambient/Random_Amb_SFX/MetalScrapeVerb09.wav"
+		}
+	}
+}
+
+
+
+"2nd.hallway"
+{
+	"dsp"	"1"
+
+	// underlying area "tone"
+
+	"playlooping"
+	{
+		"wave"		")ambient/Ambience/crucial_UnderGroundRumbleTone_loop.wav"
+		"volume" 	".7"
+	}
+	// underlying area "tone"
+
+	"playlooping"
+	{
+		"wave"		")ambient/tones/fan2_loop.wav"
+		"volume" 	"1"
+	}
+
+	// position 0 comes from a humming machine
+	"playlooping"
+	{
+		"wave"		"ambient/Spacial_Loops/TicketMachine_Loop.wav"
+		//"attenuation"	"2"
+		"pitch"		"125"
+		"volume" 	".65"
+		"position"	"0"
+	}
+
+	// position 1 comes from a humming machine
+	"playlooping"
+	{
+		"wave"		"ambient/Spacial_Loops/VendingMachineHum_Loop.wav"
+		"attenuation"	"2"
+		"pitch"		"115"
+		"volume" 	".75"
+		"position"	"1"
+	}
+	// position 2 comes from leaking pipe
+	"playlooping"
+	{
+		"position"	"2"
+		"volume"	"0.9"
+		"pitch"		"100"
+		"wave"		"ambient/spacial_loops/water_pour_loop.wav"
+	}
+	// position 3 comes from nearby generator area
+	"playlooping"
+	{
+		"wave"		"ambient/Ambience/crucial_GenRoom_stereo_loop.wav"
+		"volume" 	".5"
+		"position"	"3"
+	}
+}
+
+
+
+"hallway.plumbing"
+{
+
+	"dsp"	"1"
+	"fadetime" ".5"
+
+	"playlooping"
+	{
+		"volume"	"0.5"
+		"pitch"		"100"
+		"wave"		"(ambient/atmosphere/underground_hall_loop1.wav"
+		"position"	"random"
+	}
+	// steam and water sounds in pipe
+		"playlooping"
+	{
+		"position"	"1"
+		"volume"	"0.8"
+		"pitch"		"100"
+		"wave"		"ambient/spacial_loops/plumbing_run_loop.wav"
+	}
+}
+
+
+//
+// Catwalk
+//
+"cat.walk"
+{
+	"dsp"	"1"
+
+	// underlying area "tone"
+	"playlooping"
+	{
+		"volume"	"0.9"
+		"pitch"		"100"
+		"wave"		"ambient/atmosphere/tone_alley.wav"
+	}
+	"playlooping"
+	{
+		"volume"	"0.6"
+		"pitch"		"100"
+		"wave"		"ambient/Ambience/crucial_Urban_Rooftop_AmbLoop01.wav"
+	}
+	"playsoundscape"
+	{
+		"name"		"urban.util_metalslams 2"
+		"volume"	".69"
+	}
+	"playsoundscape"
+	{
+		"name"		"urban.util_metalslams"
+		"volume"	".5"
+	}
+
+
+	// wind gusts
+	"playrandom"
+	{
+		"time"		"15,21"
+		"volume"	"0.3"
+		"pitch"		"90,110"
+
+		"rndwave"
+		{
+			"wave"	"ambient/wind/wind_snippet1.wav"
+			"wave"	"ambient/wind/wind_snippet2.wav"
+			"wave"	"ambient/wind/wind_snippet3.wav"
+		}
+	}
+
+	// creatures
+	"playrandom"
+	{
+		"time"		"5,20"
+		"volume"	".2,.4"
+		"pitch"		"90,100"
+
+		"rndwave"
+		{
+			"wave"	"ambient/creatures/flies1.wav"
+			"wave"	"ambient/creatures/flies2.wav"
+			"wave"	"ambient/creatures/flies3.wav"
+			"wave"	"ambient/creatures/rats1.wav"
+			"wave"	"ambient/creatures/rats2.wav"
+			"wave"	"ambient/creatures/rats3.wav"
+		}
+	}
+
+	// Spooky Sounds
+	"playrandom"
+	{
+		"time"		"5,15"
+		"volume"	".5,.8"
+		"pitch"		"90,100"
+
+		"rndwave"
+		{
+			"wave"	"ambient/levels/citadel/strange_talk1.wav"
+			"wave"	"ambient/levels/citadel/strange_talk5.wav"
+			"wave"	"ambient/levels/citadel/strange_talk7.wav"
+			"wave"	"ambient/levels/citadel/strange_talk8.wav"
+			"wave"	"ambient/materials/metal4.wav"
+			"wave"	"ambient/materials/metal5.wav"
+			"wave"	"ambient/materials/metal9.wav"
+		}
+	}
+	"playrandom"
+	{
+		"time"		"6,26"
+		"volume"	"0.7,.9"
+		"pitch"		"45,105"
+
+		"rndwave"
+		{
+			"wave"	"ambient/Random_Amb_SFX/Cable_Rattle01.wav"
+			"wave"	"ambient/Random_Amb_SFX/Cable_Rattle02.wav"
+			"wave"	"ambient/Random_Amb_SFX/Cable_Rattle03.wav"
+			"wave"	"ambient/Random_Amb_SFX/Cable_Rattle04.wav"
+			"wave"	"ambient/Random_Amb_SFX/Cable_Rattle05.wav"
+		}
+	}
+}
