@@ -14,7 +14,7 @@
 
 - [Lib Collections](https://steamcommunity.com/workshop/filedetails/?id=3426183287) (`steam://url/CommunityFilePage/3426183287`)
 
-Prohibit you from taking actions if you are reviving and self healing at the same time.
+Prohibit you from taking actions if you are reviving and self healing at the same time.  
 ※Avoid the revived player getting black screen.
 
 Plugin version: [Heal Revive Exploit Bug Fix](https://forums.alliedmods.net/showthread.php?p=2521272)
@@ -37,7 +37,7 @@ Path: `\ems\prohibithealrevive\settings.txt`
 
 - [Lib Collections](https://steamcommunity.com/workshop/filedetails/?id=3426183287) (`steam://url/CommunityFilePage/3426183287`)
 
-禁止同時拉人與使用醫療包補血
+禁止同時拉人與使用醫療包補血  
 ※避免被拉的人黑畫面 然後悲劇 (特別是那個人是開區域伺服器的)
 
 插件版本: [Heal Revive Exploit Bug Fix](https://forums.alliedmods.net/showthread.php?p=2521272)
