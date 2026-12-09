@@ -10,6 +10,10 @@
 
 > Works on local/dedicated servers only.
 
+### Requirements
+
+- [Lib Collections](https://steamcommunity.com/workshop/filedetails/?id=3426183287) (`steam://url/CommunityFilePage/3426183287`)
+
 Witches will not retreat or not be triggered by going idle when:  
 1. being incapped.
 2. throwing molotov/vomit juice/pipe bomb.
@@ -32,6 +36,10 @@ When you are incapped and being attacked by a witch, health will be decreased by
 ## 中文
 
 > 僅於區域/專用伺服器生效
+
+### 需求
+
+- [Lib Collections](https://steamcommunity.com/workshop/filedetails/?id=3426183287) (`steam://url/CommunityFilePage/3426183287`)
 
 以下情況使用閒置將無法使Witch撤退或不攻擊
 1. 倒地時

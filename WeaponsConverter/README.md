@@ -10,10 +10,11 @@
 
 > Works on local/dedicated servers only.
 
+### Requirements
+
+- [Lib Collections](https://steamcommunity.com/workshop/filedetails/?id=3426183287) (`steam://url/CommunityFilePage/3426183287`)
+
 Convert weapons when round starts.
-
-### Notes
-
 * Weapons = guns/melees/grenades/backpack items/upgrade things/held items.
 * This is **not** achieved by using `AllowWeaponSpawn` and `ConvertWeaponSpawn` in `DirectionOption` table.
 * The trade-off of avoiding conflicts is that the conversion isn't 100% successful.
@@ -93,10 +94,11 @@ This converts pipe bombs to molotovs or vomit jars randomly.
 
 > 僅於區域/專用伺服器生效
 
+### 需求
+
+- [Lib Collections](https://steamcommunity.com/workshop/filedetails/?id=3426183287) (`steam://url/CommunityFilePage/3426183287`)
+
 回合開始時 轉換武器
-
-### 注意事項
-
 * 武器 = 槍/近戰/投擲物/包電/藥/升級類/可以拿的物品
 * 並非使用 `DirectionOption` table 中的 `AllowWeaponSpawn` 與 `ConvertWeaponSpawn`
 * 避免衝突的代價是沒有 100% 成功轉換

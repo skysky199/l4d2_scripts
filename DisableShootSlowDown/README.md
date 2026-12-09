@@ -10,6 +10,10 @@
 
 > Works on local/dedicated servers only.
 
+### Requirements
+
+- [Lib Collections](https://steamcommunity.com/workshop/filedetails/?id=3426183287) (`steam://url/CommunityFilePage/3426183287`)
+
 Disable slowing down SIs (special infecteds) when they are being shot.
 
 ### Setting file
@@ -25,6 +29,10 @@ Path: `\ems\disableshootslowdown\settings.txt`
 ## 中文
 
 > 僅於區域/專用伺服器生效
+
+### 需求
+
+- [Lib Collections](https://steamcommunity.com/workshop/filedetails/?id=3426183287) (`steam://url/CommunityFilePage/3426183287`)
 
 特感被射時不會減速
 
