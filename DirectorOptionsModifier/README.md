@@ -8,9 +8,9 @@
 
 ## English
 
-> Works on local/dedicated servers only.
-> If nothing unexpected happens, this won’t be updated anymore.
-> [Integrated ver.](https://steamcommunity.com/sharedfiles/filedetails/?id=3489714385) (`steam://url/CommunityFilePage/3489714385`)
+> Works on local/dedicated servers only.  
+> If nothing unexpected happens, this won’t be updated anymore.  
+> [Integrated ver.](https://steamcommunity.com/sharedfiles/filedetails/?id=3489714385) (`steam://url/CommunityFilePage/3489714385`)  
 
 ### Requirements
 
@@ -74,9 +74,9 @@ Commonly used options (maybe?):
 
 ## 中文
 
-> 僅於區域/專用伺服器生效
-> 沒意外的話 此處不再更新
-> [整合版](https://steamcommunity.com/sharedfiles/filedetails/?id=3489714385) (`steam://url/CommunityFilePage/3489714385`)
+> 僅於區域/專用伺服器生效  
+> 沒意外的話 此處不再更新  
+> [整合版](https://steamcommunity.com/sharedfiles/filedetails/?id=3489714385) (`steam://url/CommunityFilePage/3489714385`)  
 
 ### 需求
 
