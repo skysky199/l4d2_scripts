@@ -8,9 +8,9 @@
 
 ## English
 
-> Works on local/dedicated servers only.
-> If nothing unexpected happens, this won’t be updated anymore.
-> [Integrated ver.](https://steamcommunity.com/sharedfiles/filedetails/?id=3489714385) (`steam://url/CommunityFilePage/3489714385`)
+> Works on local/dedicated servers only.  
+> If nothing unexpected happens, this won’t be updated anymore.  
+> [Integrated ver.](https://steamcommunity.com/sharedfiles/filedetails/?id=3489714385) (`steam://url/CommunityFilePage/3489714385`)  
 
 ### Requirements
 
@@ -74,9 +74,9 @@ Commonly used options (maybe?):
 
 ## 中文
 
-> 僅於區域/專用伺服器生效
-> 沒意外的話 此處不再更新
-> [整合版](https://steamcommunity.com/sharedfiles/filedetails/?id=3489714385) (`steam://url/CommunityFilePage/3489714385`)
+> 僅於區域/專用伺服器生效  
+> 沒意外的話 此處不再更新  
+> [整合版](https://steamcommunity.com/sharedfiles/filedetails/?id=3489714385) (`steam://url/CommunityFilePage/3489714385`)  
 
 ### 需求
 
@@ -86,7 +86,7 @@ Commonly used options (maybe?):
 在非突變模式下 變更導演選項設定 (不是所有的選項都有效)
 用途: 在普通戰役類模式達到部分突變模式的玩法
 
-What are directior options:
+directior options 是什麼:
 https://developer.valvesoftware.com/wiki/Left_4_Dead_2/Scripting/Director_Scripts#DirectorOptions
 (不建議看中文版頁面 因為有缺漏)
 
@@ -95,9 +95,9 @@ https://developer.valvesoftware.com/wiki/Left_4_Dead_2/Scripting/Director_Script
 
 ### 設定檔
 
-Admin file path: `\ems\directoroptionsmodifier\admins.txt`
+管理員檔路徑: `\ems\directoroptionsmodifier\admins.txt`
 
-Setting file path: `\ems\directoroptionsmodifier\director_options.tbl`
+設定檔路徑: `\ems\directoroptionsmodifier\director_options.tbl`
 
 此腳本的預設設定: 八方風雨(一種突變模式) + 特感進攻
 
