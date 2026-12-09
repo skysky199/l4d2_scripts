@@ -1,0 +1,22 @@
+IncludeScript("AdminCommands");				//z 1
+IncludeScript("AdminCommands/Kick");		//c 2
+IncludeScript("AdminCommands/Ban");			//d 4
+IncludeScript("AdminCommands/God");			//o 8
+IncludeScript("AdminCommands/Noclip");		//p 16
+IncludeScript("AdminCommands/ConVar");		//h 32
+IncludeScript("AdminCommands/Kill");		//f 64
+IncludeScript("AdminCommands/Give");		//q 128
+IncludeScript("AdminCommands/ZSpawn");		//r 256
+IncludeScript("AdminCommands/Drop");		//s 512
+IncludeScript("AdminCommands/Teleport");	//t 1024
+IncludeScript("AdminCommands/Director");	//u 2048
+IncludeScript("AdminCommands/Finale");		//v 4096
+IncludeScript("AdminCommands/Revive");		//w 8192
+IncludeScript("AdminCommands/Health");		//f 16384
+IncludeScript("AdminCommands/Entity");		//x 32768
+IncludeScript("AdminCommands/Others");		//y 65536
+IncludeScript("AdminCommands/Remove");		//s 131072
+IncludeScript("AdminCommands/Search");		//a 262144
+IncludeScript("AdminCommands/Timescale");	//e 524288
+IncludeScript("AdminCommands/Upgrade");		//g 1048576
+

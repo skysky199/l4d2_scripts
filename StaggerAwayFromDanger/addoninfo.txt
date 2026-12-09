@@ -1,0 +1,11 @@
+"AddonInfo"
+{
+	addonSteamAppID		550
+	addontitle		"Stagger Away From Danger"
+	addonDescription 	"Makes bots or players stumble away from fires or acid when they get hurt."
+	addonauthor		"skysky199"
+	addonauthorSteamID	"STEAM_1:0:56199937"
+	addonURL0		""
+
+	addonContent_Script 	1
+}

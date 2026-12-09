@@ -1,0 +1,11 @@
+"AddonInfo"
+{
+	addonSteamAppID		550
+	addontitle		"Witch Behind Fix"
+	addonDescription 	"The witch turns back if nearby survivor scares her behind."
+	addonauthor		"skysky199"
+	addonauthorSteamID	"STEAM_1:0:56199937"
+	addonURL0		""
+
+	addonContent_Script 	1
+}

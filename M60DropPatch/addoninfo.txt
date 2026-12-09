@@ -1,0 +1,11 @@
+"AddonInfo"
+{
+	addonSteamAppID		550
+	addontitle		"M60 Drop Patch"
+	addonDescription 	"M60 drop patch."
+	addonauthor		"skysky199"
+	addonauthorSteamID	"STEAM_1:0:56199937"
+	addonURL0		""
+
+	addonContent_Script 	1
+}

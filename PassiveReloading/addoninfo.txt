@@ -1,0 +1,11 @@
+"AddonInfo"
+{
+	addonSteamAppID		550
+	addontitle		"Passive Reloading"
+	addonDescription 	"Allows reloading while the weapon is deactivated."
+	addonauthor		"skysky199"
+	addonauthorSteamID	"STEAM_1:0:56199937"
+	addonURL0		""
+
+	addonContent_Script 	1
+}

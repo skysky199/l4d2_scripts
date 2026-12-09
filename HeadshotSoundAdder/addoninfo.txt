@@ -1,0 +1,11 @@
+"AddonInfo"
+{
+	addonSteamAppID		550
+	addontitle		"Headshot Sound Adder"
+	addonDescription 	"Headshot sound adder."
+	addonauthor		"skysky199"
+	addonauthorSteamID	"STEAM_1:0:56199937"
+	addonURL0		""
+
+	addonContent_Script 	1
+}

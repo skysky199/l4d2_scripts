@@ -1,0 +1,11 @@
+"AddonInfo"
+{
+	addonSteamAppID		550
+	addontitle		"Unforgiving Witch"
+	addonDescription 	"If the witch incapacitates or kills a survivor who isn't her first harasser, force her to redirect her target back to the original harasser."
+	addonauthor		"skysky199"
+	addonauthorSteamID	"STEAM_1:0:56199937"
+	addonURL0		""
+
+	addonContent_Script 	1
+}

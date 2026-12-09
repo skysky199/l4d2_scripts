@@ -1,0 +1,11 @@
+"AddonInfo"
+{
+	addonSteamAppID		550
+	addontitle		"Upgraded Ammo Damage Multiplier"
+	addonDescription 	"Multiplier for upgraded ammo damage done to CIs, SIs, Tanks, Witches, and Survivors"
+	addonauthor		"skysky199"
+	addonauthorSteamID	"STEAM_1:0:56199937"
+	addonURL0		""
+
+	addonContent_Script 	1
+}

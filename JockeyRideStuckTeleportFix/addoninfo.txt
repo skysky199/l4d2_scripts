@@ -1,0 +1,11 @@
+"AddonInfo"
+{
+	addonSteamAppID		550
+	addontitle		"Jockey Ride Stuck Teleport Fix"
+	addonDescription 	"Fix the issue where the survivor bot controlled by a jockey gets kicked out of the game, causing the jockey to get stuck in the air.\nFix the  teleport bug if jockey player switches team while ridding a survivor."
+	addonauthor		"skysky199"
+	addonauthorSteamID	"STEAM_1:0:56199937"
+	addonURL0		""
+
+	addonContent_Script 	1
+}

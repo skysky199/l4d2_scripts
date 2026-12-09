@@ -1,0 +1,768 @@
+"Phrases"
+{
+	//Top menu titles
+	"Top"
+	{
+		"en"		"SI Spawner Settings"
+		"zho"		"SI Spawner 設定"
+		"chi"		"SI Spawner 設置"
+	}
+	"SI_Disable"
+	{
+		"en"		"Inactive"
+		"zho"		"未啟用"
+		"chi"		"未启用"
+	}
+	"SI_Director"
+	{
+		"#format"	"{1:d},{2:d}"
+		"en"		"Director: {1} SIs {2} Secs"
+		"zho"		"Director: {1} 特 {2} 秒"
+		"chi"		"Director: {1} 特 {2} 秒"
+	}
+	"SI_Director_1"
+	{
+		"#format"	"{1:d},{2:d},{3:d}"
+		"en"		"Director: {1} SIs {2} Secs {3} HU"
+		"zho"		"Director: {1} 特 {2} 秒 {3} HU"
+		"chi"		"Director: {1} 特 {2} 秒 {3} HU"
+	}
+	"SI_Director_2"
+	{
+		"#format"	"{1:d},{2:d},{3:d}"
+		"en"		"Director: {1}({2}) SIs {3} Secs"
+		"zho"		"Director: {1}({2}) 特 {3} 秒"
+		"chi"		"Director: {1}({2}) 特 {3} 秒"
+	}
+	"SI_Director_3"
+	{
+		"#format"	"{1:d},{2:d},{3:d},{4:d}"
+		"en"		"Director: {1}({2}) SIs {3} Secs {4} HU"
+		"zho"		"Director: {1}({2}) 特 {3} 秒 {4} HU"
+		"chi"		"Director: {1}({2}) 特 {3} 秒 {4} HU"
+	}
+	"SI_Timer"
+	{
+		"#format"	"{1:d},{2:d},{3:d}"
+		"en"		"Timer: {1}({2}) SIs {3} Secs"
+		"zho"		"Timer: {1}({2}) 特 {3} 秒"
+		"chi"		"Timer: {1}({2}) 特 {3} 秒"
+	}
+	"SI_Distance"
+	{
+		"#format"	"{1:d},{2:d},{3:d}"
+		"en"		"Distance: {1}({2}) SIs {3} HU"
+		"zho"		"Distance: {1}({2}) 特 {3} HU"
+		"chi"		"Distance: {1}({2}) 特 {3} HU"
+	}
+	
+	"value_display"
+	{
+		"en"		" = %d"
+		"zho"		" = %d"
+		"chi"		" = %d"
+	}
+	
+	//Speical menu items
+	"toggle"
+	{
+		"en"		"Toggle"
+		"zho"		"開/關"
+		"chi"		"开/关"
+	}
+	"director_average_limit"
+	{
+		"en"		"Average all SI limits"
+		"zho"		"平均設定所有特感上限"
+		"chi"		"平均设定所有特感上限"
+	}
+	"timer_average_limit"
+	{
+		"en"		"Average all SI limits"
+		"zho"		"平均設定所有特感上限"
+		"chi"		"平均设定所有特感上限"
+	}
+	"distance_average_limit"
+	{
+		"en"		"Average all SI limits"
+		"zho"		"平均設定所有特感上限"
+		"chi"		"平均设定所有特感上限"
+	}
+	"director_simultaneous_limit"
+	{
+		"en"		"Set all SI limits simultaneously"
+		"zho"		"同時設定所有特感上限"
+		"chi"		"同时设定所有特感上限"
+	}
+	"timer_simultaneous_limit"
+	{
+		"en"		"Set all SI limits simultaneously"
+		"zho"		"同時設定所有特感上限"
+		"chi"		"同时设定所有特感上限"
+	}
+	"distance_simultaneous_limit"
+	{
+		"en"		"Set all SI limits simultaneously"
+		"zho"		"同時設定所有特感上限"
+		"chi"		"同时设定所有特感上限"
+	}
+	
+	//Menu items
+	"director"
+	{
+		"en"        "Director spawn settings"
+		"zho"       "導演生成設定"
+		"chi"       "导演生成设置"
+	}
+	"director_TotalSI"
+	{
+		"en"        "Max SI number at once"
+		"zho"       "最大特感同時在場數"
+		"chi"       "最大特感同时在场数"
+	}
+	"director_cm_MaxSpecials"
+	{
+		"en"        "Max SI spawn number"
+		"zho"       "最大特感生成數"
+		"chi"       "最大特感生成数"
+	}
+	"director_cm_SpecialRespawnInterval"
+	{
+		"en"		"Respawn time"
+		"zho"		"生成時間"
+		"chi"		"生成时间"
+	}
+	"director_cm_AggressiveSpecials"
+	{
+		"en"        "Aggressive SI"
+		"zho"       "特感主動進攻(Aggressive)"
+		"chi"       "特感主动进攻(Aggressive)"
+	}
+	"director_SpecialInfectedAssault"
+	{
+		"en"        "SI assault"
+		"zho"       "特感主動進攻(Assault)"
+		"chi"       "特感主动进攻(Assault)"
+	}
+	"director_RelaxMaxFlowTravel"
+	{
+		"en"		"Max flow distance of RELAX tempo"
+		"zho"       "RELAX階段最大導航距離"
+		"chi"       "RELAX阶段最大导航距离"
+	}
+	"director_RelaxMinInterval"
+	{
+		"en"        "Min duration of RELAX tempo"
+		"zho"       "RELAX階段最小持續時間"
+		"chi"       "RELAX阶段最小持续时间"
+	}
+	"director_RelaxMaxInterval"
+	{
+		"en"        "Max duration of RELAX tempo"
+		"zho"       "RELAX階段最大持續時間"
+		"chi"       "RELAX阶段最大持续时间"
+	}
+	"director_BoomerLimit"
+	{
+		"en"        "Boomer limit"
+		"zho"       "Boomer數量限制"
+		"chi"       "Boomer数量限制"
+	}
+	"director_ChargerLimit"
+	{
+		"en"        "Charger limit"
+		"zho"       "Charger數量限制"
+		"chi"       "Charger数量限制"
+	}
+	"director_HunterLimit"
+	{
+		"en"        "Hunter limit"
+		"zho"       "Hunter數量限制"
+		"chi"       "Hunter数量限制"
+	}
+	"director_JockeyLimit"
+	{
+		"en"        "Jockey limit"
+		"zho"       "Jockey數量限制"
+		"chi"       "Jockey数量限制"
+	}
+	"director_SmokerLimit"
+	{
+		"en"        "Smoker limit"
+		"zho"       "Smoker數量限制"
+		"chi"       "Smoker数量限制"
+	}
+	"director_SpitterLimit"
+	{
+		"en"        "Spitter limit"
+		"zho"       "Spitter數量限制"
+		"chi"       "Spitter数量限制"
+	}
+	"KickWhenDead"
+	{
+		"en"        "Kick SI immediately upon death"
+		"zho"       "特感死亡後立即除外遊戲"
+		"chi"       "特感死亡后立即移出游戏"
+	}
+	"director_LimitMode"
+	{
+		"en"        "SI limit mode"
+		"zho"       "特感數量限制模式"
+		"chi"       "特感数量限制模式"
+	}
+	"director_WithTank"
+	{
+		"en"        "Spawn mode with Tank"
+		"zho"       "Tank在場之生成模式"
+		"chi"       "Tank在场之生成模式"
+	}
+	"director_TankLower"
+	{
+		"en"        "Reduce SI number with Tank"
+		"zho"       "Tank在場時降低特感數量"
+		"chi"       "Tank在场时降低特感数量"
+	}
+	"director_RelaxMode"
+	{
+		"en"        "RELAX mode settings"
+		"zho"       "RELAX階段設定模式"
+		"chi"       "RELAX阶段设置模式"
+	}
+	"director_DominatorLimit"
+	{
+		"en"        "Dominator SI spawn limit"
+		"zho"       "控制型特感生成限制"
+		"chi"       "控制型特感生成限制"
+	}
+	"director_SpecialInitialSpawnDelayMin"
+	{
+		"en"        "Min initial SI spawn delay"
+		"zho"       "特感初始生成最小延遲"
+		"chi"       "特感初始生成最小延迟"
+	}
+	"director_SpecialInitialSpawnDelayMax"
+	{
+		"en"        "Max initial SI spawn delay"
+		"zho"       "特感初始生成最大延遲"
+		"chi"       "特感初始生成最大延迟"
+	}
+	"finale_director_TotalSI"
+	{
+		"en"        "Max SI number at once (finale)"
+		"zho"       "最大特感同時在場數 (救援)"
+		"chi"       "最大特感同时在场数 (救援)"
+	}
+	"finale_director_cm_MaxSpecials"
+	{
+		"en"        "Max number of SI (finale)"
+		"zho"       "最大特感數 (救援)"
+		"chi"       "最大特感数 (救援)"
+	}
+	"finale_director_cm_SpecialRespawnInterval"
+	{
+		"en"        "Respawn time (finale)"
+		"zho"       "生成時間 (救援)"
+		"chi"       "生成时间 (救援)"
+	}
+	"finale_director_BoomerLimit"
+	{
+		"en"        "Boomer limit (finale)"
+		"zho"       "Boomer數量限制 (救援)"
+		"chi"       "Boomer数量限制 (救援)"
+	}
+	"finale_director_ChargerLimit"
+	{
+		"en"        "Charger limit (finale)"
+		"zho"       "Charger數量限制 (救援)"
+		"chi"       "Charger数量限制 (救援)"
+	}
+	"finale_director_HunterLimit"
+	{
+		"en"        "Hunter limit (finale)"
+		"zho"       "Hunter數量限制 (救援)"
+		"chi"       "Hunter数量限制 (救援)"
+	}
+	"finale_director_JockeyLimit"
+	{
+		"en"        "Jockey limit (finale)"
+		"zho"       "Jockey數量限制 (救援)"
+		"chi"       "Jockey数量限制 (救援)"
+	}
+	"finale_director_SmokerLimit"
+	{
+		"en"        "Smoker limit (finale)"
+		"zho"       "Smoker數量限制 (救援)"
+		"chi"       "Smoker数量限制 (救援)"
+	}
+	"finale_director_SpitterLimit"
+	{
+		"en"        "Spitter limit (finale)"
+		"zho"       "Spitter數量限制 (救援)"
+		"chi"       "Spitter数量限制 (救援)"
+	}
+	"finale_director_cm_AggressiveSpecials"
+	{
+		"en"        "Aggressive SI (finale)"
+		"zho"       "特感主動進攻 (Aggressive) (救援)"
+		"chi"       "特感主动进攻 (Aggressive) (救援)"
+	}
+	"finale_director_SpecialInfectedAssault"
+	{
+		"en"        "SI assault (finale)"
+		"zho"       "特感主動進攻 (Assault) (救援)"
+		"chi"       "特感主动进攻 (Assault) (救援)"
+	}
+	"finale_director_RelaxMaxFlowTravel"
+	{
+		"en"        "Max flow distance of RELAX tempo (finale)"
+		"zho"       "RELAX階段最大導航距離 (救援)"
+		"chi"       "RELAX阶段最大导航距离 (救援)"
+	}
+	"finale_director_RelaxMinInterval"
+	{
+		"en"        "Min duration of RELAX tempo (finale)"
+		"zho"       "RELAX階段最小持續時間 (救援)"
+		"chi"       "RELAX阶段最小持续时间 (救援)"
+	}
+	"finale_director_RelaxMaxInterval"
+	{
+		"en"        "Max duration of  RELAX tempo (finale)"
+		"zho"       "RELAX階段最大持續時間 (救援)"
+		"chi"       "RELAX阶段最大持续时间 (救援)"
+	}
+	"finale_director_DominatorLimit"
+	{
+		"en"        "Dominator SI spawn limit (finale)"
+		"zho"       "控制型特感生成限制 (救援)"
+		"chi"       "控制型特感生成限制 (救援)"
+	}
+	"finale_director_SpecialInitialSpawnDelayMin"
+	{
+		"en"        "Min initial SI spawn delay (finale)"
+		"zho"       "特感初始生成最小延遲 (救援)"
+		"chi"       "特感初始生成最小延迟 (救援)"
+	}
+	"finale_director_SpecialInitialSpawnDelayMax"
+	{
+		"en"        "Max initial SI spawn delay (finale)"
+		"zho"       "特感初始生成最大延遲 (救援)"
+		"chi"       "特感初始生成最大延迟 (救援)"
+	}
+	
+	"timer"
+	{
+		"en"        "Countdown timer spawn settings"
+		"zho"       "倒數計時器生成設定"
+		"chi"       "倒数计时器生成设置"
+	}
+	"timer_TotalSI"
+	{
+		"en"        "Max SI number at once"
+		"zho"       "最大特感同時在場數"
+		"chi"       "最大特感同时在场数"
+	}
+	"timer_MaxSI"
+	{
+		"en"        "Max SI spawn number"
+		"zho"       "最大特感生成數"
+		"chi"       "最大特感生成数"
+	}
+	"timer_Interval"
+	{
+		"en"		"Respawn time"
+		"zho"		"生成時間"
+		"chi"		"生成时间"
+	}
+	"timer_BoomerLimit"
+	{
+		"en"        "Boomer limit"
+		"zho"       "Boomer數量限制"
+		"chi"       "Boomer数量限制"
+	}
+	"timer_ChargerLimit"
+	{
+		"en"        "Charger limit"
+		"zho"       "Charger數量限制"
+		"chi"       "Charger数量限制"
+	}
+	"timer_HunterLimit"
+	{
+		"en"        "Hunter limit"
+		"zho"       "Hunter數量限制"
+		"chi"       "Hunter数量限制"
+	}
+	"timer_JockeyLimit"
+	{
+		"en"        "Jockey limit"
+		"zho"       "Jockey數量限制"
+		"chi"       "Jockey数量限制"
+	}
+	"timer_SmokerLimit"
+	{
+		"en"        "Smoker limit"
+		"zho"       "Smoker數量限制"
+		"chi"       "Smoker数量限制"
+	}
+	"timer_SpitterLimit"
+	{
+		"en"        "Spitter limit"
+		"zho"       "Spitter數量限制"
+		"chi"       "Spitter数量限制"
+	}
+	"timer_InitialMin"
+	{
+		"en"        "Min initial SI spawn delay"
+		"zho"       "特感初始生成最小延遲"
+		"chi"       "特感初始生成最小延迟"
+	}
+	"timer_InitialMax"
+	{
+		"en"        "Max initial SI spawn delay"
+		"zho"       "特感初始生成最大延遲"
+		"chi"       "特感初始生成最大延迟"
+	}
+	"timer_ManualSearch"
+	{
+		"en"        "Manually search spawn positions"
+		"zho"       "手動搜尋生成位置"
+		"chi"       "手动搜索生成位置"
+	}
+	"timer_SearchRangeMin"
+	{
+		"en"        "Min manual search distance"
+		"zho"       "手動搜尋最小距離"
+		"chi"       "手动搜索最小距离"
+	}
+	"timer_SearchRangeMax"
+	{
+		"en"        "Max manual search distance"
+		"zho"       "手動搜尋最大距離"
+		"chi"       "手动搜索最大距离"
+	}
+	"timer_AllowVisible"
+	{
+		"en"        "Manual search visible position setting"
+		"zho"       "手動搜尋可見位置設定"
+		"chi"       "手动搜索可见位置设置"
+	}
+	"timer_FinaleSpawnBlock"
+	{
+		"en"        "Block spawning during finale setup"
+		"zho"       "救援準備時停止生成"
+		"chi"       "救援准备时停止生成"
+	}
+	"timer_LimitMode"
+	{
+		"en"        "SI limit mode"
+		"zho"       "特感數量限制模式"
+		"chi"       "特感数量限制模式"
+	}
+	"timer_WithTank"
+	{
+		"en"        "Spawn mode with Tank"
+		"zho"       "Tank在場之生成模式"
+		"chi"       "Tank在场之生成模式"
+	}
+	"timer_ReCountDown"
+	{
+		"en"        "Countdown reset mode"
+		"zho"       "倒數重置模式"
+		"chi"       "倒数重置模式"
+	}
+	"timer_IncapBonus"
+	{
+		"en"        "Incap bonus time"
+		"zho"       "倒地延時秒數"
+		"chi"       "倒地延时秒数"
+	}
+	"timer_KillBonus"
+	{
+		"en"        "Kill SI bonus time"
+		"zho"       "擊殺特感延時秒數"
+		"chi"       "击杀特感延时秒数"
+	}
+	"timer_TankLower"
+	{
+		"en"        "Reduce SI number with Tank"
+		"zho"       "Tank在場時降低特感數量"
+		"chi"       "Tank在场时降低特感数量"
+	}
+	"finale_timer_TotalSI"
+	{
+		"en"        "Max SI number at once (finale)"
+		"zho"       "最大特感同時在場數 (救援)"
+		"chi"       "最大特感同时在场数 (救援)"
+	}
+	"finale_timer_MaxSI"
+	{
+		"en"        "Max SI spawn number (finale)"
+		"zho"       "最大特感生成數 (救援)"
+		"chi"       "最大特感生成数 (救援)"
+	}
+	"finale_timer_Interval"
+	{
+		"en"        "Respawn time (finale)"
+		"zho"       "生成時間 (救援)"
+		"chi"       "生成时间 (救援)"
+	}
+	"finale_timer_BoomerLimit"
+	{
+		"en"        "Boomer limit (finale)"
+		"zho"       "Boomer數量限制 (救援)"
+		"chi"       "Boomer数量限制 (救援)"
+	}
+	"finale_timer_ChargerLimit"
+	{
+		"en"        "Charger limit (finale)"
+		"zho"       "Charger數量限制 (救援)"
+		"chi"       "Charger数量限制 (救援)"
+	}
+	"finale_timer_HunterLimit"
+	{
+		"en"        "Hunter limit (finale)"
+		"zho"       "Hunter數量限制 (救援)"
+		"chi"       "Hunter数量限制 (救援)"
+	}
+	"finale_timer_JockeyLimit"
+	{
+		"en"        "Jockey limit (finale)"
+		"zho"       "Jockey數量限制 (救援)"
+		"chi"       "Jockey数量限制 (救援)"
+	}
+	"finale_timer_SmokerLimit"
+	{
+		"en"        "Smoker limit (finale)"
+		"zho"       "Smoker數量限制 (救援)"
+		"chi"       "Smoker数量限制 (救援)"
+	}
+	"finale_timer_SpitterLimit"
+	{
+		"en"        "Spitter limit (finale)"
+		"zho"       "Spitter數量限制 (救援)"
+		"chi"       "Spitter数量限制 (救援)"
+	}
+	
+	"distance"
+	{
+		"en"        "Movement distance spawn settings"
+		"zho"       "移動距離生成設定"
+		"chi"       "移动距离生成设置"
+	}
+	"distance_TotalSI"
+	{
+		"en"        "Max SI number at once"
+		"zho"       "最大特感同時在場數"
+		"chi"       "最大特感同时在场数"
+	}
+	"distance_MaxSI"
+	{
+		"en"        "Max SI spawn number"
+		"zho"       "最大特感生成數"
+		"chi"       "最大特感生成数"
+	}
+	"distance_Distance"
+	{
+		"en"        "Spawn distance"
+		"zho"       "生成距離"
+		"chi"       "生成距离"
+	}
+	"distance_InitialMin"
+	{
+		"en"        "Min initial SI spawn delay"
+		"zho"       "特感初始生成最小延遲"
+		"chi"       "特感初始生成最小延迟"
+	}
+	"distance_InitialMax"
+	{
+		"en"        "Max initial SI spawn delay"
+		"zho"       "特感初始生成最大延遲"
+		"chi"       "特感初始生成最大延迟"
+	}
+	"distance_BoomerLimit"
+	{
+		"en"        "Boomer limit"
+		"zho"       "Boomer數量限制"
+		"chi"       "Boomer数量限制"
+	}
+	"distance_ChargerLimit"
+	{
+		"en"        "Charger limit"
+		"zho"       "Charger數量限制"
+		"chi"       "Charger数量限制"
+	}
+	"distance_HunterLimit"
+	{
+		"en"        "Hunter limit"
+		"zho"       "Hunter數量限制"
+		"chi"       "Hunter数量限制"
+	}
+	"distance_JockeyLimit"
+	{
+		"en"        "Jockey limit"
+		"zho"       "Jockey數量限制"
+		"chi"       "Jockey数量限制"
+	}
+	"distance_SmokerLimit"
+	{
+		"en"        "Smoker limit"
+		"zho"       "Smoker數量限制"
+		"chi"       "Smoker数量限制"
+	}
+	"distance_SpitterLimit"
+	{
+		"en"        "Spitter limit"
+		"zho"       "Spitter數量限制"
+		"chi"       "Spitter数量限制"
+	}
+	"distance_ManualSearch"
+	{
+		"en"        "Manually search spawn positions"
+		"zho"       "手動搜尋生成位置"
+		"chi"       "手动搜索生成位置"
+	}
+	"distance_SearchRangeMin"
+	{
+		"en"        "Min manual search distance"
+		"zho"       "手動搜尋最小距離"
+		"chi"       "手动搜索最小距离"
+	}
+	"distance_SearchRangeMax"
+	{
+		"en"        "Max manual search distance"
+		"zho"       "手動搜尋最大距離"
+		"chi"       "手动搜索最大距离"
+	}
+	"distance_AllowVisible"
+	{
+		"en"        "Manual visible spawn search settings"
+		"zho"       "手動搜尋可見位置設定"
+		"chi"       "手动搜索可见位置设置"
+	}
+	"distance_SpanSpawn"
+	{
+		"en"        "Span spawn distance"
+		"zho"       "分離生成間隔距離"
+		"chi"       "分离生成间隔距离"
+	}
+	"distance_SpanSpawnInterval"
+	{
+		"en"        "Span spawn interval"
+		"zho"       "分離生成間隔秒數"
+		"chi"       "分离生成间隔秒数"
+	}
+	"distance_LimitMode"
+	{
+		"en"        "SI limit mode"
+		"zho"       "特感數量限制模式"
+		"chi"       "特感数量限制模式"
+	}
+	"distance_ReCountDown"
+	{
+		"en"        "Countdown reset mode"
+		"zho"       "倒數重置模式"
+		"chi"       "倒数重置模式"
+	}
+	"distance_TankLower"
+	{
+		"en"        "Reduce SI number with Tank"
+		"zho"       "Tank在場時降低特感數量"
+		"chi"       "Tank在场时降低特感数量"
+	}
+	"distance_TargetMode"
+	{
+		"en"        "Reference target mode"
+		"zho"       "參考目標模式"
+		"chi"       "参考目标模式"
+	}
+	"finale_distance_TotalSI"
+	{
+		"en"        "Max SI number at once (finale)"
+		"zho"       "最大特感同時在場數 (救援)"
+		"chi"       "最大特感同时在场数 (救援)"
+	}
+	"finale_distance_MaxSI"
+	{
+		"en"        "Max SI spawn number (finale)"
+		"zho"       "最大特感生成數 (救援)"
+		"chi"       "最大特感生成数 (救援)"
+	}
+	"finale_distance_Distance"
+	{
+		"en"        "Spawn distance (finale)"
+		"zho"       "生成距離 (救援)"
+		"chi"       "生成距离 (救援)"
+	}
+	"finale_distance_BoomerLimit"
+	{
+		"en"        "Boomer limit (finale)"
+		"zho"       "Boomer數量限制 (救援)"
+		"chi"       "Boomer数量限制 (救援)"
+	}
+	"finale_distance_ChargerLimit"
+	{
+		"en"        "Charger limit (finale)"
+		"zho"       "Charger數量限制 (救援)"
+		"chi"       "Charger数量限制 (救援)"
+	}
+	"finale_distance_HunterLimit"
+	{
+		"en"        "Hunter limit (finale)"
+		"zho"       "Hunter數量限制 (救援)"
+		"chi"       "Hunter数量限制 (救援)"
+	}
+	"finale_distance_JockeyLimit"
+	{
+		"en"        "Jockey limit (finale)"
+		"zho"       "Jockey數量限制 (救援)"
+		"chi"       "Jockey数量限制 (救援)"
+	}
+	"finale_distance_SmokerLimit"
+	{
+		"en"        "Smoker limit (finale)"
+		"zho"       "Smoker數量限制 (救援)"
+		"chi"       "Smoker数量限制 (救援)"
+	}
+	"finale_distance_SpitterLimit"
+	{
+		"en"        "Spitter limit (finale)"
+		"zho"       "Spitter數量限制 (救援)"
+		"chi"       "Spitter数量限制 (救援)"
+	}
+	
+	"quick"
+	{
+		"en"        "Quick settings"
+		"zho"       "快速設定"
+		"chi"       "快速设置"
+	}
+	"default"
+	{
+		"en"        "Default"
+		"zho"       "預設"
+		"chi"       "默认"
+	}
+	"Default"
+	{
+		"en"        "Default"
+		"zho"       "預設"
+		"chi"       "默认"
+	}
+	"dir8"
+	{
+		"en"        "Director Hard 8"
+		"zho"       "導演八方風雨"
+		"chi"       "导演绝境求生"
+	}
+	"tim8"
+	{
+		"en"        "Timer Hard 8"
+		"zho"       "計時器八方風雨"
+		"chi"       "计时器绝境求生"
+	}
+	"dis8"
+	{
+		"en"        "Distance Hard 8"
+		"zho"       "距離八方風雨"
+		"chi"       "距离绝境求生"
+	}
+}

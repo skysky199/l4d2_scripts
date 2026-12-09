@@ -1,0 +1,2531 @@
+"Phrases"
+{
+	//menu title
+	"Admin Commands"
+	{
+		"en"			"Admin Commands"
+	}
+	"God player"
+	{
+		"en"			"God player"
+		"zho"			"設置玩家為無敵模式"
+		"chi"			"设置玩家为无敌模式"
+	}
+	"Kill entity"
+	{
+		"en"			"Kill/Clear entity"
+		"zho"			"處死/清除實體"
+		"chi"			"处死/清除实体"
+	}
+	"Incapacitate player"
+	{
+		"en"			"Incapacitate player"
+		"zho"			"使玩家倒地"
+		"chi"			"使玩家倒地"
+	}
+	"Give player"
+	{
+		"en"			"Give player item"
+		"zho"			"給予玩家物品"
+		"chi"			"给予玩家物品"
+	}
+	
+	"Spawn zombie"
+	{
+		"en"			"Spawn zombie"
+		"zho"			"生成感染者"
+		"chi"			"生成感染者"
+	}
+	"Spawn special infected"
+		{
+		"en"			"Spawn special infected"
+		"zho"			"生成特殊感染者"
+		"chi"			"生成特殊感染者"
+	}
+	"Spawn common infected"
+	{
+		"en"			"Spawn common infected"
+		"zho"			"生成普通感染者"
+		"chi"			"生成普通感染者"
+	}
+	"Spawn l4d2 uncommon infected"
+	{
+		"en"			"Spawn uncommon infected"
+		"zho"			"生成稀有普通感染者"
+		"chi"			"生成稀有普通感染者"
+	}
+	"Spawn l4d1 uncommon infected"
+	{
+		"en"			"Spawn uncommon infected (l4d1)"
+		"zho"			"生成稀有普通感染者 (l4d1)"
+		"chi"			"生成稀有普通感染者 (l4d1)"
+	}
+	"Spawn l4d2 male common infected"
+	{
+		"en"			"Spawn male common infected"
+		"zho"			"生成男性普通感染者"
+		"chi"			"生成男性普通感染者"
+	}
+	"Spawn l4d1 male common infected"
+	{
+		"en"			"Spawn male common infected (l4d1)"
+		"zho"			"生成男性普通感染者 (l4d1)"
+		"chi"			"生成男性普通感染者 (l4d1)"
+	}
+	"Spawn l4d2 female common infected"
+	{
+		"en"			"Spawn female common infected"
+		"zho"			"生成女性普通感染者"
+		"chi"			"生成女性普通感染者"
+	}
+	"Spawn l4d1 female common infected"
+	{
+		"en"			"Spawn female common infected (l4d1)"
+		"zho"			"生成女性普通感染者 (l4d1)"
+		"chi"			"生成女性普通感染者 (l4d1)"
+	}
+	
+	"Drop player"
+	{
+		"en"			"Drop player's item"
+		"zho"			"丟出玩家的物品"
+		"chi"			"丢出玩家的物品"
+	}
+	
+	"Teleport player"
+	{
+		"en"			"Teleport player"
+		"zho"			"傳送玩家"
+		"chi"			"传送玩家"
+	}
+	"Teleport player to"
+	{
+		"#format"		"{1:s}"
+		"en"			"Teleport player {1} to"
+		"zho"			"傳送玩家 {1} 到"
+		"chi"			"传送玩家 {1} 到"
+	}
+	"Trigger finale"
+	{
+		"en"			"Finale related"
+		"zho"			"救援相關"
+		"chi"			"救援相关"
+	}
+	"Revive player"
+	{
+		"en"			"Revive player"
+		"zho"			"救起玩家"
+		"chi"			"救起玩家"
+	}
+	"Defib player"
+	{
+		"en"			"Revive player by a defib"
+		"zho"			"電起玩家"
+		"chi"			"电起玩家"
+	}
+	"Respawn player"
+	{
+		"en"			"Respawn player"
+		"zho"			"復活玩家"
+		"chi"			"复活玩家"
+	}
+	"Set health"
+	{
+		"en"			"Set health of player"
+		"zho"			"設置玩家血量"
+		"chi"			"设置玩家血量"
+	}
+	
+	"Spawn Entity"
+	{
+		"en"			"Spawn entity"
+		"zho"			"生成實體"
+		"chi"			"生成实体"
+	}
+	
+	"Others"
+	{
+		"en"			"Others"
+		"zho"			"其他"
+		"chi"			"其他"
+	}
+	"Vomit"
+	{
+		"en"			"Hit with vomit"
+		"zho"			"賦予膽汁效果"
+		"chi"			"赋予胆汁效果"
+	}
+	"Ignite"
+	{
+		"en"			"Ignite"
+		"zho"			"點燃"
+		"chi"			"点燃"
+	}
+	"Extinguish"
+	{
+		"en"			"Extinguish"
+		"zho"			"滅火"
+		"chi"			"灭火"
+	}
+	"Map name"
+	{
+		"en"			"Map name"
+		"zho"			"地圖名稱"
+		"chi"			"地图名称"
+	}
+	"Infinite ammo"
+	{
+		"en"			"Set player to infinite ammo mode"
+		"zho"			"設置玩家為無限彈藥模式"
+		"chi"			"设置玩家为无限弹药模式"
+	}
+	"Infinite upgrade"
+	{
+		"en"			"Set player to infinite upgrade ammo mode"
+		"zho"			"設置玩家為無限升級彈藥模式"
+		"chi"			"设置玩家为无限升級弹药模式"
+	}
+	"Unlimited ammo"
+	{
+		"en"			"Set player to infinite reserve ammo mode"
+		"zho"			"設置玩家為無限備用彈藥模式"
+		"chi"			"设置玩家为无限备用弹药模式"
+	}
+	
+	"Disable Command"
+	{
+		"en"			"Disable commands"
+		"zho"			"禁止使用指令"
+		"chi"			"禁止使用指令"
+	}
+	
+	"Director"
+	{
+		"en"			"Director settings"
+		"zho"			"導演設置"
+		"chi"			"导演设置"
+	}
+	"Director options"
+	{
+		"en"			"Director options"
+		"zho"			"導演選項"
+		"chi"			"导演选项"
+	}
+	"Switch player"
+	{
+		"en"			"Switched player"
+		"zho"			"交換玩家"
+		"chi"			"交换玩家"
+	}
+	"Switch player and"
+	{
+		"#format"		"{1:N}"
+		"en"			"Switched player {1} and"
+		"zho"			"交換玩家 {1} 與"
+		"chi"			"交换玩家 {1} 與"
+	}
+	"Switch team"
+	{
+		"en"			"Switch team"
+		"zho"			"變更隊伍"
+		"chi"			"变更队伍"
+	}
+	"Switch team to"
+	{
+		"#format"		"{1:N}"
+		"en"			"Switch {1}'s team to "
+		"zho"			"變更 {1} 的隊伍為"
+		"chi"			"变更 {1} 的队伍为"
+	}
+	
+	"Remove player"
+	{
+		"en"			"Remove player's item"
+		"zho"			"移除玩家的物品"
+		"chi"			"移除玩家的物品"
+	}
+	
+	"Search entity"
+	{
+		"en"			"Search entity"
+		"zho"			"搜尋實體"
+		"chi"			"搜寻实体"
+	}
+	
+	"Change Timescale"
+	{
+		"en"			"Change timescale"
+		"zho"			"變更時間縮放"
+		"chi"			"变更时间缩放"
+	}
+	"Weapon upgrades"
+	{
+		"en"			"Weapon upgrades"
+		"zho"			"武器升級"
+		"chi"			"武器升级"
+	}
+	
+	//menu item
+	"Choice self"
+	{
+		"en"			"Yourself"
+		"zho"			"自己"
+		"chi"			"自己"
+	}
+	"Choice survivors"
+	{
+		"en"			"All survivors"
+		"zho"			"所有倖存者"
+		"chi"			"所有倖存者"
+	}
+	"Choice survivor bots"
+	{
+		"en"			"All survivor bots"
+		"zho"			"所有倖存者Bot"
+		"chi"			"所有幸存者Bot"
+	}
+	
+	"Choice reset god mode"
+	{
+		"en"			"Reset god mode"
+		"zho"			"重置無敵模式"
+		"chi"			"重置无敌模式"
+	}
+	"Choice reset noclip mode"
+	{
+		"en"			"Reset noclip mode"
+		"zho"			"重置穿牆模式"
+		"chi"			"重置穿墙模式"
+	}
+	"Choice kill commons"
+	{
+		"en"			"Kill all commons"
+		"zho"			"處死所有普感"
+		"chi"			"处死所有普感"
+	}
+	"Choice kill witches"
+	{
+		"en"			"Kill all witches"
+		"zho"			"處死所有女巫"
+		"chi"			"处死所有女巫"
+	}
+	"Choice clear looking entity"
+	{
+		"en"			"Clear looking entity"
+		"zho"			"清除瞄準的實體"
+		"chi"			"清除瞄准的实体"
+	}
+	"Choice clear commons"
+	{
+		"en"			"Clear all commons"
+		"zho"			"清除所有普感"
+		"chi"			"清除所有普感"
+	}
+	"Choice clear witches"
+	{
+		"en"			"Clear all witches"
+		"zho"			"清除所有女巫"
+		"chi"			"清除所有女巫"
+	}
+	"Choice clear weapons"
+	{
+		"en"			"Clear all dropped weapons"
+		"zho"			"清除所有丟棄的武器"
+		"chi"			"清除所有丢弃的武器"
+	}
+	"Choice clear primary"
+	{
+		"en"			"Clear dropped primary weapons"
+		"zho"			"清除丟棄的主武器"
+		"chi"			"清除丢弃的主武器"
+	}
+	"Choice clear secondary"
+	{
+		"en"			"Clear dropped secondary weapons"
+		"zho"			"清除丟棄的副武器"
+		"chi"			"清除丢弃的副武器"
+	}
+	"Choice clear grenade"
+	{
+		"en"			"Clear dropped grenades"
+		"zho"			"清除丟棄的投擲物"
+		"chi"			"清除丢弃的投掷物"
+	}
+	"Choice clear backpack item"
+	{
+		"en"			"Clear dropped backpack items"
+		"zho"			"清除丟棄的背包物品"
+		"chi"			"清除丢弃的背包物品"
+	}
+	"Choice clear temp health item"
+	{
+		"en"			"Clear dropped temp health items"
+		"zho"			"清除丟棄的臨時生命值物品"
+		"chi"			"清除丢弃的临时生命值物品"
+	}
+	"Choice clear carried item"
+	{
+		"en"			"Clear dropped carried items"
+		"zho"			"清除丟棄的可攜帶物品"
+		"chi"			"清除丢弃的可携带物品"
+	}
+	
+	"Choice give primary"
+	{
+		"en"			"Primary weapons"
+		"zho"			"主武器"
+		"chi"			"主武器"
+	}
+	"Choice give secondary"
+	{
+		"en"			"Secondary weapons"
+		"zho"			"副武器"
+		"chi"			"副武器"
+	}
+	"Choice give grenade"
+	{
+		"en"			"Grenades"
+		"zho"			"投擲物"
+		"chi"			"投掷物"
+	}
+	"Choice give backpack item"
+	{
+		"en"			"Backpack items"
+		"zho"			"背包物品"
+		"chi"			"背包物品"
+	}
+	"Choice give temp health item"
+	{
+		"en"			"Temp health items"
+		"zho"			"臨時生命值物品"
+		"chi"			"临时生命值物品"
+	}
+	"Choice give carried item"
+	{
+		"en"			"Carried items"
+		"zho"			"可攜帶物品"
+		"chi"			"可携带物品"
+	}
+	"Choice give health"
+	{
+		"en"			"Health"
+		"zho"			"血量"
+		"chi"			"血量"
+	}
+	"Choice give ammo"
+	{
+		"en"			"Ammo"
+		"zho"			"彈藥"
+		"chi"			"弹药"
+	}
+	
+	"Choice toggle auto spawn"
+	{
+		"en"			"Toggle auto spawn"
+		"zho"			"切換自動放置"
+		"chi"			"切换自动放置"
+	}
+	"Choice special infected"
+	{
+		"en"			"Special infected"
+		"zho"			"特殊感染者"
+		"chi"			"特殊感染者"
+	}
+	"Choice common infected"
+	{
+		"en"			"Common infected"
+		"zho"			"普通感染者"
+		"chi"			"普通感染者"
+	}
+	"Choice uncommon infected"
+	{
+		"en"			"Uncommon infected"
+		"zho"			"稀有普通感染者"
+		"chi"			"稀有普通感染者"
+	}
+	"Choice horde"
+	{
+		"en"			"Spawn a horde"
+		"zho"			"生成屍潮"
+		"chi"			"生成尸潮"
+	}
+	"Choice Smoker"
+	{
+		"en"			"Smoker"
+		"zho"			"Smoker"
+		"chi"			"Smoker"
+	}
+	"Choice Boomer"
+	{
+		"en"			"Boomer"
+		"zho"			"Boomer"
+		"chi"			"Boomer"
+	}
+	"Choice Hunter"
+	{
+		"en"			"Hunter"
+		"zho"			"Hunter"
+		"chi"			"Hunter"
+	}
+	"Choice Spitter"
+	{
+		"en"			"Spitter"
+		"zho"			"Spitter"
+		"chi"			"Spitter"
+	}
+	"Choice Jockey"
+	{
+		"en"			"Jockey"
+		"zho"			"Jockey"
+		"chi"			"Jockey"
+	}
+	"Choice Charger"
+	{
+		"en"			"Charger"
+		"zho"			"Charger"
+		"chi"			"Charger"
+	}
+	"Choice Tank"
+	{
+		"en"			"Tank"
+		"zho"			"Tank"
+		"chi"			"Tank"
+	}
+	"Choice Witch"
+	{
+		"en"			"Witch"
+		"zho"			"Witch"
+		"chi"			"Witch"
+	}
+	"Choice Witch Bride"
+	{
+		"en"			"Witch bride"
+		"zho"			"新娘Witch"
+		"chi"			"新娘Witch"
+	}
+	
+	"Choice drop active"
+	{
+		"en"			"Active weapon"
+		"zho"			"手中武器"
+		"chi"			"手中武器"
+	}
+	"Choice drop primary"
+	{
+		"en"			"Primary weapons"
+		"zho"			"主武器"
+		"chi"			"主武器"
+	}
+	"Choice drop secondary"
+	{
+		"en"			"Secondary weapons"
+		"zho"			"副武器"
+		"chi"			"副武器"
+	}
+	"Choice drop grenade"
+	{
+		"en"			"Grenades"
+		"zho"			"投擲物"
+		"chi"			"投掷物"
+	}
+	"Choice drop backpack item"
+	{
+		"en"			"Backpack items"
+		"zho"			"背包物品"
+		"chi"			"背包物品"
+	}
+	"Choice drop temp health item"
+	{
+		"en"			"Temp health items"
+		"zho"			"臨時生命值物品"
+		"chi"			"临时生命值物品"
+	}
+	"Choice drop carried item"
+	{
+		"en"			"Carried items"
+		"zho"			"可攜帶物品"
+		"chi"			"可携带物品"
+	}
+	
+	"Choice tp all survivors to self"
+	{
+		"en"			"Teleport all survivors to yourself"
+		"zho"			"傳送所有倖存者到你自己"
+		"chi"			"传送所有幸存者到你自己"
+	}
+	"Choice tp all survivors to start"
+	{
+		"en"			"Teleport all survivors to start area"
+		"zho"			"傳送所有倖存者到起點區域"
+		"chi"			"传送所有幸存者到起点区域"
+	}
+	"Choice tp all survivors to end"
+	{
+		"en"			"Teleport all survivors to end area"
+		"zho"			"傳送所有倖存者到終點區域"
+		"chi"			"传送所有幸存者到终点区域"
+	}
+	"Choice tp all survivors to finale"
+	{
+		"en"			"Teleport all survivors to finale area"
+		"zho"			"傳送所有倖存者到救援區域"
+		"chi"			"传送所有幸存者到救援区域"
+	}
+	"Choice tp all survivors to rescue vehicle"
+	{
+		"en"			"Teleport all survivors to rescue vehicle"
+		"zho"			"傳送所有倖存者到救援載具"
+		"chi"			"传送所有幸存者到救援载具"
+	}
+	"Choice tp select player"
+	{
+		"en"			"Select player"
+		"zho"			"選擇玩家"
+		"chi"			"选择玩家"
+	}
+	"Choice tp player to here"
+	{
+		"en"			"Here"
+		"zho"			"這裡"
+		"chi"			"这里"
+	}
+	"Choice tp player to start"
+	{
+		"en"			"Start area"
+		"zho"			"起點區域"
+		"chi"			"起点区域"
+	}
+	"Choice tp player to end"
+	{
+		"en"			"End area"
+		"zho"			"終點區域"
+		"chi"			"终点区域"
+	}
+	"Choice tp player to finale"
+	{
+		"en"			"Finale area"
+		"zho"			"救援區域"
+		"chi"			"救援区域"
+	}
+	"Choice tp player to rescue vehicle"
+	{
+		"en"			"Rescue vehicle"
+		"zho"			"救援載具"
+		"chi"			"救援载具"
+	}
+	
+	"Choice raw health"
+	{
+		"en"			"Raw health"
+		"zho"			"實血量"
+		"chi"			"实血量"
+	}
+	"Choice temp health"
+	{
+		"en"			"Temp health"
+		"zho"			"虛血量"
+		"chi"			"虚血量"
+	}
+	"Choice max health"
+	{
+		"en"			"Max health"
+		"zho"			"最大血量"
+		"chi"			"最大血量"
+	}
+	
+	"Choice drop fire"
+	{
+		"en"			"Drop a molotov"
+		"zho"			"丟下一瓶火"
+		"chi"			"丢下一瓶火"
+	}
+	"Choice drop spit"
+	{
+		"en"			"Drop a spitter goo"
+		"zho"			"丟下一團酸液"
+		"chi"			"丢下一团酸液"
+	}
+	"Choice drop vomit jar"
+	{
+		"en"			"Drop a vomit jar"
+		"zho"			"丟下一瓶膽汁罐"
+		"chi"			"丢下一瓶胆汁罐"
+	}
+	"Choice vomit"
+	{
+		"en"			"Hit with vomit"
+		"zho"			"賦予膽汁效果"
+		"chi"			"赋予胆汁效果"
+	}
+	"Choice ignite"
+	{
+		"en"			"Ignite"
+		"zho"			"點燃"
+		"chi"			"点燃"
+	}
+	"Choice extinguish"
+	{
+		"en"			"Extinguish"
+		"zho"			"滅火"
+		"chi"			"灭火"
+	}
+	"Choice map name"
+	{
+		"en"			"Map name"
+		"zho"			"地圖名稱"
+		"chi"			"地图名称"
+	}
+	"Choice reset all infinite ammo modes"
+	{
+		"en"			"Reset all infinite ammo modes"
+		"zho"			"重置所有無限彈藥模式"
+		"chi"			"重置所有无限弹药模式"
+	}
+	"Choice infinite ammo"
+	{
+		"en"			"Set player to infinite ammo mode"
+		"zho"			"設置玩家為無限彈藥模式"
+		"chi"			"设置玩家为无限弹药模式"
+	}
+	"Choice infinite upgrade"
+	{
+		"en"			"Set player to infinite upgrade ammo mode"
+		"zho"			"設置玩家為無限升級彈藥模式"
+		"chi"			"设置玩家为无限升級弹药模式"
+	}
+	"Choice incendiary ammo"
+	{
+		"en"			"incendiary ammo"
+		"zho"			"燃燒彈藥"
+		"chi"			"燃烧弹药"
+	}
+	"Choice explosive ammo"
+	{
+		"en"			"explosive ammo"
+		"zho"			"爆炸彈藥"
+		"chi"			"爆炸弹药"
+	}
+	"Choice unlimited ammo"
+	{
+		"en"			"Set player to infinite reserve ammo mode"
+		"zho"			"設置玩家為無限備用彈藥模式"
+		"chi"			"设置玩家为无限备用弹药模式"
+	}
+	"Choice all common infected"
+	{
+		"en"			"All common infecteds"
+		"zho"			"所有普通感染者"
+		"chi"			"所有普通感染者"
+	}
+	"Choice all witch"
+	{
+		"en"			"All witches"
+		"zho"			"所有女巫"
+		"chi"			"所有女巫"
+	}
+	
+	"Choice laser box"
+	{
+		"en"			"Laser box"
+		"zho"			"雷射指示器盒"
+		"chi"			"激光指示器盒"
+	}
+	"Choice incendiary ammo box"
+	{
+		"en"			"Incendiary ammo box"
+		"zho"			"燃燒彈藥盒"
+		"chi"			"燃烧弹药盒"
+	}
+	"Choice explosive ammo box"
+	{
+		"en"			"Explosive ammo box"
+		"zho"			"爆炸彈藥盒"
+		"chi"			"爆炸弹药盒"
+	}
+	"Choice ammo pile"
+	{
+		"en"			"Ammo pile"
+		"zho"			"彈藥堆"
+		"chi"			"弹药堆"
+	}
+	"Choice heavy machine gun"
+	{
+		"en"			"Heavy machine gun"
+		"zho"			"重型機槍"
+		"chi"			"重型机枪"
+	}
+	"Choice minigun"
+	{
+		"en"			"Minigun"
+		"zho"			"迷你機槍"
+		"chi"			"迷你机枪"
+	}
+	
+	"Choice weapon primary"
+	{
+		"en"			"Primary weapons"
+		"zho"			"主武器"
+		"chi"			"主武器"
+	}
+	"Choice weapon secondary"
+	{
+		"en"			"Secondary weapons"
+		"zho"			"副武器"
+		"chi"			"副武器"
+	}
+	"Choice weapon grenade"
+	{
+		"en"			"Grenades"
+		"zho"			"投擲物"
+		"chi"			"投掷物"
+	}
+	"Choice weapon backpack item"
+	{
+		"en"			"Backpack items"
+		"zho"			"背包物品"
+		"chi"			"背包物品"
+	}
+	"Choice weapon temp health item"
+	{
+		"en"			"Temp health items"
+		"zho"			"臨時生命值物品"
+		"chi"			"临时生命值物品"
+	}
+	"Choice weapon carried item"
+	{
+		"en"			"Carried items"
+		"zho"			"可攜帶物品"
+		"chi"			"可携带物品"
+	}
+	"Choice barrel"
+	{
+		"en"			"Explosive barrel"
+		"zho"			"爆炸桶"
+		"chi"			"爆炸桶"
+	}
+	"Choice resource"
+	{
+		"en"			"Resource (Holdout mutation)"
+		"zho"			"資源 (Holdout突變模式)"
+		"chi"			"资源 (Holdout突变模式)"
+	}
+	"Choice alarm car"
+	{
+		"en"			"Alarm car"
+		"zho"			"警報車"
+		"chi"			"警报车"
+	}
+	
+	"Choice reset disable command"
+	{
+		"en"			"Reset disable commands"
+		"zho"			"重置禁止使用指令"
+		"chi"			"重置禁止使用指令"
+	}
+	
+	"Choice director on"
+	{
+		"en"			"Enable director"
+		"zho"			"開啟導演"
+		"chi"			"开启导演"
+	}
+	"Choice director off"
+	{
+		"en"			"Disable director"
+		"zho"			"關閉導演"
+		"chi"			"关闭导演"
+	}
+	"Choice director list"
+	{
+		"en"			"List director options"
+		"zho"			"列出導演選項"
+		"chi"			"列出导演选项"
+	}
+	"Choice director clear"
+	{
+		"en"			"Clear director options"
+		"zho"			"清除導演選項"
+		"chi"			"清除导演选项"
+	}
+	"Choice director lookup"
+	{
+		"en"			"Lookup director options"
+		"zho"			"查詢導演選項"
+		"chi"			"查询导演选项"
+	}
+	"Choice director quick settings"
+	{
+		"en"			"Quick settings"
+		"zho"			"快速設置"
+		"chi"			"快速设置"
+	}
+	
+    "Choice general"
+    {
+        "en"    "General"
+        "zho"   "通用"
+        "chi"   "通用"
+    }
+    "Choice spawning limits"
+    {
+        "en"    "Spawning limits"
+        "zho"   "生成限制"
+        "chi"   "生成限制"
+    }
+    "Choice EMS stage specific/related"
+    {
+        "en"    "EMS stage specific/related"
+        "zho"   "EMS 階段專用/相關"
+        "chi"   "EMS 阶段专用/相关"
+    }
+    "Choice finale specific/related"
+    {
+        "en"    "Finale specific/related"
+        "zho"   "救援專用/相關"
+        "chi"   "救援专用/相关"
+    }
+    "Choice gauntlet specific/related"
+    {
+        "en"    "Gauntlet specific/related"
+        "zho"   "衝刺型救援專用/相關"
+        "chi"   "冲刺型救援专用/相关"
+    }
+    "Choice versus specific/related"
+    {
+        "en"    "Versus specific/related"
+        "zho"   "對抗模式專用/相關"
+        "chi"   "对抗模式专用/相关"
+    }
+    "Choice scavenge specific/related"
+    {
+        "en"    "Scavenge specific/related"
+        "zho"   "清道夫模式專用/相關"
+        "chi"   "清道夫模式专用/相关"
+    }
+    "Choice survival specific/related"
+    {
+        "en"    "Survival specific/related"
+        "zho"   "生存模式專用/相關"
+        "chi"   "生存模式专用/相关"
+    }
+	"Choice mutation specific/related"
+    {
+        "en"    "Mutation specific/related"
+        "zho"   "突變模式專用/相關"
+        "chi"   "突变模式专用/相关"
+    }
+    "Choice callback functions"
+    {
+        "en"    "Callback functions"
+        "zho"   "回呼函數"
+        "chi"   "回呼函數"
+    }
+	
+	"Choice force finale start"
+	{
+		"en"			"Force the finale to start"
+		"zho"			"強制救援開始"
+		"chi"			"强制救援开始"
+	}
+	"Choice force finale rescue arrive"
+	{
+		"en"			"Force the finale rescue to arrive"
+		"zho"			"強制救援載具抵達"
+		"chi"			"强制救援载具抵达"
+	}
+	"Choice force next stage"
+	{
+		"en"			"Force the finale to next stage"
+		"zho"			"強制救援到下一階段"
+		"chi"			"强制救援到下一阶段"
+	}
+	"Choice game end"
+	{
+		"en"			"Force the game to end"
+		"zho"			"強制遊戲結束"
+		"chi"			"强制游戏结束"
+	}
+	
+	"Choice round end 1"
+	{
+		"en"			"Force the round to end (method 1)"
+		"zho"			"強制回合結束 (方法 1)"
+		"chi"			"强制回合结束 (方法 1)"
+	}
+	"Choice round end 2"
+	{
+		"en"			"Force the round to end (method 2)"
+		"zho"			"強制回合結束 (方法 2)"
+		"chi"			"强制回合结束 (方法 2)"
+	}
+	
+	"Choice remove active"
+	{
+		"en"			"Active weapon"
+		"zho"			"手中武器"
+		"chi"			"手中武器"
+	}
+	"Choice remove primary"
+	{
+		"en"			"Primary weapons"
+		"zho"			"主武器"
+		"chi"			"主武器"
+	}
+	"Choice remove secondary"
+	{
+		"en"			"Secondary weapons"
+		"zho"			"副武器"
+		"chi"			"副武器"
+	}
+	"Choice remove grenade"
+	{
+		"en"			"Grenades"
+		"zho"			"投擲物"
+		"chi"			"投掷物"
+	}
+	"Choice remove backpack item"
+	{
+		"en"			"Backpack items"
+		"zho"			"背包物品"
+		"chi"			"背包物品"
+	}
+	"Choice remove temp health item"
+	{
+		"en"			"Temp health items"
+		"zho"			"臨時生命值物品"
+		"chi"			"临时生命值物品"
+	}
+	"Choice remove carried item"
+	{
+		"en"			"Carried items"
+		"zho"			"可攜帶物品"
+		"chi"			"可携带物品"
+	}
+	
+	"Choice search weapon"
+	{
+		"en"			"Weapons and items"
+		"zho"			"武器與物品"
+		"chi"			"武器与物品"
+	}
+	"Choice search ammo and upgrade"
+	{
+		"en"			"Ammo and upgrades"
+		"zho"			"彈藥與升級類"
+		"chi"			"弹药与升级类"
+	}
+	"Choice search all"
+	{
+		"en"			"All entities"
+		"zho"			"所有實體"
+		"chi"			"所有实体"
+	}
+	
+	"Choice give incendiary ammo"
+	{
+		"en"			"Give incendiary ammo"
+		"zho"			"給予燃燒彈藥"
+		"chi"			"给予燃烧弹药"
+	}
+	"Choice give explosive ammo"
+	{
+		"en"			"Give explosive ammo"
+		"zho"			"給予爆炸彈藥"
+		"chi"			"给予爆炸弹药"
+	}
+	"Choice give laser sight"
+	{
+		"en"			"Give laser sight"
+		"zho"			"給予雷射瞄準器"
+		"chi"			"给予激光瞄准器"
+	}
+	"Choice remove incendiary ammo"
+	{
+		"en"			"Remove incendiary ammo"
+		"zho"			"移除燃燒彈藥"
+		"chi"			"移除燃烧弹药"
+	}
+	"Choice remove explosive ammo"
+	{
+		"en"			"Remove explosive ammo"
+		"zho"			"移除爆炸彈藥"
+		"chi"			"移除爆炸弹药"
+	}
+	"Choice remove laser sight"
+	{
+		"en"			"Remove laser sight"
+		"zho"			"移除雷射瞄準器"
+		"chi"			"移除激光瞄准器"
+	}
+	"Choice primary slot"
+	{
+		"en"    "Primary slot"
+		"zho"   "主武器欄"
+		"chi"   "主武器槽"
+	}
+
+	"Choice secondary slot"
+	{
+		"en"    "Secondary slot"
+		"zho"   "副武器欄"
+		"chi"   "副武器槽"
+	}
+
+	"Choice grenade slot"
+	{
+		"en"    "Grenade slot"
+		"zho"   "手榴彈欄"
+		"chi"   "手榴弹槽"
+	}
+
+	"Choice backpack item slot"
+	{
+		"en"    "Backpack item slot"
+		"zho"   "背包物品欄"
+		"chi"   "背包物品槽"
+	}
+
+	"Choice temp health item slot"
+	{
+		"en"    "Temporary health item slot"
+		"zho"   "臨時生命物品欄"
+		"chi"   "临时生命物品槽"
+	}
+	
+	//message
+	"Toggled god on target"
+	{
+		"#format"		"{1:t}"
+		"en"			"Toggled god on {1}."
+		"zho"			"切換 {1} 的無敵模式"
+		"chi"			"切换 {1} 的无敌模式"
+	}
+	"Reset god mode" 
+	{
+		"en"			"Reset god mode."
+		"zho"			"已重置無敵模式"
+		"chi"			"已重置无敌模式"
+	}
+	"Reset noclip mode" 
+	{
+		"en"			"Reset noclip mode."
+		"zho"			"已重置穿牆模式"
+		"chi"			"已重置穿墙模式"
+	}
+	
+	"Killed commons"
+	{
+		"en"  			"Killed all commons."
+		"zho" 			"已處死所有普感"
+		"chi" 			"已处死所有普感"
+	}
+	"Killed witches"
+	{
+		"en"  			"Killed all witches."
+		"zho" 			"已處死所有女巫"
+		"chi" 			"已处死所有女巫"
+	}
+	"Killed entity"
+	{
+		"#format"		"{1:t}"
+		"en"  			"Cleared {1}."
+		"zho" 			"已清除 {1}"
+		"chi" 			"已清除 {1}"
+	}
+	"Killed dropped weapons"
+	{
+		"en"  			"Cleared all dropped weapons."
+		"zho" 			"已清除所有丟棄的武器"
+		"chi" 			"已清除所有丢弃的武器"
+	}
+	"Killed dropped primary weapons"
+	{
+		"en"  			"Cleared dropped primary weapons."
+		"zho" 			"已清除丟棄的主武器"
+		"chi" 			"已清除丢弃的主武器"
+	}
+	"Killed dropped secondary weapons"
+	{
+		"en"  			"Cleared dropped secondary weapons."
+		"zho" 			"已清除丟棄的副武器"
+		"chi" 			"已清除丢弃的副武器"
+	}
+	"Killed dropped grenades"
+	{
+		"en"  			"Cleared dropped grenades."
+		"zho" 			"已清除丟棄的投擲物"
+		"chi" 			"已清除丢弃的投掷物"
+	}
+	"Killed dropped backpack items"
+	{
+		"en"  			"Cleared dropped backpack items."
+		"zho" 			"已清除丟棄的背包物品"
+		"chi" 			"已清除丢弃的背包物品"
+	}
+	"Killed dropped temp health items"
+	{
+		"en"  			"Cleared dropped temp health items."
+		"zho" 			"已清除丟棄的臨時生命值物品"
+		"chi" 			"已清除丢弃的临时生命值物品"
+	}
+	"Killed dropped carried items"
+	{
+		"en"  			"Cleared dropped carried items."
+		"zho" 			"已清除丟棄的可攜帶物品"
+		"chi" 			"已清除丢弃的可携带物品"
+	}
+	"Incapped player"
+	{
+		"#format"		"{1:t}"
+		"en"			"Incapped {1}."
+		"zho"			"已使 {1} 倒地"
+		"chi"			"已使 {1} 倒地"
+	}
+	
+	"Invalid weapon name"
+	{
+		"#format"		"{1:s}"
+		"en"			"Invalid weapon name \"{1}\"."
+		"zho"			"無效的武器名稱 \"{1}\""
+		"chi"			"无效的武器名称 \"{1}\""
+	}
+	"Gave item"
+	{
+		"#format"		"{1:t},{2:t}"
+		"en"			"Gave {1} {2}"
+		"zho"			"已給予 {1} {2}"
+		"chi"			"已给予 {1} {2}"
+	}
+	"Gave health"
+	{
+		"#format"		"{1:t}"
+		"en"			"Gave {1} health."
+		"zho"			"已給予 {1} 血量"
+		"chi"			"已给予 {1} 血量"
+	}
+	"Gave ammo"
+	{
+		"#format"		"{1:t}"
+		"en"			"Gave {1} ammo."
+		"zho"			"已給予 {1} 彈藥"
+		"chi"			"已给予 {1} 弹药"
+	}
+	
+	"Auto spawn enabled"
+	{
+		"en"			"Auto spawn enabled."
+		"zho"			"已啟用自動放置"
+		"chi"			"已启用自动放置"
+	}
+	"Auto spawn disabled"
+	{
+		"en"			"Auto spawn disabled."
+		"zho"			"已停用自動放置"
+		"chi"			"已停用自动放置"
+	}
+	
+	"Spawned infected"
+	{
+		"#format"		"{1:t}"
+		"en"			"Spawned {1}."
+		"zho"			"已生成 {1}"
+		"chi"			"已生成 {1}"
+	}
+	
+	"Try spawning infected"
+	{
+		"#format"		"{1:t}"
+		"en"			"Try spawning {1}."
+		"zho"			"嘗試生成 {1}"
+		"chi"			"嘗試生成 {1}"
+	}
+	
+	"Witch Bride"
+	{
+		"en"			"Witch bride"
+		"zho"			"新娘Witch"
+		"chi"			"新娘Witch"
+	}
+	"Horde"
+	{
+		"en"			"a horde"
+		"zho"			"屍潮"
+		"chi"			"尸潮"
+	}
+	"Common infected"
+	{
+		"en"			"common infected"
+		"zho"			"普通感染者"
+		"chi"			"普通感染者"
+	}
+	
+	"Dropped player"
+	{
+		"#format"		"{1:t},{2:t}"
+		"en"			"Dropped {1}'s {2}."
+		"zho"			"已丟出玩家 {1} 的 {2}"
+		"chi"			"已丢出玩家 {1} 的 {2}"
+	}
+	
+	"Teleported player"
+	{
+		"#format"		"{1:t},{2:t}"
+		"en"			"Teleported {1}'s to {2}."
+		"zho"			"已傳送 {1} 到 {2}"
+		"chi"			"已傳送 {1} 到 {2}"
+	}
+	"Teleport pos here"
+	{
+		"en"			"here"
+		"zho"			"這裡"
+		"chi"			"这里"
+	}
+	"Teleport pos start"
+	{
+		"en"			"start area"
+		"zho"			"起點區域"
+		"chi"			"起点区域"
+	}
+	"Teleport pos end"
+	{
+		"en"			"end area"
+		"zho"			"終點區域"
+		"chi"			"终点区域"
+	}
+	"Teleport pos finale"
+	{
+		"en"			"finale area"
+		"zho"			"救援區域"
+		"chi"			"救援区域"
+	}
+	"Teleport pos rescue vehicle"
+	{
+		"en"			"rescue vehicle"
+		"zho"			"救援載具"
+		"chi"			"救援载具"
+	}
+	"Teleport pos vector"
+	{
+		"#format"		"{1:.2f},{2:.2f},{3:.2f}"
+		"en"			"\"{1} {2} {3}\""
+		"zho"			"\"{1} {2} {3}\""
+		"chi"			"\"{1} {2} {3}\""
+	}
+	
+	"Unable to find start pos"
+	{
+		"en"			"Failed! Unable to find the start area."
+		"zho"			"失敗! 無法找到起點區域"
+		"chi"			"失敗! 无法找到起点区域"
+	}
+	"Unable to find end pos"
+	{
+		"en"			"Failed! Unable to find the end area."
+		"zho"			"失敗! 無法找到終點區域"
+		"chi"			"失败! 无法找到终点区域"
+	}
+	"Unable to find finale pos"
+	{
+		"en"			"Failed! Unable to find the finale area."
+		"zho"			"失敗! 無法找到救援區域"
+		"chi"			"失敗! 无法找到救援区域"
+	}
+	"Unable to find rescue vehicle pos"
+	{
+		"en"			"Failed! Unable to find the rescue vehicle position."
+		"zho"			"失敗! 無法找到救援載具位置"
+		"chi"			"失敗! 无法找到救援载具位置"
+	}
+	
+	"Forced finale start"
+	{
+		"en"			"Forced finale to start."
+		"zho"			"已強制救援開始"
+		"chi"			"已強制救援開始"
+	}
+	"Forced finale rescue arrive"
+	{
+		"en"			"Forced finale rescue to arrive."
+		"zho"			"已強制救援載具抵達"
+		"chi"			"已强制救援载具抵达"
+	}
+	"Forced finale to next stage"
+	{
+		"en"			"Forced finale to next stage."
+		"zho"			"已強制救援到下一階段"
+		"chi"			"已强制救援到下一阶段"
+	}
+	"Forced game end"
+	{
+		"en"			"Forced game to end."
+		"zho"			"已強制遊戲結束"
+		"chi"			"已强制游戏结束"
+	}
+	"Forced round end"
+	{
+		"en"			"Forced round to end."
+		"zho"			"已強制回合結束"
+		"chi"			"已强制回合结束"
+	}
+	
+	"Revived player"
+	{
+		"#format"		"{1:t}"
+		"en"			"Revived {1}."
+		"zho"			"已救起 {1}"
+		"chi"			"已救起 {1}"
+	}
+	"Defibed player"
+	{
+		"#format"		"{1:t}"
+		"en"			"Revived {1} by a defibrillator."
+		"zho"			"已電起 {1}"
+		"chi"			"已电起 {1}"
+	}
+	"Respawned player"
+	{
+		"#format"		"{1:t}"
+		"en"			"Respawned {1}."
+		"zho"			"已復活 {1}"
+		"chi"			"已复活 {1}"
+	}
+	
+	"Set player raw health"
+	{
+		"#format"		"{1:t},{2:d}"
+		"en"			"Set raw health of {1} to {2}."
+		"zho"			"設置 {1} 的實血量為 {2}"
+		"chi"			"设置 {1} 的实血量为 {2}"
+	}
+	"Set player temp health"
+	{
+		"#format"		"{1:t},{2:.1f}"
+		"en"			"Set temp health of {1} to {2}."
+		"zho"			"設置 {1} 的虛血量為 {2}"
+		"chi"			"设置 {1} 的虚血量为 {2}"
+	}
+	"Set player max health"
+	{
+		"#format"		"{1:t},{2:d}"
+		"en"			"Set max health of {1} to {2}."
+		"zho"			"設置 {1} 的最大血量為 {2}"
+		"chi"			"设置 {1} 的最大血量为 {2}"
+	}
+	
+	"Invalid health type"
+	{
+		"en"			"Invalid health type."
+		"zho"			"無效的血量類型"
+		"chi"			"无效的血量类型"
+	}
+	
+	"raw health"
+	{
+		"en"			"raw health"
+		"zho"			"實血量"
+		"chi"			"实血量"
+	}
+	"temp health"
+	{
+		"en"			"temp health"
+		"zho"			"虛血量"
+		"chi"			"虚血量"
+	}
+	"max health"
+	{
+		"en"			"max health"
+		"zho"			"最大血量"
+		"chi"			"最大血量"
+	}
+	"Set health hint"
+	{
+		"#format"		"{1:N},{2:t}"
+		"en"			"Use sm_health <amount> to set the {1} of {2}."
+		"zho"			"使用 sm_health <數值> 設置 {1} 的{2}"
+		"chi"			"使用 sm_health <数值> 设置 {1} 的{2}"
+	}
+	
+	"Dropped fire"
+	{
+		"en"			"Dropped a molotov."
+		"zho"			"已丟下一瓶火"
+		"chi"			"已丢下一瓶火"
+	}
+	"Dropped spit"
+	{
+		"en"			"Dropped a spitter goo."
+		"zho"			"已丟下一團酸液"
+		"chi"			"已丢下一团酸液"
+	}
+	"Dropped vomit jar"
+	{
+		"en"			"Dropped a vomit jar"
+		"zho"			"已丟下一瓶膽汁罐"
+		"chi"			"已丢下一瓶胆汁罐"
+	}
+	"Ran script"
+	{
+		"en"			"A script has been run."
+		"zho"			"已執行腳本"
+		"chi"			"已执行脚本"
+	}
+	"Ran console command"
+	{
+		"en"			"A console command has been run."
+		"zho"			"已執行控制台命令"
+		"chi"			"已执行控制台命令"
+	}
+	"Vomited"
+	{
+		"#format"		"{1:t}"
+		"en"			"Hit {1} with vomit."
+		"zho"			"已將膽汁效果賦予 {1}"
+		"chi"			"已将胆汁效果赋予 {1}"
+	}
+	"Vomited commons"
+	{
+		"en"			"Hit common infecteds with vomit."
+		"zho"			"已將膽汁效果賦予普通感染者"
+		"chi"			"已将胆汁效果赋予普通感染者"
+	}
+	"Vomited witches"
+	{
+		"en"			"Hit witches with vomit."
+		"zho"			"已將膽汁效果賦予女巫"
+		"chi"			"已将胆汁效果赋予女巫"
+	}
+	"Ignited"
+	{
+		"#format"		"{1:t}"
+		"en"			"Ignited {1}."
+		"zho"			"已點燃 {1}"
+		"chi"			"已点燃 {1}"
+	}
+	"Ignited commons"
+	{
+		"en"			"Ignited common infecteds."
+		"zho"			"已點燃普通感染者"
+		"chi"			"已点燃普通感染者"
+	}
+	"Ignited witches"
+	{
+		"en"			"Ignited witches."
+		"zho"			"已點燃女巫"
+		"chi"			"已点燃女巫"
+	}
+	"Extinguished"
+	{
+		"#format"		"{1:t}"
+		"en"			"Extinguished {1}."
+		"zho"			"已撲滅 {1} 的火"
+		"chi"			"已扑灭 {1} 的火"
+	}
+	"Extinguished commons"
+	{
+		"en"			"Extinguished common infecteds."
+		"zho"			"已撲滅普通感染者的火"
+		"chi"			"已扑灭普通感染者的火"
+	}
+	"Extinguished witches"
+	{
+		"en"			"Extinguished witches."
+		"zho"			"已撲滅女巫的火"
+		"chi"			"已扑灭女巫的火"
+	}
+	"Get map name"
+	{
+		"#format"		"{1:s}"
+		"en"			"Current map is: \"{1}\"."
+		"zho"			"目前地圖為: \"{1}\""
+		"chi"			"目前地图为: \"{1}\""
+	}
+	"Reset all infinite ammo modes" 
+	{
+		"en"			"Reset all infinite ammo modes."
+		"zho"			"已重置所有無限彈藥模式"
+		"chi"			"已重置所有无限弹药模式"
+	}
+	"Toggled infinite ammo on target"
+	{
+		"#format"		"{1:t}"
+		"en"			"Toggled infinite ammo on {1}."
+		"zho"			"切換 {1} 的無限彈藥模式"
+		"chi"			"切换 {1} 的无限弹药模式"
+	}
+	"Toggled infinite upgrade on target"
+	{
+		"#format"		"{1:t}"
+		"en"			"Toggled infinite upgrade ammo on {1}."
+		"zho"			"切換 {1} 的無限升級彈藥模式"
+		"chi"			"切换 {1} 的无限升级弹药模式"
+	}
+	"Toggled unlimited ammo on target"
+	{
+		"#format"		"{1:t}"
+		"en"			"Toggled infinite reserve ammo on {1}."
+		"zho"			"切換 {1} 的無限備用彈藥模式"
+		"chi"			"切换 {1} 的无限备用弹药模式"
+	}
+	
+	"Spawned entity"
+	{
+		"#format"		"{1:t}"
+		"en"			"Spawned {1}."
+		"zho"			"已生成 {1}"
+		"chi"			"已生成 {1}"
+	}
+	
+	"Toggled disable command"
+	{
+		"#format"		"{1:t}"
+		"en"			"Toggled disable {1} from using commands."
+		"zho"			"切換禁止 {1} 使用指令"
+		"chi"			"切换禁止 {1} 使用指令"
+	}
+	"Reset disable command" 
+	{
+		"en"			"Reset disable commands."
+		"zho"			"已重置禁止使用指令"
+		"chi"			"已重置禁止使用指令"
+	}
+	
+	"Disabled director" 
+	{
+		"en"			"Director disabled."
+		"zho"			"已關閉導演"
+		"chi"			"已关闭导演"
+	}
+	"Enabled director" 
+	{
+		"en"			"Director enabled."
+		"zho"			"已開啟導演"
+		"chi"			"已开启导演"
+	}
+	"Cleared director" 
+	{
+		"en"			"Director options cleared."
+		"zho"			"已清除導演選項"
+		"chi"			"已清除导演选项"
+	}
+	"Looked up director"
+	{
+		"#format"		"{1:s},{2:s}"
+		"en"			"The value of director option \"{1}\" is {2}."
+		"zho"			"導演選項 \"{1}\" 的值是 {2}"
+		"chi"			"导演选项 \"{1}\" 的值是 {2}"
+	}
+	"Modified director"
+	{
+		"#format"		"{1:s},{2:s}"
+		"en"			"Changed the value of director option \"{1}\" to {2}."
+		"zho"			"已變更導演選項 \"{1}\" 的值為 {2}"
+		"chi"			"已变更导演选项 \"{1}\" 的值为 {2}"
+	}
+	
+	"Switched player"
+	{
+		"#format"		"{1:t},{2:t}"
+		"en"			"Switched player {1} and {2}."
+		"zho"			"已交換玩家 {1} 與 {2}"
+		"chi"			"已交换玩家 {1} 与 {2}"
+	}
+	"Switched team"
+	{
+		"#format"		"{1:t},{2:t}"
+		"en"			"Switched player {1} to {2}."
+		"zho"			"已變更玩家 {1} 為 {2}"
+		"chi"			"已变更玩家 {1} 为 {2}"
+	}
+	"Unassigned team"
+	{
+		"en"			"unassigned team."
+		"zho"			"未指定隊伍"
+		"chi"			"未指定队伍"
+	}
+	"Idle"
+	{
+		"en"			"idle"
+		"zho"			"閒置"
+		"chi"			"闲置"
+	}
+	"Spectator team"
+	{
+		"en"			"spectator team"
+		"zho"			"旁觀者隊伍"
+		"chi"			"旁观者队伍"
+	}
+	"Survivor team"
+	{
+		"en"			"survivor team"
+		"zho"			"倖存者隊伍"
+		"chi"			"幸存者队伍"
+	}
+	"Infected team"
+	{
+		"en"			"infected team"
+		"zho"			"感染者隊伍"
+		"chi"			"感染者队伍"
+	}
+	"L4D1 team"
+	{
+		"en"			"l4d1 survivor team"
+		"zho"			"l4d1 倖存者隊伍"
+		"chi"			"l4d1 幸存者队伍"
+	}
+	
+	"Removed player"
+	{
+		"#format"		"{1:t},{2:t}"
+		"en"			"Removed {1}'s {2}."
+		"zho"			"已移除玩家 {1} 的 {2}"
+		"chi"			"已移除玩家 {1} 的 {2}"
+	}
+	
+	"Changed timescale"
+	{
+		"#format"		"{1:.2f}"
+		"en"			"Changed timescale to {1}."
+		"zho"			"時間縮放已變更為 {1}"
+		"chi"			"时间缩放已变更为 {1}"
+	}
+	
+	"Gave upgrade"
+	{
+		"#format"		"{1:t},{2:t},{3:t}"
+		"en"			"Gave {3} to {1}'s {2}."
+		"zho"			"已給予 {1} 的 {2} {3}"
+		"chi"			"已给予 {1} 的 {2} {3}"
+	}
+	"Removed upgrade"
+	{
+		"#format"		"{1:t},{2:t},{3:t}"
+		"en"			"Removed {3} from {1}'s {2}."
+		"zho"			"已從 {1} 的 {2} 中 移除 {3}"
+		"chi"			"已从 {1} 的 {2} 中 移除 {3}"
+	}
+	"Executed ent_fire"
+	{
+		"en"			"Executed ent_fire."
+		"zho"			"已執行 ent_fire"
+		"chi"			"已执行 ent_fire"
+	}
+	
+	//weapons
+	"weapon"
+    {
+        "en"			"weapon"
+        "zho"			"武器"
+        "chi"			"武器"
+    }
+    "weapon_molotov"
+    {
+        "en"			"molotov"
+        "zho"			"燃燒瓶"
+        "chi"			"燃烧瓶"
+    }
+    "weapon_pipe_bomb"
+    {
+        "en"			"pipebomb"
+        "zho"			"土制炸彈"
+        "chi"			"土质炸弹"
+    }
+    "weapon_vomitjar"
+    {
+        "en"			"vomitjar"
+        "zho"			"膽汁罐"
+        "chi"			"胆汁"
+    }
+    "weapon_first_aid_kit"
+    {
+        "en"			"medkit"
+        "zho"			"急救包"
+        "chi"			"急救包"
+    }
+    "weapon_pain_pills"
+    {
+        "en"			"pain pills"
+        "zho"			"止痛藥"
+        "chi"			"止痛药"
+    }
+    "weapon_adrenaline"
+    {
+        "en"			"adrenaline"
+        "zho"			"腎上腺素"
+        "chi"			"肾上腺素"
+    }
+    "weapon_upgradepack_explosive"
+    {
+        "en"			"explosive ammo pack"
+        "zho"			"高爆彈藥包"
+        "chi"			"高爆弹药包"
+    }
+    "weapon_upgradepack_incendiary"
+    {
+        "en"			"incendiary ammo pack"
+        "zho"			"燃燒彈藥包"
+        "chi"			"燃烧弹药包"
+    }
+    "weapon_defibrillator"
+    {
+        "en"			"defibrillator"
+        "zho"			"電擊器"
+        "chi"			"电击器"
+    }
+    "weapon_smg"
+    {
+        "en"			"smg"
+        "zho"			"衝鋒槍"
+        "chi"			"冲锋枪"
+    }
+    "weapon_smg_silenced"
+    {
+        "en"			"silenced smg"
+        "zho"			"消音衝鋒槍"
+        "chi"			"消音冲锋枪"
+    }
+    "weapon_smg_mp5"
+    {
+        "en"			"MP5"
+        "zho"			"MP5衝鋒槍"
+        "chi"			"MP5冲锋枪"
+    }
+    "weapon_shotgun_chrome"
+    {
+        "en"			"chrome shotgun"
+        "zho"			"鉻合金霰彈槍"
+        "chi"			"铬合金霰弹枪"
+    }
+    "weapon_pumpshotgun"
+    {
+        "en"			"pump shotgun"
+        "zho"			"泵動式霰彈槍"
+        "chi"			"泵动式霰弹枪"
+    }
+    "weapon_shotgun_spas"
+    {
+        "en"			"SPAS shotgun"
+        "zho"			"SPAS霰彈槍"
+        "chi"			"SPAS霰弹枪"
+    }
+    "weapon_autoshotgun"
+    {
+        "en"			"auto shotgun"
+        "zho"			"自動霰彈槍"
+        "chi"			"自动霰弹枪"
+    }
+    "weapon_rifle"
+    {
+        "en"			"M-16 assault rifle"
+        "zho"			"M-16 突擊步槍"
+        "chi"			"M-16 突击步枪"
+    }
+    "weapon_rifle_ak47"
+    {
+        "en"			"AK-47"
+        "zho"			"AK-47"
+        "chi"			"AK-47"
+    }
+    "weapon_rifle_desert"
+    {
+        "en"			"combat assault rifle"
+        "zho"			"戰鬥突擊步槍"
+        "chi"			"战斗突击步枪"
+    }
+    "weapon_rifle_sg552"
+    {
+        "en"			"SG 552"
+        "zho"			"SG 552"
+        "chi"			"SG 552"
+    }
+    "weapon_hunting_rifle"
+    {
+        "en"			"hunting rifle"
+        "zho"			"獵槍"
+        "chi"			"猎枪"
+    }
+    "weapon_sniper_military"
+    {
+        "en"			"military sniper rifle"
+        "zho"			"軍用狙擊槍"
+        "chi"			"军用狙击枪"
+    }
+    "weapon_sniper_scout"
+    {
+        "en"			"scout sniper rifle"
+        "zho"			"偵察狙擊槍"
+        "chi"			"侦察狙击枪"
+    }
+    "weapon_sniper_awp"
+    {
+        "en"			"AWP sniper rifle"
+        "zho"			"AWP狙擊槍"
+        "chi"			"AWP狙击枪"
+    }
+    "weapon_grenade_launcher"
+    {
+        "en"			"grenade launcher"
+        "zho"			"榴彈發射器"
+        "chi"			"榴弹发射器"
+    }
+    "weapon_rifle_m60"
+    {
+        "en"			"M60 machine gun"
+        "zho"			"M60機槍"
+        "chi"			"M60机枪"
+    }
+    "weapon_pistol"
+    {
+        "en"			"Pistol"
+        "zho"			"手槍"
+        "chi"			"手枪"
+    }
+    "weapon_pistol_magnum"
+    {
+        "en"			"Magnum pistol"
+        "zho"			"麥格農手槍"
+        "chi"			"马格南手枪"
+    }
+    "weapon_chainsaw"
+    {
+        "en"			"Chainsaw"
+        "zho"			"電鋸"
+        "chi"			"电锯"
+    }
+    "weapon_melee"
+    {
+        "en"			"melee weapon"
+        "zho"			"近戰武器"
+        "chi"			"近战武器"
+    }
+    "baseball_bat"
+    {
+        "en"			"baseball bat"
+        "zho"			"棒球棍"
+        "chi"			"棒球棍"
+    }
+    "cricket_bat"
+    {
+        "en"			"cricket bat"
+        "zho"			"板球棍"
+        "chi"			"板球棍"
+    }
+    "crowbar"
+    {
+        "en"			"crowbar"
+        "zho"			"撬棍"
+        "chi"			"撬棍"
+    }
+    "electric_guitar"
+    {
+        "en"			"guitar"
+        "zho"			"吉他"
+        "chi"			"吉他"
+    }
+    "fireaxe"
+    {
+        "en"			"fireaxe"
+        "zho"			"消防斧"
+        "chi"			"消防斧"
+    }
+    "frying_pan"
+    {
+        "en"			"frying pan"
+        "zho"			"平底鍋"
+        "chi"			"平底锅"
+    }
+    "golfclub"
+    {
+        "en"			"golf club"
+        "zho"			"高爾夫球杆"
+        "chi"			"高尔夫球杆"
+    }
+    "katana"
+    {
+        "en"			"katana"
+        "zho"			"武士刀"
+        "chi"			"武士刀"
+    }
+    "knife"
+    {
+        "en"			"knife"
+        "zho"			"小刀"
+        "chi"			"小刀"
+    }
+    "machete"
+    {
+        "en"			"machete"
+        "zho"			"開山刀"
+        "chi"			"开山刀"
+    }
+    "pitchfork"
+    {
+        "en"			"pitchfork"
+        "zho"			"乾草叉"
+        "chi"			"干草叉"
+    }
+    "shovel"
+    {
+        "en"			"shovel"
+        "zho"			"鏟子"
+        "chi"			"铲子"
+    }
+    "tonfa"
+    {
+        "en"			"tonfa"
+        "zho"			"警棍"
+        "chi"			"警棍"
+    }
+    "riotshield"
+    {
+        "en"			"riot shield"
+        "zho"			"防暴盾"
+        "chi"			"防暴盾"
+    }
+	"didgeridoo"
+    {
+        "en"			"didgeridoo"
+        "zho"			"迪吉里杜管"
+        "chi"			"迪吉里杜管"
+    }
+	//custom melees
+    "weapon_morgenstern"
+    {
+        "en"			"morgenstern (Dark Wood)"
+        "zho"			"晨曦之星 (Dark Wood)"
+        "chi"			"晨曦之星 (Dark Wood)"
+    }
+    "weapon_shadowhand"
+    {
+        "en"			"shadow hand (Dark Wood)"
+        "zho"			"暗影之手 (Dark Wood)"
+        "chi"			"暗影之手 (Dark Wood)"
+    }
+    "weapon_sof"
+    {
+        "en"			"sword of fire (Dark Wood)"
+        "zho"			"火焰之劍 (Dark Wood)"
+        "chi"			"火焰之剑 (Dark Wood)"
+    }
+    "weapon_chalice"
+    {
+        "en"			"chalice (Dark Wood)"
+        "zho"			"聖杯 (Dark Wood)"
+        "chi"			"圣杯 (Dark Wood)"
+    }
+	"custom_adidasskor"
+    {
+        "en"			"adidasskor (Road To F18)"
+        "zho"			"adidasskor (Road To F18)"
+        "chi"			"adidasskor (Road To F18)"
+    }
+	"custom_pickaxe"
+	{
+		"en"			"pickaxe (Road To F18)"
+		"zho"			"pickaxe (Road To F18)"
+		"chi"			"pickaxe (Road To F18)"
+	}
+	"custom_goodiebag"
+	{
+		"en"			"goodiebag (Road To F18)"
+		"zho"			"goodiebag (Road To F18)"
+		"chi"			"goodiebag (Road To F18)"
+	}
+	"custom_banger"
+	{
+		"en"			"banger (Road To F18)"
+		"zho"			"banger (Road To F18)"
+		"chi"			"banger (Road To F18)"
+	}
+	"custom_flaregun"
+	{
+		"en"			"flaregun (Road To F18)"
+		"zho"			"flaregun (Road To F18)"
+		"chi"			"flaregun (Road To F18)"
+	}
+	"guitarra"
+	{
+		"en"			"guitarra (Cambalache)"
+		"zho"			"guitarra (Cambalache)"
+		"chi"			"guitarra (Cambalache)"
+	}
+	"basto"
+	{
+		"en"			"basto (Cambalache)"
+		"zho"			"basto (Cambalache)"
+		"chi"			"basto (Cambalache)"
+	}
+	"skateboard"
+	{
+		"en"			"skateboard (Cambalache)"
+		"zho"			"skateboard (Cambalache)"
+		"chi"			"skateboard (Cambalache)"
+	}
+	"tramontina"
+	{
+		"en"			"tramontina (Cambalache)"
+		"zho"			"tramontina (Cambalache)"
+		"chi"			"tramontina (Cambalache)"
+	}
+	"llave_de_paso"
+	{
+		"en"			"llave_de_paso (Cambalache)"
+		"zho"			"llave_de_paso (Cambalache)"
+		"chi"			"llave_de_paso (Cambalache)"
+	}
+	"bajo"
+	{
+		"en"			"bajo (Cambalache)"
+		"zho"			"bajo (Cambalache)"
+		"chi"			"bajo (Cambalache)"
+	}
+	"bordeadora"
+	{
+		"en"			"bordeadora (Cambalache)"
+		"zho"			"bordeadora (Cambalache)"
+		"chi"			"bordeadora (Cambalache)"
+	}
+	"copa_hunter"
+	{
+		"en"			"copa_hunter (Cambalache)"
+		"zho"			"copa_hunter (Cambalache)"
+		"chi"			"copa_hunter (Cambalache)"
+	}
+	"platillo"
+	{
+		"en"			"platillo (Cambalache)"
+		"zho"			"platillo (Cambalache)"
+		"chi"			"platillo (Cambalache)"
+	}
+	"sable_sanma"
+	{
+		"en"			"sable_sanma (Cambalache)"
+		"zho"			"sable_sanma (Cambalache)"
+		"chi"			"sable_sanma (Cambalache)"
+	}
+	"bow"
+	{
+		"en"			"bow (Wild Ride)"
+		"zho"			"bow (Wild Ride)"
+		"chi"			"bow (Wild Ride)"
+	}
+	"flamethrower"
+	{
+		"en"			"flamethrower (Wild Ride)"
+		"zho"			"flamethrower (Wild Ride)"
+		"chi"			"flamethrower (Wild Ride)"
+	}
+	"m72law"
+	{
+		"en"			"m72law (Wild Ride)"
+		"zho"			"m72law (Wild Ride)"
+		"chi"			"m72law (Wild Ride)"
+	}
+	"sentry"
+	{
+		"en"			"sentry (Wild Ride)"
+		"zho"			"sentry (Wild Ride)"
+		"chi"			"sentry (Wild Ride)"
+	}
+	"syringe_gun"
+	{
+		"en"			"syringe_gun (Wild Ride)"
+		"zho"			"syringe_gun (Wild Ride)"
+		"chi"			"syringe_gun (Wild Ride)"
+	}
+	"khopesh"
+	{
+		"en"			"khopesh (Vox Aeterna)"
+		"zho"			"khopesh (Vox Aeterna)"
+		"chi"			"khopesh (Vox Aeterna)"
+	}
+	"spear"
+	{
+		"en"			"spear (proDEUS Requiem)"
+		"zho"			"spear (proDEUS Requiem)"
+		"chi"			"spear (proDEUS Requiem)"
+	}
+	"keycard"
+	{
+		"en"			"keycard (proDEUS Requiem)"
+		"zho"			"keycard (proDEUS Requiem)"
+		"chi"			"keycard (proDEUS Requiem)"
+	}
+	"kopis"
+	{
+		"en"			"kopis (proDEUS Requiem)"
+		"zho"			"kopis (proDEUS Requiem)"
+		"chi"			"kopis (proDEUS Requiem)"
+	}
+	"torch"
+	{
+		"en"			"torch (Lost and Damned)"
+		"zho"			"torch (Lost and Damned)"
+		"chi"			"torch (Lost and Damned)"
+	}
+	"snow_shovel"
+	{
+		"en"			"snow_shovel (Cold Front)"
+		"zho"			"snow_shovel (Cold Front)"
+		"chi"			"snow_shovel (Cold Front)"
+	}
+	
+    "weapon_gascan"
+    {
+        "en"			"gas can"
+        "zho"			"汽油桶"
+        "chi"			"汽油桶"
+    }
+    "weapon_fireworkcrate"
+    {
+        "en"			"fireworks"
+        "zho"			"煙火"
+        "chi"			"烟火"
+    }
+    "weapon_propanetank"
+    {
+        "en"			"propane tank"
+        "zho"			"瓦斯桶"
+        "chi"			"瓦斯桶"
+    }
+    "weapon_oxygentank"
+    {
+        "en"			"oxygen tank"
+        "zho"			"氧氣瓶"
+        "chi"			"氧气瓶"
+    }
+    "weapon_gnome"
+    {
+        "en"			"gnome"
+        "zho"			"地精"
+        "chi"			"地精"
+    }
+    "weapon_cola_bottles"
+    {
+        "en"			"cola"
+        "zho"			"可樂"
+        "chi"			"可乐"
+    }
+    "weapon_ammo"
+    {
+        "en"			"ammo pile"
+        "zho"			"彈藥堆"
+        "chi"			"弹药堆"
+    }
+	
+	//infecteds
+	//l4d2 uncommon
+	"common_male_jimmy"
+	{
+		"en"			"Jimmy"
+		"zho"			"Jimmy"
+		"chi"			"Jimmy"
+	}
+	"common_male_ceda"
+	{
+		"en"			"Ceda"
+		"zho"			"Ceda"
+		"chi"			"Ceda"
+	}
+	"common_male_clown"
+	{
+		"en"			"Clown"
+		"zho"			"小丑"
+		"chi"			"小丑"
+	}
+	"common_male_mud"
+	{
+		"en"			"Mudman"
+		"zho"			"泥人"
+		"chi"			"泥人"
+	}
+	"common_male_roadcrew"
+	{
+		"en"			"Roadcrew"
+		"zho"			"工地工人"
+		"chi"			"工地工人"
+	}
+	"common_male_riot"
+	{
+		"en"			"Riot"
+		"zho"			"鎮暴警察"
+		"chi"			"镇暴警察"
+	}
+	"common_male_fallen_survivor"
+	{
+		"en"			"Fallen Survivor"
+		"zho"			"墮落倖存者"
+		"chi"			"堕落幸存者"
+	}
+	//l4d1 uncommons
+	"common_male_ceda_l4d1"
+	{
+		"en"			"Ceda"
+		"zho"			"Ceda"
+		"chi"			"Ceda"
+	}
+	"common_male_mud_l4d1"
+	{
+		"en"			"Mudman"
+		"zho"			"泥人"
+		"chi"			"泥人"
+	}
+	"common_male_roadcrew_l4d1"
+	{
+		"en"			"Roadcrew"
+		"zho"			"工地工人"
+		"chi"			"工地工人"
+	}
+	"common_male_riot_l4d1"
+	{
+		"en"			"Riot"
+		"zho"			"鎮暴警察"
+		"chi"			"镇暴警察"
+	}
+	"common_male_fallen_survivor_l4d1"
+	{
+		"en"			"Fallen Survivor"
+		"zho"			"墮落倖存者"
+		"chi"			"堕落幸存者"
+	}
+	//l4d2 male
+	"common_male_biker"
+	{
+		"en"			"Biker"
+		"zho"			"Biker"
+		"chi"			"Biker"
+	}
+	"common_male_formal"
+	{
+		"en"			"Formal"
+		"zho"			"Formal"
+		"chi"			"Formal"
+	}
+	"common_male_polo_jeans"
+	{
+		"en"			"Polo Jeans"
+		"zho"			"Polo Jeans"
+		"chi"			"Polo Jeans"
+	}
+	"common_male_tshirt_cargos"
+	{
+		"en"			"T-shirt Cargos"
+		"zho"			"T-shirt Cargos"
+		"chi"			"T-shirt Cargos"
+	}
+	"common_male_tanktop_jeans"
+	{
+		"en"			"Tank top jeans"
+		"zho"			"Tank top jeans"
+		"chi"			"Tank top jeans"
+	}
+	"common_male_tanktop_overalls"
+	{
+		"en"			"Tank top overalls"
+		"zho"			"Tank top overalls"
+		"chi"			"Tank top overalls"
+	}
+	"common_male_dressshirt_jeans"
+	{
+		"en"			"Dress shirt jeans"
+		"zho"			"Dress shirt jeans"
+		"chi"			"Dress shirt jeans"
+	}
+	//l4d1 male
+	"common_male01"
+	{
+		"en"			"Male 01"
+		"zho"			"Male 01"
+		"chi"			"Male 01"
+	}
+	"common_male02"
+	{
+		"en"			"Male 02"
+		"zho"			"Male 02"
+		"chi"			"Male 02"
+	}
+	"common_male_suit"
+	{
+		"en"			"Suit"
+		"zho"			"Suit"
+		"chi"			"Suit"
+	}
+	"common_male_rural01"
+	{
+		"en"			"Rural 01"
+		"zho"			"Rural 01"
+		"chi"			"Rural 01"
+	}
+	"common_worker_male01"
+	{
+		"en"			"Worker 01"
+		"zho"			"Worker 01"
+		"chi"			"Worker 01"
+	}
+	"common_police_male01"
+	{
+		"en"			"Police 01"
+		"zho"			"Police 01"
+		"chi"			"Police 01"
+	}
+	"common_military_male01"
+	{
+		"en"			"Military 01"
+		"zho"			"Military 01"
+		"chi"			"Military 01"
+	}
+	"common_surgeon_male01"
+	{
+		"en"			"Surgeon 01"
+		"zho"			"Surgeon 01"
+		"chi"			"Surgeon 01"
+	}
+	"common_patient_male01"
+	{
+		"en"			"Patient 01"
+		"zho"			"Patient 01"
+		"chi"			"Patient 01"
+	}
+	"common_male_pilot"
+	{
+		"en"			"Pilot"
+		"zho"			"Pilot"
+		"chi"			"Pilot"
+	}
+	"common_tsaagent_male01"
+	{
+		"en"			"TSA agent 01"
+		"zho"			"TSA agent 01"
+		"chi"			"TSA agent 01"
+	}
+	"common_male_baggagehandler_01"
+	{
+		"en"			"Baggage handler 01"
+		"zho"			"Baggage handler 01"
+		"chi"			"Baggage handler 01"
+	}
+	"common_male_baggagehandler_02"
+	{
+		"en"			"Baggage handler 02"
+		"zho"			"Baggage handler 02"
+		"chi"			"Baggage handler 02"
+	}
+	//l4d2 female
+	"common_female_formal"
+	{
+		"en"			"Formal"
+		"zho"			"Formal"
+		"chi"			"Formal"
+	}
+	"common_female_tshirt_skirt"
+	{
+		"en"			"T-shirt_skirt"
+		"zho"			"T-shirt_skirt"
+		"chi"			"T-shirt_skirt"
+	}
+	"common_female_tanktop_jeans"
+	{
+		"en"			"Tank top jeans"
+		"zho"			"Tank top jeans"
+		"chi"			"Tank top jeans"
+	}
+	//l4d1 female
+	"common_female01"
+	{
+		"en"			"Female 01"
+		"zho"			"Female 01"
+		"chi"			"Female 01"
+	}
+	"common_female01_suit"
+	{
+		"en"			"Suit 01"
+		"zho"			"Suit 01"
+		"chi"			"Suit 01"
+	}
+	"common_female_rural01"
+	{
+		"en"			"Rural 01"
+		"zho"			"Rural 01"
+		"chi"			"Rural 01"
+	}
+	"common_female_nurse01"
+	{
+		"en"			"Nurse 01"
+		"zho"			"Nurse 01"
+		"chi"			"Nurse 01"
+	}
+	"common_female_baggagehandler_01"
+	{
+		"en"			"Baggage handler 01"
+		"zho"			"Baggage handler 01"
+		"chi"			"Baggage handler 01"
+	}
+	
+	//Entity
+	"witch"
+	{
+		"en"			"witch"
+		"zho"			"女巫"
+		"chi"			"女巫"
+	}
+	"infected"
+	{
+		"en"			"common infected"
+		"zho"			"普通感染者"
+		"chi"			"普通感染者"
+	}
+	"upgrade_laser_sight"
+	{
+		"en"			"laser box"
+		"zho"			"雷射指示器盒"
+		"chi"			"激光指示器盒"
+	}
+	"upgrade_ammo_incendiary"
+	{
+		"en"			"incendiary ammo box"
+		"zho"			"燃燒彈藥盒"
+		"chi"			"燃烧弹药盒"
+	}
+	"upgrade_ammo_explosive"
+	{
+		"en"			"explosive ammo box"
+		"zho"			"爆炸彈藥盒"
+		"chi"			"爆炸弹药盒"
+	}
+	"weapon_ammo_spawn"
+	{
+		"en"			"ammo pile"
+		"zho"			"彈藥堆"
+		"chi"			"弹药堆"
+	}
+	"prop_minigun"
+	{
+		"en"			"heavy machine gun"
+		"zho"			"重型機槍"
+		"chi"			"重型机枪"
+	}
+	"prop_minigun_l4d1"
+	{
+		"en"			"minigun"
+		"zho"			"迷你機槍"
+		"chi"			"迷你机枪"
+	}
+	
+	"laser_sight"
+	{
+		"en"			"laser sight"
+		"zho"			"雷射瞄准器"
+		"chi"			"激光瞄准器"
+	}
+	"explosive_ammo"
+	{
+		"en"			"explosive ammo"
+		"zho"			"爆炸彈藥"
+		"chi"			"爆炸弹药"
+	}
+	"incendiary_ammo"
+	{
+		"en"			"incendiary ammo"
+		"zho"			"燃燒彈藥"
+		"chi"			"燃烧弹药"
+	}
+}

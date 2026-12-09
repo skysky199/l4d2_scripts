@@ -1,0 +1,11 @@
+"AddonInfo"
+{
+	addonSteamAppID		550
+	addontitle		"Hold Shove and Switch Fix"
+	addonDescription 	"Fixes a bug that prevents a client from continuing to shove when the weapon is switched while still holding down the shove button (M2)."
+	addonauthor		"skysky199"
+	addonauthorSteamID	"STEAM_1:0:56199937"
+	addonURL0		""
+
+	addonContent_Script 	1
+}
