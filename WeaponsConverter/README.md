@@ -42,9 +42,14 @@ Paths:
 Can be `""` (represents delete), code name or `rng_(code name)`.<br>※The difference between having or not having `rng_` is shown in the two images above.
 
 Examples:
-
-| :--- |
-| weapon_smg = "weapon_pipe_bomb"<br>weapon_smg_silenced = "weapon_gascan"<br>weapon_grenade_launcher = "tier2_any"<br>electric_guitar = "any_upgrade"<br>weapon_first_aid_kit = ""<br>weapon_gascan = "rng_any_item"<br>|
+```
+weapon_smg = "weapon_pipe_bomb"
+weapon_smg_silenced = "weapon_gascan"
+weapon_grenade_launcher = "tier2_any"
+electric_guitar = "any_upgrade"
+weapon_first_aid_kit = ""
+weapon_gascan = "rng_any_item"
+```
 
 #### `codenames.tbl`
 
@@ -55,15 +60,30 @@ Examples:
 
 Example:
 Set following code name in codenames.tbl.
-| :--- |
-|{<br>NoPipe =<br>[<br>	"weapon_vomitjar"<br>	"weapon_molotov"<br>]<br>}<br>|
+```
+{
+    NoPipe =
+    [
+        "weapon_vomitjar"
+        "weapon_molotov"
+    ]
+}
+```
 
 Set the convert.tbl like this
-| :--- | ...<br>	weapon_pipe_bomb = "NoPipe"<br>...<br>|
+```
+...
+	weapon_pipe_bomb = "NoPipe"
+...
+```
 
 or
 
-| :--- | ...<br>	weapon_pipe_bomb = "rng_NoPipe"<br>...<br>|
+```
+...
+	weapon_pipe_bomb = "rng_NoPipe"
+...
+```
 
 This converts pipe bombs to molotovs or vomit jars randomly.
 
@@ -73,15 +93,15 @@ This converts pipe bombs to molotovs or vomit jars randomly.
 
 > 僅於區域/專用伺服器生效
 
-回合開始時，轉換武器。
+回合開始時 轉換武器
 
 ### 注意事項
 
-* 武器 = 槍/近戰/投擲物/包電/藥/升級類/可以拿的物品。
-* 並非使用 `DirectionOption` table 中的 `AllowWeaponSpawn` 與 `ConvertWeaponSpawn`。
-* 避免衝突的代價是沒有 100% 成功轉換。
-* 對於禁止墮落倖存者裝備特定物品，使用 [Fallen Survivor Item Controller](https://steamcommunity.com/sharedfiles/filedetails/?id=3350332993)。
-* 由於預設是無武器進行轉換，所以需要修改設定，否則腳本無效。
+* 武器 = 槍/近戰/投擲物/包電/藥/升級類/可以拿的物品
+* 並非使用 `DirectionOption` table 中的 `AllowWeaponSpawn` 與 `ConvertWeaponSpawn`
+* 避免衝突的代價是沒有 100% 成功轉換
+* 對於禁止墮落倖存者裝備特定物品，使用 [Fallen Survivor Item Controller](https://steamcommunity.com/sharedfiles/filedetails/?id=3350332993)
+* 由於預設是無武器進行轉換，所以需要修改設定，否則腳本無效
 
 ### 設定檔
 
@@ -95,19 +115,24 @@ This converts pipe bombs to molotovs or vomit jars randomly.
 | 設定 | 預設值 | 說明 |
 | :--- | :---: | :--- |
 | `WeaponCount`<br>`PistolCount`<br>`MagnumCount`<br>`MeleeCount`<br>`GernadeCount` | `[4 4]`<br>`[4 4]`<br>`[4 4]`<br>`[1 1]`<br>`[1 1]` | 轉換的武器/小槍/麥格農/近戰/投擲物數量。<br>不包含 m60 與榴彈發射器。<br>※`[min max]`<br>※>= 0 |
-| `StartCheckpoint`<br>`EndCheckpoint`<br>`Finale` | `true`<br>`true`<br>`true` | 如果為 false，在那些區域的武器不會被轉換。 |
-| `ValidateMelee` | `false` | 如果為 true，檢查近戰是否確實生成。<br>如果沒有生成，隨機選擇其他近戰再嘗試生成。 |
-| `ReplaceSame` | `false` | 如果為 true，跳過轉換和被轉換的武器是否相同的檢查。 |
-| `PrintConsole` | `false` | 如果為 true，在控制台顯示轉換情況。 |
+| `StartCheckpoint`<br>`EndCheckpoint`<br>`Finale` | `true`<br>`true`<br>`true` | 如果為 false 在那些區域的武器不會被轉換 |
+| `ValidateMelee` | `false` | 如果為 true 檢查近戰是否確實生成 <br>如果沒有生成，隨機選擇其他近戰再嘗試生成 |
+| `ReplaceSame` | `false` | 如果為 true 跳過轉換和被轉換的武器是否相同的檢查 |
+| `PrintConsole` | `false` | 如果為 true 在控制台顯示轉換情況 |
 
 #### `convert.tbl`
 
-可以是 `""`（代表刪除）、代號，或是 `rng_代號`。<br>※有無 `rng_` 的差別看上面 2 圖。
+可以是 `""`（代表刪除）、代號，或是 `rng_代號`。<br>※有無 `rng_` 的差別看上面 2 圖
 
 範例：
-
-| :--- |
-| weapon_smg = "weapon_pipe_bomb"<br>weapon_smg_silenced = "weapon_gascan"<br>weapon_grenade_launcher = "tier2_any"<br>electric_guitar = "any_upgrade"<br>weapon_first_aid_kit = ""<br>weapon_gascan = "rng_any_item"<br>|
+```
+weapon_smg = "weapon_pipe_bomb"
+weapon_smg_silenced = "weapon_gascan"
+weapon_grenade_launcher = "tier2_any"
+electric_guitar = "any_upgrade"
+weapon_first_aid_kit = ""
+weapon_gascan = "rng_any_item"
+```
 
 #### `codenames.tbl`
 
@@ -118,14 +143,30 @@ This converts pipe bombs to molotovs or vomit jars randomly.
 
 範例:
 在 codenames.tbl 設定以下:
-| :--- |
-|{<br>NoPipe =<br>[<br>	"weapon_vomitjar"<br>	"weapon_molotov"<br>]<br>}<br>|
+```
+{
+    NoPipe =
+    [
+        "weapon_vomitjar"
+        "weapon_molotov"
+    ]
+}
+```
 
 然後在 convert.tbl 設定以下
-| :--- | ...<br>	weapon_pipe_bomb = "NoPipe"<br>...<br>|
+```
+...
+	weapon_pipe_bomb = "NoPipe"
+...
+```
+
 
 或
 
-| :--- | ...<br>	weapon_pipe_bomb = "rng_NoPipe"<br>...<br>|
+```
+...
+	weapon_pipe_bomb = "rng_NoPipe"
+...
+```
 
 這會將土製炸彈隨機轉換為汽油彈或膽汁罐
