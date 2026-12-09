@@ -114,7 +114,7 @@ Olive green = `"\x05"` = `"{olive}"`
 
 ### 設定檔
 
-Setting file path:
+路徑:
 - `\ems\si spawner\option.tbl`
 - `\ems\si spawner\settings.tbl`
 - `\ems\si spawner\maps\(map name).tbl`
