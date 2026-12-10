@@ -12,7 +12,7 @@
 
 ### Requirements
 
-- [Lib Collections](https://steamcommunity.com/workshop/filedetails/?id=3426183287) (`steam://url/CommunityFilePage/3426183287`)
+- [Lib Collections](../../main/LibCollections) (`steam://url/CommunityFilePage/3426183287`)
 
 Disable slowing down SIs (special infecteds) when they are being shot.
 
@@ -32,7 +32,7 @@ Path: `\ems\disableshootslowdown\settings.txt`
 
 ### 需求
 
-- [Lib Collections](https://steamcommunity.com/workshop/filedetails/?id=3426183287) (`steam://url/CommunityFilePage/3426183287`)
+- [Lib Collections](../../main/LibCollections) (`steam://url/CommunityFilePage/3426183287`)
 
 特感被射時不會減速
 

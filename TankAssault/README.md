@@ -12,7 +12,7 @@
 
 ### Requirements
 
-- [Lib Collections](https://steamcommunity.com/workshop/filedetails/?id=3426183287) (`steam://url/CommunityFilePage/3426183287`)
+- [Lib Collections](../../main/LibCollections) (`steam://url/CommunityFilePage/3426183287`)
 
 Tank will go straight after the survivors when it spawns, instead of possibly waiting around.
 
@@ -24,6 +24,6 @@ Tank will go straight after the survivors when it spawns, instead of possibly wa
 
 ### 需求
 
-- [Lib Collections](https://steamcommunity.com/workshop/filedetails/?id=3426183287) (`steam://url/CommunityFilePage/3426183287`)
+- [Lib Collections](../../main/LibCollections) (`steam://url/CommunityFilePage/3426183287`)
 
 Tank出生後會直接去找倖存者們出來打球而不是在原地偷懶

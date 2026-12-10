@@ -12,7 +12,7 @@
 
 ### Requirements
 
-- [Lib Collections](https://steamcommunity.com/workshop/filedetails/?id=3426183287) (`steam://url/CommunityFilePage/3426183287`)
+- [Lib Collections](../../main/LibCollections) (`steam://url/CommunityFilePage/3426183287`)
 
 When map is about to transition, automatically commit suicide and save current weapons' data.
 Automatically equip the weapons when next round start.
@@ -57,7 +57,7 @@ Olive green = `\x05` = `{olive}`
 
 ### 需求
 
-- [Lib Collections](https://steamcommunity.com/workshop/filedetails/?id=3426183287) (`steam://url/CommunityFilePage/3426183287`)
+- [Lib Collections](../../main/LibCollections) (`steam://url/CommunityFilePage/3426183287`)
 
 地圖將結算時, 自動執行自殺並保存武器資料
 下關開始時自動裝備保存的武器

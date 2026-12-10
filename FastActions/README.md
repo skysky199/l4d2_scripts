@@ -14,7 +14,7 @@ Change using duration of medkits, defibrillators, upgrade ammo packs and revivin
 
 ### Requirements
 
-- [Lib Collections](https://steamcommunity.com/workshop/filedetails/?id=3426183287) (`steam://url/CommunityFilePage/3426183287`)
+- [Lib Collections](../../main/LibCollections) (`steam://url/CommunityFilePage/3426183287`)
 
 ### Enable conditions
 
@@ -42,7 +42,7 @@ Path: `\ems\fastactions\settings.tbl`
 
 ### 需求
 
-- [Lib Collections](https://steamcommunity.com/workshop/filedetails/?id=3426183287) (`steam://url/CommunityFilePage/3426183287`)
+- [Lib Collections](../../main/LibCollections) (`steam://url/CommunityFilePage/3426183287`)
 
 變更醫療包/電擊器/彈藥包/拉人的執行時間
 

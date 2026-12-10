@@ -10,12 +10,12 @@
 
 > Works on local/dedicated servers only.  
 > If nothing unexpected happens, this won’t be updated anymore.  
-> [Integrated ver.](https://steamcommunity.com/sharedfiles/filedetails/?id=3489714385) (`steam://url/CommunityFilePage/3489714385`)  
+> [Integrated ver.](../../main/AdminCommands_Director) (`steam://url/CommunityFilePage/3489714385`)  
 
 ### Requirements
 
-- [Scripted Mode](https://steamcommunity.com/sharedfiles/filedetails/?id=3401924807) (`steam://url/CommunityFilePage/3401924807`)
-- [Lib Collections](https://steamcommunity.com/workshop/filedetails/?id=3426183287) (`steam://url/CommunityFilePage/3426183287`)
+- [Scripted Mode](../../main/EnableScriptedMode) (`steam://url/CommunityFilePage/3401924807`)
+- [Lib Collections](../../main/LibCollections) (`steam://url/CommunityFilePage/3426183287`)
 
 Change the value of directior options in non-mutation mode. (Not all of them are effective.)
 Usage: play normal campaign-mode game but with certain mutation mode settings.
@@ -24,7 +24,7 @@ What are directior options:
 https://developer.valvesoftware.com/wiki/Left_4_Dead_2/Scripting/Director_Scripts#DirectorOptions
 
 Console Variables modifier:
-→ [Portal](https://steamcommunity.com/sharedfiles/filedetails/?id=3356288201)
+→ [Portal](../../main/ConsoleVariablesModifier)
 
 ### Setting file
 
@@ -76,12 +76,12 @@ Commonly used options (maybe?):
 
 > 僅於區域/專用伺服器生效  
 > 沒意外的話 此處不再更新  
-> [整合版](https://steamcommunity.com/sharedfiles/filedetails/?id=3489714385) (`steam://url/CommunityFilePage/3489714385`)  
+> [整合版](../../main/AdminCommands_Director) (`steam://url/CommunityFilePage/3489714385`)  
 
 ### 需求
 
-- [Scripted Mode](https://steamcommunity.com/sharedfiles/filedetails/?id=3401924807) (`steam://url/CommunityFilePage/3401924807`)
-- [Lib Collections](https://steamcommunity.com/workshop/filedetails/?id=3426183287) (`steam://url/CommunityFilePage/3426183287`)
+- [Scripted Mode](../../main/EnableScriptedMode) (`steam://url/CommunityFilePage/3401924807`)
+- [Lib Collections](../../main/LibCollections) (`steam://url/CommunityFilePage/3426183287`)
 
 在非突變模式下 變更導演選項設定 (不是所有的選項都有效)
 用途: 在普通戰役類模式達到部分突變模式的玩法
@@ -91,7 +91,7 @@ https://developer.valvesoftware.com/wiki/Left_4_Dead_2/Scripting/Director_Script
 (不建議看中文版頁面 因為有缺漏)
 
 變更控制台變數:
-→ [Portal](https://steamcommunity.com/sharedfiles/filedetails/?id=3356288201)
+→ [Portal](../../main/ConsoleVariablesModifier)
 
 ### 設定檔
 

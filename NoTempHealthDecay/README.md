@@ -12,7 +12,7 @@
 
 ### Requirements
 
-- [Lib Collections](https://steamcommunity.com/workshop/filedetails/?id=3426183287) (`steam://url/CommunityFilePage/3426183287`)
+- [Lib Collections](../../main/LibCollections) (`steam://url/CommunityFilePage/3426183287`)
 
 Temp health won’t decrease until someone has left the safe area.
 ※"Temp health" here refers to health gained from medicine and health while incapped.
@@ -34,7 +34,7 @@ Path: `\ems\nodamages\settings.tbl`
 
 ### 需求
 
-- [Lib Collections](https://steamcommunity.com/workshop/filedetails/?id=3426183287) (`steam://url/CommunityFilePage/3426183287`)
+- [Lib Collections](../../main/LibCollections) (`steam://url/CommunityFilePage/3426183287`)
 
 尚未有人離開安全區域前,  虛血不會減少
 ※此處虛血 = 吃藥的血量與倒地的血量

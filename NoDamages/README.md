@@ -12,7 +12,7 @@
 
 ### Requirements
 
-- [Lib Collections](https://steamcommunity.com/workshop/filedetails/?id=3426183287) (`steam://url/CommunityFilePage/3426183287`)
+- [Lib Collections](../../main/LibCollections) (`steam://url/CommunityFilePage/3426183287`)
 
 Immune damages (except for falling and drown) until someone has left the safe area. (Entity property method, if Scripted Mode is not enabled.)
 (Including the kill command of Admin System script.)
@@ -33,7 +33,7 @@ Path: `\ems\nodamages\settings.tbl`
 
 ### 需求
 
-- [Lib Collections](https://steamcommunity.com/workshop/filedetails/?id=3426183287) (`steam://url/CommunityFilePage/3426183287`)
+- [Lib Collections](../../main/LibCollections) (`steam://url/CommunityFilePage/3426183287`)
 
 尚未有人離開安全區域前,  免疫除摔落/溺水的傷害 (實體屬性法 如果Scripted Mode不可用)
 (包含Admin System腳本中的kill等指令)

@@ -1,0 +1,141 @@
+
+name: Sync folders from main
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: sync-main-folders
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout main
+        uses: actions/checkout@v6
+        with:
+          ref: main
+          fetch-depth: 0
+          path: repository
+
+      - name: Configure Git
+        working-directory: repository
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+      - name: Fetch branches
+        working-directory: repository
+        run: git fetch origin
+
+      - name: Sync folders
+        working-directory: repository
+        shell: bash
+        run: |
+          set -euo pipefail
+
+          CONFIG=".github/sync-map.txt"
+
+          if [ ! -f "$CONFIG" ]; then
+            echo "::error::Cannot find $CONFIG on main"
+            exit 1
+          fi
+
+          # Read config before switching branches
+          mapfile -t CONFIG_LINES < "$CONFIG"
+
+          echo "===== Sync configuration ====="
+          printf '%s\n' "${CONFIG_LINES[@]}"
+
+          mapfile -t branches < <(
+            printf '%s\n' "${CONFIG_LINES[@]}" |
+            awk -F'|' '
+              !/^[[:space:]]*#/ && NF >= 2 {
+                gsub(/^[ \t]+|[ \t]+$/, "", $1)
+                if ($1 != "") print $1
+              }
+            ' | sort -u
+          )
+
+          for branch in "${branches[@]}"; do
+
+            echo "================================"
+            echo "Syncing branch: $branch"
+            echo "================================"
+
+            if ! git ls-remote --exit-code --heads origin "$branch" >/dev/null 2>&1; then
+              echo "::warning::Branch $branch does not exist"
+              continue
+            fi
+
+            git switch -C "$branch" "origin/$branch"
+
+            paths=()
+
+            for line in "${CONFIG_LINES[@]}"; do
+
+              [[ "$line" =~ ^[[:space:]]*# ]] && continue
+
+              IFS='|' read -r target folder <<< "$line"
+
+              target=$(echo "${target:-}" | xargs)
+              folder=$(echo "${folder:-}" | xargs)
+
+              if [[ "$target" == "$branch" && -n "$folder" ]]; then
+                paths+=("$folder")
+              fi
+
+            done
+
+            if [ ${#paths[@]} -eq 0 ]; then
+              echo "No folders configured for $branch"
+              git switch main
+              continue
+            fi
+
+            echo "Folders to sync:"
+            printf '%s\n' "${paths[@]}"
+
+            # Remove existing tracked files
+            for folder in "${paths[@]}"; do
+              git ls-files -z -- "$folder" |
+                xargs -0 -r git rm -f --
+            done
+
+            # Restore complete folders from main
+            for folder in "${paths[@]}"; do
+
+              if git cat-file -e "origin/main:$folder" 2>/dev/null; then
+                mkdir -p "$folder"
+                git archive origin/main "$folder" | tar -x -f -
+              else
+                echo "Folder missing in main: $folder"
+              fi
+
+            done
+
+            # Stage changes
+            git add -A -- "${paths[@]}"
+
+            # Commit and push
+            if ! git diff --cached --quiet; then
+              git commit -m "Sync selected folders from main"
+              git push origin "HEAD:$branch"
+              echo "Successfully synced $branch"
+            else
+              echo "No changes for $branch"
+            fi
+
+            git switch main
+
+          done
+
+          echo "All synchronization completed."
