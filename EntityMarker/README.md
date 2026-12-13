@@ -35,7 +35,7 @@ Description of settings:
 | `Announce` | `1` for all | 1 = Display marked entity's name in chat. |
 | `MarkRange` | `250.0` for weapons, `2500.0` for others | The distance between the marker and the entity must be below this value.<br>Otherwise, the entity cannot be marked. |
 | `GlowColor`<br>`GlowTimer`<br>`GlowRange` | Color:<br>blue for weapons<br>purple for infecteds<br>green for survivors<br>white for spot<br>red for alarm car<br>Timer:<br>10.0 for all<br>Range:<br>2500.0 for all | Glow color/duration/visibility range settings |
-| `HoldButton`<br>`PressButton` | `131072`<br>`32` | Hold the button and press the other button can mark.<br>Default is hold "Shift" and press "E".<br>※If `HoldButton` is set to 0, you only need to press the `PressButton` to mark.<br><br>The buttons corresponding to numbers can be seen [here](https://steamcommunity.com/workshop/filedetails/discussion/3426183287/569289747256700368/). |
+| `HoldButton`<br>`PressButton` | `131072`<br>`32` | Hold the button and press the other button can mark.<br>Default is hold "Shift" and press "E".<br>※If `HoldButton` is set to 0, you only need to press the `PressButton` to mark.<br><br>The buttons corresponding to numbers can be seen [here](../../main/docs/button_value.md#english). |
 | `DeadCanMark` | `0` | 0 = only alive players can mark.<br>1 = dead players can mark too.<br>2 = only dead players can mark. |
 | `CanRemark` | `0` | 0 = do not allow marking entities that are already glowing.<br>1 = allow. |
 | `ConsoleCmd` | `""` | ※Requires [enable Scripted Mode](../../main/EnableScriptedMode) and [this](../../main/ScriptedModeHooksLoader).<br><br>Typing `scripted_user_func (ConsoleCmd)` in the console = pressing buttons.<br><br>※If you want to use it together with a real key<br>(`"+use;scripted_user_func abc"` for example),<br>you need to set `BindWithInput = 1`.<br>Otherwise, it will execute twice.<br>(Valve magic) |
@@ -93,7 +93,7 @@ Special code name:
 | `Announce` | `1` (全部) | 1 = 在聊天欄顯示標記實體的名稱 |
 | `MarkRange` | `250.0` (武器), `2500.0` (其他) | 標記與實體之間的距離必須小於此值<br>否則該實體將無法被標記 |
 | `GlowColor`<br>`GlowTimer`<br>`GlowRange` | 顏色:<br>武器 藍色<br>感染者 紫色<br>倖存者 綠色<br>點 白色<br>警報車 紅色<br>時間:<br>全部 10.0<br>距離:<br>全部 2500.0 | 發光的顏色/持續時間/可見距離設定 |
-| `HoldButton`<br>`PressButton` | `131072`<br>`32` | 按住一個按鈕 再按下另一個按鈕可以標記<br>預設是按住 "Shift" 並按下 "E"<br>※如果設定`HoldButton = 0` 則只需按下 `PressButton` 即可標記<br><br>數字對應的按鈕可以在[這裡](https://steamcommunity.com/workshop/filedetails/discussion/3426183287/569289747256700368/)找到 |
+| `HoldButton`<br>`PressButton` | `131072`<br>`32` | 按住一個按鈕 再按下另一個按鈕可以標記<br>預設是按住 "Shift" 並按下 "E"<br>※如果設定`HoldButton = 0` 則只需按下 `PressButton` 即可標記<br><br>數字對應的按鈕可以在[這裡](../../main/docs/button_value.md#中文)找到 |
 | `DeadCanMark` | `0` | 0 = 只有活著的玩家可以標記<br>1 = 死亡的玩家也可以標記<br>2 = 只有死亡的玩家可以標記 |
 | `CanRemark` | `0` | 0 = 不允許標記正在發光的實體<br>1 = 允許 |
 | `ConsoleCmd` | `""` | ※需要 [開啟Scripted Mode](../../main/EnableScriptedMode) 跟 [這個](../../main/ScriptedModeHooksLoader)<br><br>在控制台輸入 `scripted_user_func (ConsoleCmd)` 等同按按鍵<br><br>※如果你要與真的按鍵同時使用<br>(例如`"+use;scripted_user_func abc"`)<br>需要將 `BindWithInput = 1` 否則會執行2次<br>(問就是Valve魔法) |
