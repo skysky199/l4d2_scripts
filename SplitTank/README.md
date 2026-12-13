@@ -15,7 +15,7 @@
 - [Scripted Mode](../../main/EnableScriptedMode) (`steam://url/CommunityFilePage/3401924807`)
 - [Scripted Mode Hooks Loader](../../main/ScriptedModeHooksLoader) (`steam://url/CommunityFilePage/3426183582`)
 - [Lib Collections](../../main/LibCollections) (`steam://url/CommunityFilePage/3426183287`)
-- (Optional) [Split Tank Models](../../misc/SplitTankModels) (`steam://url/CommunityFilePage/3369643084`)
+- [Split Tank Models](../../misc/SplitTankModels) (`steam://url/CommunityFilePage/3369643084`) *(optional)*
 
 When a tank dies, it will split into multiple tanks.
 
@@ -66,7 +66,7 @@ Olive green = `"\x05"` = `"{olive}"`
 - [Scripted Mode](../../main/EnableScriptedMode) (`steam://url/CommunityFilePage/3401924807`)
 - [Scripted Mode Hooks Loader](../../main/ScriptedModeHooksLoader) (`steam://url/CommunityFilePage/3426183582`)
 - [Lib Collections](../../main/LibCollections) (`steam://url/CommunityFilePage/3426183287`)
-- (選擇性) [Split Tank Models](../../misc/SplitTankModels) (`steam://url/CommunityFilePage/3369643084`)
+- [Split Tank Models](../../misc/SplitTankModels) (`steam://url/CommunityFilePage/3369643084`) *(可選)*
 
 Tank死亡後會分裂成數個Tank
 
