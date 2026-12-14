@@ -98,6 +98,7 @@ IncludeScript("EventLib/OnTakeDamage");
 		CarImpulseVecMax = [150.0, 150.0, 250.0]
 		CarImpulseAngMin = [25.0, 25.0, 38.0]
 		CarImpulseAngMax = [75.0, 75.0, 125.0]
+		WreckedCar = 1
 		DamageMul =
 		{
 			burn = 20.0
@@ -181,6 +182,7 @@ IncludeScript("EventLib/OnTakeDamage");
 				CarImpulseVecMax = [150.0, 150.0, 250.0]
 				CarImpulseAngMin = [25.0, 25.0, 38.0]
 				CarImpulseAngMax = [75.0, 75.0, 125.0]
+				WreckedCar = 1
 				DamageMul =
 				{
 					burn = 20.0
@@ -370,6 +372,8 @@ IncludeScript("EventLib/OnTakeDamage");
 				ExplodableCars.Settings.CarImpulseAngMin[i] = temp;
 			}
 		}
+		
+		ExplodableCars.Settings.WreckedCar = !!ExplodableCars.Settings.WreckedCar;
 		
 		try
 		{
@@ -921,7 +925,10 @@ IncludeScript("EventLib/OnTakeDamage");
 			
 			this.CreateExplosion(car, scope._attacker);
 			
-			this.EditCar(car);
+			if(this.Settings.WreckedCar)
+			{
+				this.EditCar(car);
+			}
 			
 			if(this.Settings.StaggerTargets)
 			{
