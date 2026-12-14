@@ -10,6 +10,10 @@
 
 > Works on local/dedicated servers only.
 
+### Requirements
+
+- [Lib Collections](../../main/LibCollections) (`steam://url/CommunityFilePage/3426183287`)
+
 Falling from a certain height causes SIs to stagger.
 
 ### Setting file
@@ -28,6 +32,10 @@ Description of settings:
 ## 中文
 
 > 僅於區域/專用伺服器生效
+
+### 需求
+
+- [Lib Collections](../../main/LibCollections) (`steam://url/CommunityFilePage/3426183287`)
 
 特感從一定高度跳下來會僵直
 
