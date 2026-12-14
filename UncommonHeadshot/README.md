@@ -12,7 +12,8 @@
 
 ### Requirements
 
-- [Scripted Mode](../../main/EnableScriptedMode) (`steam://url/CommunityFilePage/3401924807`) (Nice to have, but optional.)
+- [Scripted Mode](../../main/EnableScriptedMode) (`steam://url/CommunityFilePage/3401924807`) (Nice to have, but optional)
+- [Scripted Mode Hooks Loader](../../main/ScriptedModeHooksLoader) (`steam://url/CommunityFilePage/3426183582`) (same as above)
 - [Lib Collections](../../main/LibCollections) (`steam://url/CommunityFilePage/3426183287`)
 
 Uncommon infected can be killed instantly with a headshot.  
@@ -40,6 +41,7 @@ Reference:
 ### 需求
 
 - [Scripted Mode](../../main/EnableScriptedMode) (`steam://url/CommunityFilePage/3401924807`) (有比較好 沒有也沒關係)
+- [Scripted Mode Hooks Loader](../../main/ScriptedModeHooksLoader) (`steam://url/CommunityFilePage/3426183582`) (同上)
 - [Lib Collections](../../main/LibCollections) (`steam://url/CommunityFilePage/3426183287`)
 
 爆頭可立即擊殺稀有普通感染者  
