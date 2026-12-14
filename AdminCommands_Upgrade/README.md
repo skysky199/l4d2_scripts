@@ -2,7 +2,7 @@
 
 [English](#english) | [中文](#中文)
 
-> Steam Workshop: [Admin Commands <Upgrade>](https://steamcommunity.com/sharedfiles/filedetails/?id=3677745569) (`steam://url/CommunityFilePage/3677745569`)
+> Steam Workshop: [Admin Commands \<Upgrade\>](https://steamcommunity.com/sharedfiles/filedetails/?id=3677745569) (`steam://url/CommunityFilePage/3677745569`)
 
 ---
 
