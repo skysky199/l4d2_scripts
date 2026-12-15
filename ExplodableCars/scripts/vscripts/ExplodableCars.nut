@@ -88,8 +88,10 @@ IncludeScript("EventLib/OnTakeDamage");
 		ExtinguishTime = 60.0
 		RemoveTime = 90.0
 		SpawnFire = 1
+		FireLifeTime = 0.0
 		StaggerTargets = 3
 		StaggerRange = 300.0
+		PanicType = 0
 		PanicChance = 100
 		Glow = 1
 		GlowRange = 500
@@ -172,8 +174,10 @@ IncludeScript("EventLib/OnTakeDamage");
 				ExtinguishTime = 60.0
 				RemoveTime = 90.0
 				SpawnFire = 1
+				FireLifeTime = 0.0
 				StaggerTargets = 3
 				StaggerRange = 300.0
+				PanicType = 0
 				PanicChance = 100
 				Glow = 1
 				GlowRange = 500
@@ -296,11 +300,15 @@ IncludeScript("EventLib/OnTakeDamage");
 		
 		ExplodableCars.Settings.SpawnFire = !!ExplodableCars.Settings.SpawnFire;
 		
+		ExplodableCars.Settings.FireLifeTime = ExplodableCars.Settings.FireLifeTime.tofloat();
+		
 		ExplodableCars.Settings.StaggerTargets = ExplodableCars.Settings.StaggerTargets.tointeger() & 3;
 		
 		ExplodableCars.Settings.StaggerRange = ExplodableCars.Settings.StaggerRange.tofloat();
 		if(ExplodableCars.Settings.StaggerRange <= 0.0)
 			ExplodableCars.Settings.StaggerTargets = 0;
+		
+		ExplodableCars.Settings.PanicType = ExplodableCars.Settings.PanicType.tointeger();
 		
 		ExplodableCars.Settings.PanicChance = ExplodableCars.Settings.PanicChance.tointeger();
 		
@@ -751,6 +759,20 @@ IncludeScript("EventLib/OnTakeDamage");
 				gascan.ValidateScriptScope();
 				DoEntFire(""!self"", ""RunScriptCode"", ""self.TakeDamage(9999.9, 0, activator)"", 0.01, activator, gascan);
 				DoEntFire(""!self"", ""Break"", """", 0.01, null, gascan); //In case somehow not explode.
+				
+				if(::ExplodableCars.Settings.FireLifeTime > 0.0)
+				{
+					EntityOutputs.AddOutput(gascan, ""OnBreak"", ""!self"", ""RunScriptCode"", @""
+					local inferno = self;
+					while(inferno = Entities.FindByClassname(inferno, """"inferno""""))
+					{
+						if(inferno)
+						{
+							DoEntFire(""""!self"""", """"Kill"""", """""""", ::ExplodableCars.Settings.FireLifeTime, null, inferno);
+						}
+					}
+					"", 0.0, 1);
+				}
 			}
 			", 0.1, causer, car);
 		}
@@ -826,18 +848,25 @@ IncludeScript("EventLib/OnTakeDamage");
 			::PrintLib.TPrintToChatAll(this.Phrases.Panic);
 		}
 		
-		local info_director = Entities.FindByClassname(null, "info_director");
-		if(info_director)
+		if(this.Settings.PanicType == 1)
 		{
-			DoEntFire("!self", "ForcePanicEvent", "", 0.1, null, info_director);
+			ZSpawn({type = 10, pos = Vector(0.0,0.0,0.0)});
 		}
 		else
 		{
-			info_director = SpawnEntityFromTable("info_director", {});
+			local info_director = Entities.FindByClassname(null, "info_director");
 			if(info_director)
 			{
 				DoEntFire("!self", "ForcePanicEvent", "", 0.1, null, info_director);
-				DoEntFire("!self", "Kill", "", 0.2, null, info_director);
+			}
+			else
+			{
+				info_director = SpawnEntityFromTable("info_director", {});
+				if(info_director)
+				{
+					DoEntFire("!self", "ForcePanicEvent", "", 0.1, null, info_director);
+					DoEntFire("!self", "Kill", "", 0.2, null, info_director);
+				}
 			}
 		}
 	}
