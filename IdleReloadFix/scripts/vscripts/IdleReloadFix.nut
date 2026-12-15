@@ -14,36 +14,24 @@
 		
 		foreach(slot, weapon in Inventory)
 		{
-			if(NetProps.HasProp(weapon, "m_bInReload"))
-				NetProps.SetPropInt(weapon, "m_bInReload", 0);
-			
 			if(NetProps.HasProp(weapon, "m_reloadState"))
 			{
 				NetProps.SetPropInt(weapon, "m_reloadState", 0);
+				NetProps.SetPropInt(weapon, "m_bInReload", 0);
+				NetProps.SetPropFloat(weapon, "m_reloadQueuedStartTime", 0.0);
 				
-				if(Player.GetActiveWeapon() == weapon)
+				local ActiveWeapon = Player.GetActiveWeapon();
+				
+				NetProps.SetPropEntity(Player, "m_hActiveWeapon", null);
+				
+				if(ActiveWeapon)
 				{
-					if(slot != "slot1" && "slot1" in Inventory)
-						Player.SwitchToItem(Inventory.slot1.GetClassname());
-					else if(slot != "slot2" && "slot2" in Inventory)
-						Player.SwitchToItem(Inventory.slot2.GetClassname());
-					else if(slot != "slot3" && "slot3" in Inventory)
-						Player.SwitchToItem(Inventory.slot3.GetClassname());
-					else if(slot != "slot4" && "slot4" in Inventory)
-						Player.SwitchToItem(Inventory.slot4.GetClassname());
-					else if(slot != "slot0" && "slot0" in Inventory)
-						Player.SwitchToItem(Inventory.slot0.GetClassname());
-					else
-					{
-						NetProps.SetPropEntity(Player, "m_hActiveWeapon", null);
-						DoEntFire("!self", "RunScriptCode", @"
-						local ActiveWeapon = self.GetActiveWeapon();
-						if(ActiveWeapon)
-						{
-							NetProps.SetPropEntity(self, ""m_hActiveWeapon"", null);
-						}", 0.1, null, Player);
-					}
+					Player.SwitchToItem(ActiveWeapon.GetClassname());
 				}
+			}
+			else if(NetProps.HasProp(weapon, "m_bInReload"))
+			{
+				NetProps.SetPropInt(weapon, "m_bInReload", 0);
 			}
 		}
 	}
@@ -58,7 +46,7 @@
 		
 		local Player = GetPlayerFromUserID(params.userid);
 		if(Player)
-			DoEntFire("!self", "RunScriptCode", "DirectorScript.IdleReloadFix.UnReload(self)", 0.01, null, Player);
+			DoEntFire("!self", "RunScriptCode", "::IdleReloadFix.UnReload(self)", 0.01, null, Player);
     }
 }
 
