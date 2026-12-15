@@ -39,9 +39,11 @@ Description of settings:
 | `ExtinguishTime` | `60.0` | Remove the on-fire effect after this many seconds.<br>※`-1` = do not remove. |
 | `RemoveTime` | `90.0` | Remove the exploded vehicle after this many seconds.<br>※`-1` = do not remove. |
 | `SpawnFire` | `1` | `0` = disable<br>`1` = spawn an inferno (by gascan) upon explosion. |
+| `FireLifeTime` | `0.0` | Limit burning duration (in seconds).<br>※0.0 = no limit. |
 | `StaggerTargets` | `3` | Stagger target:<br>1 = survivors.<br>2 = infected.<br>Add numbers together. |
 | `StaggerRange` | `300.0` | Stagger search radius. |
-| `PanicChance` | `100` | Chance (%) of triggering a horde (panic event) upon explosion. |
+| `PanicType` | `0` | 0 = panic event.<br>1 = normal horde. (mob) |
+| `PanicChance` | `100` | Chance (%) of triggering a horde upon explosion. |
 | `Glow` | `1` | `0` = disable<br>`1` = the vehicle glows based on its remaining health:<br>yellow ‐> orange ‐> red ‐> flashing red. |
 | `GlowRange` | `500` | Glow display range. |
 | `Hint` | `0` | In chat box:<br>1 = show who blew a car up.<br>2 = show horde trigger.<br>Add numbers together. |
@@ -108,9 +110,11 @@ Special code name:
 | `ExtinguishTime` | `60.0` | 幾秒後移除著火特效<br>※`-1` = 不移除 |
 | `RemoveTime` | `90.0` | 幾秒後移除該爆炸過後的車輛<br>※`-1` = 不移除 |
 | `SpawnFire` | `1` | `0` = 不生成<br>`1` = 爆炸時伴隨火焰燃燒 (使用油桶生成) |
+| `FireLifeTime` | `0.0` | 限制燃燒多久(秒)<br>※0.0 = 不限制 |
 | `StaggerTargets` | `3` | 僵直目標:<br>1 = 倖存者<br>2 = 感染者<br>將數字相加 |
 | `StaggerRange` | `300.0` | 僵直的搜索範圍 |
-| `PanicChance` | `100` | 爆炸時伴隨屍潮(panic event)的機率 (%) |
+| `PanicType` | `0` | 0 = 事件屍潮(panic event)<br>1 = 普通屍潮(mob) |
+| `PanicChance` | `100` | 爆炸時伴隨屍潮的機率 (%) |
 | `Glow` | `1` | `0` = 關閉<br>`1` = 根據血量發光<br>黃‐>橘‐>紅‐>閃紅 |
 | `GlowRange` | `500` | 發光顯示範圍 |
 | `Hint` | `0` | 在聊天欄:<br>1 = 顯示誰打爆<br>2 = 顯示觸發屍潮<br>將數字相加 |
