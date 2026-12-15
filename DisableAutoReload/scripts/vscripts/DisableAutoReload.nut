@@ -23,6 +23,18 @@
 				continue;
 			}
 			
+			owner = weapon.GetOwnerEntity();
+			
+			if(owner == null || !owner.IsPlayer())
+			{
+				NetProps.SetPropFloat(weapon, "m_flNextPrimaryAttack", 0.0);
+				
+				this.LockedWeapons[i] = this.LockedWeapons[this.LockedCount-1];
+				this.LockedCount--;
+				this.LockedWeapons.pop();
+				continue;
+			}
+			
 			if(weapon.Clip1() > 0)
 			{
 				local duration = 0.0;
@@ -47,18 +59,6 @@
 				this.LockedCount--;
 				this.LockedWeapons.pop();
 				
-				continue;
-			}
-			
-			owner = weapon.GetOwnerEntity();
-			if(owner == null || !owner.IsPlayer())
-			{
-				NetProps.SetPropFloat(weapon, "m_flNextPrimaryAttack", 0.0);
-				NetProps.SetPropFloat(owner, "m_flNextAttack", 0.0);
-				
-				this.LockedWeapons[i] = this.LockedWeapons[this.LockedCount-1];
-				this.LockedCount--;
-				this.LockedWeapons.pop();
 				continue;
 			}
 			
@@ -186,6 +186,24 @@
 				this.LockedWeapons.append(Weapon);
 				this.LockedCount++;
 			}
+		}
+	}.bindenv(::DisableAutoReload)
+	
+	OnGameEvent_weapon_reload = function (params)
+	{
+		local Player = GetPlayerFromUserID(params.userid);
+		if(!Player)
+			return;
+		if(IsPlayerABot(Player))
+			return;
+		
+		local Weapon = Player.GetActiveWeapon();
+		if(!Weapon)
+			return;
+		
+		if(Weapon.Clip1() == 0)
+		{
+			DoEntFire("!self", "RunScriptCode", "::DisableAutoReload.CheckReload(self)", 0.01, null, Weapon);
 		}
 	}.bindenv(::DisableAutoReload)
 	
