@@ -11,12 +11,12 @@ Left 4 Dead 2 (L4D2) VScript addons and a few SourceMod plugins.
 | [Lib Collections](LibCollections) | Shared VScript utility libraries. |
 | [Admin Commands \<SourceMod\>](AdminCommands_SM) | SourceMod ver. of `Admin Commands`. |
 | [Admin Commands \<Core\>](AdminCommands_Core) | Provides basic commands and `Admin Commands` module loader. |
+| [Admin Commands \<Filter Patch\>](AdminCommands_FilterPatch) | `<Core>` addon, extends target filters. |
 | [Admin Commands \<Ban\>](AdminCommands_Ban) | `<Core>` module, provides a command to ban players. |
 | [Admin Commands \<ConVar\>](AdminCommands_ConVar) | `<Core>` module, provides a command of changing console variables. |
 | [Admin Commands \<Director\>](AdminCommands_Director) | `<Core>` module, provides a command of modifying director. |
 | [Admin Commands \<Drop\>](AdminCommands_Drop) | `<Core>` module, provides commands of dropping player's weapons. |
 | [Admin Commands \<Entity\>](AdminCommands_Entity) | `<Core>` module, provides commands of spawning entity. |
-| [Admin Commands \<Filter Patch\>](AdminCommands_FilterPatch) | `<Core>` addon, extends target filters. |
 | [Admin Commands \<Finale\>](AdminCommands_Finale) | `<Core>` module, provides commands of finale and game ending related. |
 | [Admin Commands \<Give\>](AdminCommands_Give) | `<Core>` module, provides commands of giving player weapons. |
 | [Admin Commands \<God\>](AdminCommands_God) | `<Core>` module, provides commands of god mode and reset all god mode settings. |
