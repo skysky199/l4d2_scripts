@@ -11,12 +11,12 @@ Left 4 Dead 2 (L4D2) 的 VScript 腳本與一點 SourceMod 插件
 | [Lib Collections](LibCollections) | 共用的 VScript 函式庫 |
 | [Admin Commands \<SourceMod\>](AdminCommands_SM) | `Admin Commands` 的 SourceMod 版本 |
 | [Admin Commands \<Core\>](AdminCommands_Core) | 提供基礎指令與 `Admin Commands` 模組載入器 |
+| [Admin Commands \<Filter Patch\>](AdminCommands_FilterPatch) | `<Core>` 附加元件 擴充目標過濾器 |
 | [Admin Commands \<Ban\>](AdminCommands_Ban) | `<Core>` 模組 提供封禁玩家的指令 |
 | [Admin Commands \<ConVar\>](AdminCommands_ConVar) | `<Core>` 模組 提供修改控制台變數(ConVar)的指令 |
 | [Admin Commands \<Director\>](AdminCommands_Director) | `<Core>` 模組 提供修改導演系統(Director)的指令 |
 | [Admin Commands \<Drop\>](AdminCommands_Drop) | `<Core>` 模組 提供丟棄玩家武器的指令 |
 | [Admin Commands \<Entity\>](AdminCommands_Entity) | `<Core>` 模組 提供生成實體的指令 |
-| [Admin Commands \<Filter Patch\>](AdminCommands_FilterPatch) | `<Core>` 附加元件 擴充目標過濾器 |
 | [Admin Commands \<Finale\>](AdminCommands_Finale) | `<Core>` 模組 提供救援關卡與遊戲結局相關指令 |
 | [Admin Commands \<Give\>](AdminCommands_Give) | `<Core>` 模組 提供給予玩家武器的指令 |
 | [Admin Commands \<God\>](AdminCommands_God) | `<Core>` 模組 提供無敵模式及重設所有無敵模式設定的指令 |
