@@ -6,7 +6,7 @@ Left 4 Dead 2 (L4D2) 的 VScript 腳本與一點 SourceMod 插件
 
 | 腳本 | 概述 |
 | --- | --- |
-| [Enable Scripted Mode](EnableScriptedMode) | 啟用Scripted Mode 用於導演選項(director options)/特定掛鉤(hoks)等 |
+| [Enable Scripted Mode](EnableScriptedMode) | 啟用Scripted Mode 用於導演選項(director options)/特定掛鉤(hooks)等 |
 | [Scripted Mode Hooks Loader](ScriptedModeHooksLoader) | 適用於Lib Collections的Scripted Mode掛鉤讀取器 |
 | [Lib Collections](LibCollections) | 共用的 VScript 函式庫 |
 | [Admin Commands \<SourceMod\>](AdminCommands_SM) | `Admin Commands` 的 SourceMod 版本 |
