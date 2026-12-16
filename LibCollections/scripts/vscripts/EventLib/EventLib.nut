@@ -23,4 +23,4 @@ IncludeScript("ConstantLib/ConstantLib");
 		_GiveDamage_DamagePosition = {} //Attackers attack on victims' bodies at.
 	}
 }
-printl(format("Loaded EventLib version %d", 20261209));
+printl(format("Loaded EventLib version %d", 20261217));

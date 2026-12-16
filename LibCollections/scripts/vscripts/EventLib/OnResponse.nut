@@ -2,6 +2,7 @@
 	Event Lib - OnResponse by skysky199 (STEAM_1:0:56199937)
 */
 
+
 IncludeScript("EventLib/EventLib");
 
 if ("OnResponse" in ::EventLib)
@@ -27,61 +28,111 @@ if ("OnResponse" in ::EventLib)
 	
 	main = function (query)
 	{
-		local who = "";
-		local from = ""
-		local concept = "";
-		foreach (crit, value in query)
+		local who = null;
+		local from = null;
+		local concept = null;
+		
+		if("who" in query)
 		{
-			switch(crit)
-			{
-				case "who": case "Who": case "WHO":
-				{
-					if(value != null)
-						who = value;
-					break;
-				}
-				case "from": case "From": case "FROM":
-				{
-					if(value != null)
-						from = value;
-					break;
-				}
-				case "concept": case "Concept": case "CONCEPT":
-				{
-					if(value != null)
-						concept = value;
-					break;
-				}
-			}
+			if(query.who == null)
+				who = "";
+			else
+				who = query.who;
+		}
+		else if("Who" in query)
+		{
+			if(query.Who == null)
+				who = "";
+			else
+				who = query.Who;
+		}
+		else if("WHO" in query)
+		{
+			if(query.WHO == null)
+				who = "";
+			else
+				who = query.WHO;
 		}
 		
-		query.who <- who;
-		query.from <- from;
-		query.concept <- concept;
+		if("from" in query)
+		{
+			if(query.from == null)
+				from = "";
+			else
+				from = query.from;
+		}
+		else if("From" in query)
+		{
+			if(query.From == null)
+				from = "";
+			else
+				from = query.From;
+		}
+		else if("FROM" in query)
+		{
+			if(query.FROM == null)
+				from = "";
+			else
+				from = query.FROM;
+		}
 		
-		if(who.len() <= 0)
+		if("concept" in query)
+		{
+			if(query.concept == null)
+				concept = "";
+			else
+				concept = query.concept;
+		}
+		else if("Concept" in query)
+		{
+			if(query.Concept == null)
+				concept = "";
+			else
+				concept = query.Concept;
+		}
+		else if("CONCEPT" in query)
+		{
+			if(query.CONCEPT == null)
+				concept = "";
+			else
+				concept = query.CONCEPT;
+		}
+		
+		if(who != null)
+			query.who <- who;
+		if(from != null)
+			query.from <- from;
+		if(concept != null)
+			query.concept <- concept;
+		
+		if(who == null)
 			who = from;
 		
 		local RR_Table = rr_GetResponseTargets();
 		local Player = null;
 		
-		if(who.len() > 0)
+		if(who != null)
 		{
 			if(who in RR_Table)
+			{
 				Player = RR_Table[who];
+			}
 			else if (who in this._AltName)//Used for custom rules defined in some scripts, where the capitalization of names does not match Valve's.
 			{
-				if(this._AltName[who] in RR_Table) //In case Valve changes names, at least no error will occur.
-					Player = RR_Table[this._AltName[who]];
+				local alt = this._AltName[who];
+				if(alt in RR_Table) //In case Valve changes names, at least no error will occur.
+					Player = RR_Table[alt];
 			}
 		}
 		
-		foreach(func in EventLib.OnResponse.Entity)
-			func(Player, Player ? Player.GetPlayerUserId() : 0, concept, query);
+		local id = Player ? Player.GetPlayerUserId() : 0;
+		
+		foreach(func in this.Entity)
+			func(Player, id, concept, query);
 	}
 }//OnResponse End
 
-if (!(rr_AddDecisionRule(g_rr.RRule("EventLib_OnResponse", [g_rr.CriterionFunc(null, EventLib.OnResponse.main.bindenv(EventLib.OnResponse))], [null], null))))
+if (!(rr_AddDecisionRule(g_rr.RRule("EventLib_OnResponse", [g_rr.CriterionFunc(null, ::EventLib.OnResponse.main.bindenv(::EventLib.OnResponse))], [null], null))))
 {
 	error("Failed to add RRule for EventLib...");
 	delete ::EventLib.OnResponse;
