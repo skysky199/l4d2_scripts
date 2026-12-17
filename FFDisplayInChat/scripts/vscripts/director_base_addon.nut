@@ -1,4 +1,1 @@
-if("SessionOptions" in getroottable())
-	IncludeScript("FFDisplayInChat")
-else
-	IncludeScript("FFDisplayInChat_Lite")
+IncludeScript("FFDisplayInChat")

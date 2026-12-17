@@ -296,48 +296,48 @@ IncludeScript("EventLib/OnChatTriggers");
 			
 			if (this.Settings.DisplayToAll >= 1)
 			{
-				foreach(human in HelperLib.GetHumans())
+				foreach(human in ::HelperLib.GetHumans())
 				{
 					if(human == Victim)
 						continue;
-					if (this.Settings.BlacklistMode && HelperLib.IsIDInList(human, this.PlayerList))
+					if (this.Settings.BlacklistMode && ::HelperLib.IsIDInList(human, this.PlayerList))
 						continue;
-					if (!this.Settings.BlacklistMode && !HelperLib.IsIDInList(human, this.PlayerList))
+					if (!this.Settings.BlacklistMode && !::HelperLib.IsIDInList(human, this.PlayerList))
 						continue;
 					
 					if(IsVictimDead)
 					{
-						PrintLib.TPrintToChat(human, this.Phrases.KillSelf_Team, AttackerName, Damage);
+						::PrintLib.TPrintToChat(human, this.Phrases.KillSelf_Team, AttackerName, Damage);
 					}
 					else if(IsVictimIncap)
 					{
-						PrintLib.TPrintToChat(human, this.Phrases.IncapSelf_Team, AttackerName, Damage);
+						::PrintLib.TPrintToChat(human, this.Phrases.IncapSelf_Team, AttackerName, Damage);
 					}
 					else
 					{
-						PrintLib.TPrintToChat(human, this.Phrases.DamageSelf_Team, AttackerName, Damage);
+						::PrintLib.TPrintToChat(human, this.Phrases.DamageSelf_Team, AttackerName, Damage);
 					}
 				}
 			}
 			
 			if(!IsPlayerABot(Victim))
 			{
-				if (this.Settings.BlacklistMode && HelperLib.IsIDInList(Victim, this.PlayerList))
+				if (this.Settings.BlacklistMode && ::HelperLib.IsIDInList(Victim, this.PlayerList))
 					return;
-				if (!this.Settings.BlacklistMode && !HelperLib.IsIDInList(Victim, this.PlayerList))
+				if (!this.Settings.BlacklistMode && !::HelperLib.IsIDInList(Victim, this.PlayerList))
 					return;
 				
 				if(IsVictimDead)
 				{
-					PrintLib.TPrintToChat(Victim, this.Phrases.KillSelf, Damage);
+					::PrintLib.TPrintToChat(Victim, this.Phrases.KillSelf, Damage);
 				}
 				else if(IsVictimIncap)
 				{
-					PrintLib.TPrintToChat(Victim, this.Phrases.IncapSelf, Damage);
+					::PrintLib.TPrintToChat(Victim, this.Phrases.IncapSelf, Damage);
 				}
 				else
 				{
-					PrintLib.TPrintToChat(Victim, this.Phrases.DamageSelf, Damage);
+					::PrintLib.TPrintToChat(Victim, this.Phrases.DamageSelf, Damage);
 				}
 			}
 		}
@@ -348,13 +348,13 @@ IncludeScript("EventLib/OnChatTriggers");
 			
 			if (this.Settings.DisplayToAll >= 2)
 			{
-				foreach(human in HelperLib.GetHumans())
+				foreach(human in ::HelperLib.GetHumans())
 				{
 					if(human == Victim || human == Attacker)
 						continue;
-					if (this.Settings.BlacklistMode && HelperLib.IsIDInList(human, this.PlayerList))
+					if (this.Settings.BlacklistMode && ::HelperLib.IsIDInList(human, this.PlayerList))
 						continue;
-					if (!this.Settings.BlacklistMode && !HelperLib.IsIDInList(human, this.PlayerList))
+					if (!this.Settings.BlacklistMode && !::HelperLib.IsIDInList(human, this.PlayerList))
 						continue;
 						
 					local UserLan = Convars.GetClientConvarValue("cl_language", human.GetEntityIndex());
@@ -362,18 +362,18 @@ IncludeScript("EventLib/OnChatTriggers");
 					
 					if(IsVictimDead)
 					{
-						Text = PrintLib.FormatPhrase(UserLan, this.Phrases.Kill_Team, AttackerName, Damage);
+						Text = ::PrintLib.FormatPhrase(UserLan, this.Phrases.Kill_Team, AttackerName, Damage);
 					}
 					else if(IsVictimIncap)
 					{
-						Text = PrintLib.FormatPhrase(UserLan, this.Phrases.Incap_Team, AttackerName, Damage);
+						Text = ::PrintLib.FormatPhrase(UserLan, this.Phrases.Incap_Team, AttackerName, Damage);
 					}
 					else
 					{
-						Text = PrintLib.FormatPhrase(UserLan, this.Phrases.Damage_Team, AttackerName, Damage);
+						Text = ::PrintLib.FormatPhrase(UserLan, this.Phrases.Damage_Team, AttackerName, Damage);
 					}
 					
-					Text = HelperLib.StringReplace(Text, "{1}", VictimName);
+					Text = ::HelperLib.StringReplace(Text, "{1}", VictimName);
 					ClientPrint(human, HUD_PRINTTALK, Text);
 				}
 			}
@@ -382,24 +382,24 @@ IncludeScript("EventLib/OnChatTriggers");
 			
 			if(!IsPlayerABot(Victim))
 			{
-				if (this.Settings.BlacklistMode && HelperLib.IsIDInList(Victim, this.PlayerList))
+				if (this.Settings.BlacklistMode && ::HelperLib.IsIDInList(Victim, this.PlayerList))
 					mute = true;
-				if (!this.Settings.BlacklistMode && !HelperLib.IsIDInList(Victim, this.PlayerList))
+				if (!this.Settings.BlacklistMode && !::HelperLib.IsIDInList(Victim, this.PlayerList))
 					mute = true;
 				
 				if(!mute)
 				{
 					if(IsVictimDead)
 					{
-						PrintLib.TPrintToChat(Victim, this.Phrases.Kill_Victim, AttackerName, Damage);
+						::PrintLib.TPrintToChat(Victim, this.Phrases.Kill_Victim, AttackerName, Damage);
 					}
 					else if(IsVictimIncap)
 					{
-						PrintLib.TPrintToChat(Victim, this.Phrases.Incap_Victim, AttackerName, Damage);
+						::PrintLib.TPrintToChat(Victim, this.Phrases.Incap_Victim, AttackerName, Damage);
 					}
 					else
 					{
-						PrintLib.TPrintToChat(Victim, this.Phrases.DamageTake, AttackerName, Damage);
+						::PrintLib.TPrintToChat(Victim, this.Phrases.DamageTake, AttackerName, Damage);
 					}
 				}
 			}
@@ -408,9 +408,9 @@ IncludeScript("EventLib/OnChatTriggers");
 			
 			if(!IsPlayerABot(Attacker))
 			{
-				if (this.Settings.BlacklistMode && HelperLib.IsIDInList(Attacker, this.PlayerList))
+				if (this.Settings.BlacklistMode && ::HelperLib.IsIDInList(Attacker, this.PlayerList))
 					mute = true;
-				if (!this.Settings.BlacklistMode && !HelperLib.IsIDInList(Attacker, this.PlayerList))
+				if (!this.Settings.BlacklistMode && !::HelperLib.IsIDInList(Attacker, this.PlayerList))
 					mute = true;
 					
 				if(!mute)
@@ -420,18 +420,18 @@ IncludeScript("EventLib/OnChatTriggers");
 					
 					if(IsVictimDead)
 					{
-						Text = PrintLib.FormatPhrase(UserLan, this.Phrases.Kill, Damage);
+						Text = ::PrintLib.FormatPhrase(UserLan, this.Phrases.Kill, Damage);
 					}
 					else if(IsVictimIncap)
 					{
-						Text = PrintLib.FormatPhrase(UserLan, this.Phrases.Incap, Damage);
+						Text = ::PrintLib.FormatPhrase(UserLan, this.Phrases.Incap, Damage);
 					}
 					else
 					{
-						Text = PrintLib.FormatPhrase(UserLan, this.Phrases.DamageGive, Damage);
+						Text = ::PrintLib.FormatPhrase(UserLan, this.Phrases.DamageGive, Damage);
 					}
 					
-					Text = HelperLib.StringReplace(Text, "{1}", VictimName);
+					Text = ::HelperLib.StringReplace(Text, "{1}", VictimName);
 					ClientPrint(Attacker, HUD_PRINTTALK, Text);
 				}
 			}
@@ -493,6 +493,11 @@ __CollectEventCallbacks(::FFDisplayInChatEvents, "OnGameEvent_", "GameEventCallb
 {
 	if(!DamageType)
 		return;
+	/*
+	ForcePlayerSuicide does not invoke this event.
+	if(DamageType == (DMG_PREVENT_PHYSICS_FORCE|DMG_NEVERGIB) && Victim == AttackerPlayer)//ForcePlayerSuicide
+		return;
+	*/
 	if(!AttackerPlayer)
 		return;
 	if(!AttackerPlayer.IsSurvivor())
@@ -508,6 +513,11 @@ __CollectEventCallbacks(::FFDisplayInChatEvents, "OnGameEvent_", "GameEventCallb
 {
 	if(!DamageType)
 		return;
+	/*
+	ForcePlayerSuicide does not invoke this event.
+	if(DamageType == (DMG_PREVENT_PHYSICS_FORCE|DMG_NEVERGIB) && Victim == AttackerPlayer)//ForcePlayerSuicide
+		return;
+	*/
 	if(!AttackerPlayer)
 		return;
 	if(!AttackerPlayer.IsSurvivor())
@@ -515,6 +525,9 @@ __CollectEventCallbacks(::FFDisplayInChatEvents, "OnGameEvent_", "GameEventCallb
 	
 	if (this.LastHealth.rawin(VictimID))
 	{
+		local last = this.LastHealth[VictimID];
+		delete this.LastHealth[VictimID];
+		
 		local health = Victim.GetHealth();
 		if("GetHealthBuffer" in Victim)
 			health += Victim.GetHealthBuffer();
@@ -522,16 +535,14 @@ __CollectEventCallbacks(::FFDisplayInChatEvents, "OnGameEvent_", "GameEventCallb
 		if(health < 0.0)
 			health = 0.0;
 		
-		if(health > this.LastHealth[VictimID])
-			Damage = this.LastHealth[VictimID].tointeger();
-		else if (this.LastHealth[VictimID] > 0.0)
-			Damage = (this.LastHealth[VictimID] - health).tointeger();
+		if(health > last)
+			Damage = last.tointeger();
+		else if (last > 0.0)
+			Damage = (last - health).tointeger();
 		else
 			Damage = 0;
-			
-		this.LastHealth[VictimID] -= Damage;//OnTakeDamage will not be called after round ends, which is caused by some scripts.
 	}
-	else if (Damage > Victim.GetMaxHealth() && !Victim.IsIncapacitated() && !Victim.IsHangingFromLedge())
+	else if (Damage > Victim.GetMaxHealth() && !Victim.IsIncapacitated())
 		Damage = Victim.GetMaxHealth();
 	
 	if(!Damage)
@@ -542,15 +553,20 @@ __CollectEventCallbacks(::FFDisplayInChatEvents, "OnGameEvent_", "GameEventCallb
 	else
 		this.DamageCache[VictimID] <- Damage;
 	
-	TimerLib.AddTimerByName("FFDIC_Display" + AttackerID.tostring() + VictimID.tostring(), 1.0, this.Display, {Victim = Victim, VictimID = VictimID, Attacker = AttackerPlayer, AttackerID = AttackerID, Damage = this.DamageCache[VictimID], IsSelf = (VictimID == AttackerID)});
+	::TimerLib.AddTimerByName("FFDIC_Display" + AttackerID.tostring() + VictimID.tostring(), 1.0, this.Display, {Victim = Victim, VictimID = VictimID, Attacker = AttackerPlayer, AttackerID = AttackerID, Damage = this.DamageCache[VictimID], IsSelf = (VictimID == AttackerID)});
 }.bindenv(::FFDisplayInChat)
 
 ::EventLib.OnDeath.Survivor.FFDisplayInChat <- function(Victim, VictimID, AttackerPlayer, AttackerEntity, AttackerID, Damage, DamageType, HitGroup)
 {
+	if(!DamageType)
+		return;
+	if(DamageType == (DMG_PREVENT_PHYSICS_FORCE|DMG_NEVERGIB) && Victim == AttackerPlayer)//ForcePlayerSuicide
+		return;
+	
 	this.KilledAttacker[VictimID] <- AttackerPlayer;
 }.bindenv(::FFDisplayInChat)
 
-function EventLib::OnChatTriggers::Player::FFDisplayInChat (Player, PlayerID, args, length, text)
+::EventLib.OnChatTriggers.Player.FFDisplayInChat <- function(Player, PlayerID, args, length, text)
 {
 	if (args[0].tolower() == "ff")
 	{
@@ -560,24 +576,24 @@ function EventLib::OnChatTriggers::Player::FFDisplayInChat (Player, PlayerID, ar
 		local Text;
 		local mode;
 		
-		if (FFDisplayInChat.Settings.BlacklistMode)
+		if (this.Settings.BlacklistMode)
 		{
 			fileContents = FileToString("FFDisplayInChat/Blacklist.txt");
-			if (UserLan in FFDisplayInChat.Phrases.Blacklist)
-				mode = FFDisplayInChat.Phrases.Blacklist[UserLan];
+			if (UserLan in this.Phrases.Blacklist)
+				mode = this.Phrases.Blacklist[UserLan];
 			else 
-				mode = FFDisplayInChat.Phrases.Blacklist.english;
+				mode = this.Phrases.Blacklist.english;
 		}
 		else
 		{
 			fileContents = FileToString("FFDisplayInChat/Whitelist.txt");
-			if (UserLan in FFDisplayInChat.Phrases.Whitelist)
-				mode = FFDisplayInChat.Phrases.Whitelist[UserLan];
+			if (UserLan in this.Phrases.Whitelist)
+				mode = this.Phrases.Whitelist[UserLan];
 			else 
-				mode = FFDisplayInChat.Phrases.Whitelist.english;
+				mode = this.Phrases.Whitelist.english;
 		}
 		
-		if (HelperLib.IsIDInList(Player, FFDisplayInChat.PlayerList))
+		if (::HelperLib.IsIDInList(Player, this.PlayerList))
 		{
 			local ListPlayers = split(fileContents, "\r\n");
 			local newfileContents = null;
@@ -594,12 +610,12 @@ function EventLib::OnChatTriggers::Player::FFDisplayInChat (Player, PlayerID, ar
 			
 			fileContents = newfileContents;
 			
-			if (UserLan in FFDisplayInChat.Phrases.Remove)
-				Text = format(FFDisplayInChat.Phrases.Remove[UserLan], mode);
+			if (UserLan in this.Phrases.Remove)
+				Text = format(this.Phrases.Remove[UserLan], mode);
 			else 
-				Text = format(FFDisplayInChat.Phrases.Remove.english, mode);
+				Text = format(this.Phrases.Remove.english, mode);
 			
-			PrintLib.TPrintToChatEx(0.1, Player, FFDisplayInChat.Phrases.Remove, mode);
+			::PrintLib.TPrintToChatEx(0.1, Player, this.Phrases.Remove, mode);
 		}
 		else
 		{
@@ -608,30 +624,30 @@ function EventLib::OnChatTriggers::Player::FFDisplayInChat (Player, PlayerID, ar
 			else
 				fileContents += "\n" + steamid + " //" + Player.GetPlayerName();
 				
-			if (UserLan in FFDisplayInChat.Phrases.Add)
-				Text = format(FFDisplayInChat.Phrases.Add[UserLan], mode);
+			if (UserLan in this.Phrases.Add)
+				Text = format(this.Phrases.Add[UserLan], mode);
 			else 
-				Text = format(FFDisplayInChat.Phrases.Add.english, mode);
+				Text = format(this.Phrases.Add.english, mode);
 				
-			PrintLib.TPrintToChatEx(0.1, Player, FFDisplayInChat.Phrases.Add, mode);
+			::PrintLib.TPrintToChatEx(0.1, Player, this.Phrases.Add, mode);
 		}
 		
 		if (fileContents != null)
 		{
-			if (FFDisplayInChat.Settings.BlacklistMode)
+			if (this.Settings.BlacklistMode)
 				StringToFile("FFDisplayInChat/Blacklist.txt", fileContents);
 			else
 				StringToFile("FFDisplayInChat/Whitelist.txt", fileContents);
 		}
 		else 
 		{
-			if (FFDisplayInChat.Settings.BlacklistMode)
+			if (this.Settings.BlacklistMode)
 				StringToFile("FFDisplayInChat/Blacklist.txt", "\n");
 			else
 				StringToFile("FFDisplayInChat/Whitelist.txt", "\n");
 		}
 		
-		FFDisplayInChat.PlayerList <- {};
-		FFDisplayInChat.LoadPlayerList();
+		this.PlayerList.clear();
+		this.LoadPlayerList();
 	}
-}
+}.bindenv(::FFDisplayInChat)
