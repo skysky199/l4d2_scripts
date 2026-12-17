@@ -177,6 +177,7 @@ IncludeScript("EventLib/OnChatTriggers");
 		LastHealth = {}
 		LastAttacker = {}
 		LastDamage = {}
+		TotalDamage = {}
 	}
 	Entity = 
 	{
@@ -185,6 +186,7 @@ IncludeScript("EventLib/OnChatTriggers");
 		LastHealth = {}
 		LastAttacker = {}
 		LastDamage = {}
+		TotalDamage = {}
 	}
 	
 	function LoadSettings()
@@ -422,8 +424,8 @@ IncludeScript("EventLib/OnChatTriggers");
 		{
 			if(attackerids.rawin(player))
 			{
-				this.Player.Damages[victimid][bot] <- this.Player.Damages[victimid][player];
-				delete this.Player.Damages[victimid][player];
+				attackerids[bot] <- attackerids[player];
+				delete attackerids[player];
 			}
 		}
 		
@@ -439,8 +441,8 @@ IncludeScript("EventLib/OnChatTriggers");
 		{
 			if(tbl.rawin(player))
 			{
-				this.Player[n][bot] <- this.Player[n][player];
-				delete this.Player[n][player];
+				tbl[bot] <- tbl[player];
+				delete tbl[player];
 			}
 		}
 		
@@ -448,8 +450,8 @@ IncludeScript("EventLib/OnChatTriggers");
 		{
 			if(attackerids.rawin(player))
 			{
-				this.Entity.Damages[victimid][bot] <- this.Entity.Damages[victimid][player];
-				delete this.Entity.Damages[victimid][player];
+				attackerids[bot] <- attackerids[player];
+				delete attackerids[player];
 			}
 		}
 		
@@ -470,8 +472,8 @@ IncludeScript("EventLib/OnChatTriggers");
 		{
 			if(attackerids.rawin(bot))
 			{
-				this.Player.Damages[victimid][player] <- this.Player.Damages[victimid][bot];
-				delete this.Player.Damages[victimid][bot];
+				attackerids[player] <- attackerids[bot];
+				delete attackerids[bot];
 			}
 		}
 		
@@ -487,8 +489,8 @@ IncludeScript("EventLib/OnChatTriggers");
 		{
 			if(tbl.rawin(bot))
 			{
-				this.Player[n][player] <- this.Player[n][bot];
-				delete this.Player[n][bot];
+				tbl[player] <- tbl[bot];
+				delete tbl[bot];
 			}
 		}
 		
@@ -496,8 +498,8 @@ IncludeScript("EventLib/OnChatTriggers");
 		{
 			if(attackerids.rawin(bot))
 			{
-				this.Entity.Damages[victimid][player] <- this.Entity.Damages[victimid][bot];
-				delete this.Entity.Damages[victimid][bot];
+				attackerids[player] <- attackerids[bot];
+				delete attackerids[bot];
 			}
 		}
 		
@@ -520,6 +522,7 @@ __CollectEventCallbacks(::DamageDisplayInChatEvents, "OnGameEvent_", "GameEventC
 	this.LastAttacker[PlayerID] <- 0;
 	this.MaxHealth[PlayerID] <- 0;
 	delete this.MaxHealth[PlayerID];
+	this.TotalDamage[PlayerID] <- 0;
 }.bindenv(::DamageDisplayInChat.Player)
 
 ::EventLib.OnSpawn.Tank.DamageDisplayInChat <- EventLib.OnSpawn.Specials.DamageDisplayInChat;
@@ -531,7 +534,7 @@ __CollectEventCallbacks(::DamageDisplayInChatEvents, "OnGameEvent_", "GameEventC
 		return;
 	
 	local CurHealth = Victim.GetHealth();
-	if (!this.MaxHealth.rawin(VictimID))
+	if (!this.LastHealth.rawin(VictimID))
 	{
 		this.MaxHealth[VictimID] <- CurHealth;
 		this.LastHealth[VictimID] <- CurHealth;
@@ -555,11 +558,13 @@ __CollectEventCallbacks(::DamageDisplayInChatEvents, "OnGameEvent_", "GameEventC
 
 ::EventLib.OnTakeDamage.Tank.DamageDisplayInChat <- function(Victim, VictimID, AttackerPlayer, AttackerEntity, AttackerID, Inflictor, Damage, DamageType, Weapon, DamagePosition, damagetable)
 {
-	if (!this.Damages.rawin(VictimID) || Victim.IsIncapacitated())
+	if (Victim.IsIncapacitated())
+		return;
+	if (!this.Damages.rawin(VictimID))
 		return;
 	
 	local CurHealth = Victim.GetHealth();
-	if (!this.MaxHealth.rawin(VictimID))
+	if (!this.LastHealth.rawin(VictimID))
 	{
 		this.MaxHealth[VictimID] <- CurHealth;
 		this.LastHealth[VictimID] <- CurHealth;
@@ -588,7 +593,27 @@ __CollectEventCallbacks(::DamageDisplayInChatEvents, "OnGameEvent_", "GameEventC
 	if (!this.LastDamage.rawin(VictimID))
 		return;
 	
-	this.LastDamage[VictimID] += Damage;
+	if (this.LastHealth.rawin(VictimID))
+	{
+		this.LastDamage[VictimID] += Damage;
+	}
+	else//Scripted Mode is not enabled, or the pre-event somehow isn't being called.
+	{
+		if (!this.MaxHealth.rawin(VictimID))
+		{
+			this.MaxHealth[VictimID] <- Victim.GetHealth() + Damage;
+		}
+		
+		if(!AttackerPlayer)
+			AttackerID = 0;
+		
+		if(this.Damages[VictimID].rawin(AttackerID))
+			this.Damages[VictimID][AttackerID] += Damage;
+		else
+			this.Damages[VictimID][AttackerID] <- Damage;
+		
+		this.TotalDamage[VictimID] += Damage;
+	}
 }.bindenv(::DamageDisplayInChat.Player)
 
 ::EventLib.OnTakeDamage_Post.Tank.DamageDisplayInChat <- function(Victim, VictimID, AttackerPlayer, AttackerEntity, AttackerID, Damage, DamageType, HitGroup)
@@ -598,60 +623,128 @@ __CollectEventCallbacks(::DamageDisplayInChatEvents, "OnGameEvent_", "GameEventC
 	if (!this.LastDamage.rawin(VictimID))
 		return;
 	
-	this.LastDamage[VictimID] += Damage;
+	if (this.LastHealth.rawin(VictimID))
+	{
+		this.LastDamage[VictimID] += Damage;
+	}
+	else//Scripted Mode is not enabled, or the pre-event somehow isn't being called.
+	{
+		if (!this.MaxHealth.rawin(VictimID))
+		{
+			this.MaxHealth[VictimID] <- Victim.GetHealth() + Damage;
+		}
+		
+		if(!AttackerPlayer)
+			AttackerID = 0;
+		
+		if(this.Damages[VictimID].rawin(AttackerID))
+			this.Damages[VictimID][AttackerID] += Damage;
+		else
+			this.Damages[VictimID][AttackerID] <- Damage;
+		
+		this.TotalDamage[VictimID] += Damage;
+	}
 }.bindenv(::DamageDisplayInChat.Player)
 
-::EventLib.OnTakeDamage_Post.Witch.DamageDisplayInChat <- ::EventLib.OnTakeDamage_Post.Specials.DamageDisplayInChat.bindenv(::DamageDisplayInChat.Entity)
+::EventLib.OnTakeDamage_Post.Witch.DamageDisplayInChat <- function(Victim, VictimID, AttackerPlayer, AttackerEntity, AttackerID, Damage, DamageType, HitGroup)
+{
+	if (!this.LastDamage.rawin(VictimID))
+		return;
+	
+	if (this.LastHealth.rawin(VictimID))
+	{
+		this.LastDamage[VictimID] += Damage;
+	}
+	else//Scripted Mode is not enabled, or the pre-event somehow isn't being called.
+	{
+		if (!this.MaxHealth.rawin(VictimID))
+		{
+			//Health is not yet updated for infected in infected_hurt, whereas it is already updated for player in player_hurt.
+			this.MaxHealth[VictimID] <- Victim.GetHealth();
+		}
+		
+		if(!AttackerPlayer)
+			AttackerID = 0;
+		
+		if(this.Damages[VictimID].rawin(AttackerID))
+			this.Damages[VictimID][AttackerID] += Damage;
+		else
+			this.Damages[VictimID][AttackerID] <- Damage;
+		
+		this.TotalDamage[VictimID] += Damage;
+	}
+}.bindenv(::DamageDisplayInChat.Entity)
 
 ::EventLib.OnDeath.Specials.DamageDisplayInChat <- function(Victim, VictimID, AttackerPlayer, AttackerEntity, AttackerID, Damage, DamageType, HitGroup)
 {
 	if (!this.Player.Damages.rawin(VictimID))
 		return;
+	
+	local Damages = this.Player.Damages[VictimID];
+	local LastDamage = this.Player.LastDamage[VictimID];
+	local LastAttacker = this.Player.LastAttacker[VictimID];
+	local TotalDamage = this.Player.TotalDamage[VictimID];
+	local LastHealth = this.Player.LastHealth.rawin(VictimID) ? this.Player.LastHealth[VictimID] : null;
+	local MaxHealth = this.Player.MaxHealth.rawin(VictimID) ? this.Player.MaxHealth[VictimID] : null;
+
+	delete this.Player.Damages[VictimID];
+	delete this.Player.LastDamage[VictimID];
+	delete this.Player.LastAttacker[VictimID];
+	delete this.Player.TotalDamage[VictimID];
+	if(LastHealth != null)
+		delete this.Player.LastHealth[VictimID];
+	if(MaxHealth != null)
+		delete this.Player.MaxHealth[VictimID];
+	
 	if (!this.Settings.ShowSuicide && Victim == AttackerPlayer)
 	{
-		delete this.Player.Damages[VictimID];
-		delete this.Player.LastDamage[VictimID];
-		delete this.Player.LastAttacker[VictimID];
-		
-		if(this.Player.LastHealth.rawin(VictimID))
-			delete this.Player.LastHealth[VictimID];
-		if(this.Player.MaxHealth.rawin(VictimID))
-			delete this.Player.MaxHealth[VictimID];
 		return;
 	}
 	
-	if (!this.Player.MaxHealth.rawin(VictimID)) //In case pre-hurt event not being called.
-		this.Player.LastHealth[VictimID] <- Victim.GetMaxHealth();
+	if(MaxHealth == null)
+	{
+		MaxHealth = Victim.GetMaxHealth();
+	}
+	
+	if (LastHealth == null) //Scripted Mode is not enabled, or the pre-event somehow isn't being called.
+	{
+		if(TotalDamage > MaxHealth)
+			LastHealth = MaxHealth - TotalDamage;
+		else
+			LastHealth = 0;
 		
-	if (this.Player.LastHealth[VictimID] > this.Player.LastDamage[VictimID]) //Used for burn kill
-		this.Player.LastDamage[VictimID] = this.Player.LastHealth[VictimID];
+		LastDamage = 0;
+	}
+	else
+	{
+		if (LastHealth > LastDamage) //Used for burn kill
+			LastDamage = LastHealth;
+	}
 	
 	if(AttackerEntity)
 		AttackerID = 0;
 	
 	if (this.Settings.Overflow)
 	{
-		if (this.Player.Damages[VictimID].rawin(AttackerID))
-			this.Player.Damages[VictimID][AttackerID] += this.Player.LastDamage[VictimID];
+		if (Damages.rawin(AttackerID))
+			Damages[AttackerID] += LastDamage;
 		else
-			this.Player.Damages[VictimID][AttackerID] <- this.Player.LastDamage[VictimID];
+			Damages[AttackerID] <- LastDamage;
 	}
 	else
 	{
-		if (this.Player.Damages[VictimID].rawin(AttackerID))
-			this.Player.Damages[VictimID][AttackerID] += this.Player.LastHealth[VictimID];
+		if (Damages.rawin(AttackerID))
+			Damages[AttackerID] += LastHealth;
 		else
-			this.Player.Damages[VictimID][AttackerID] <- this.Player.LastHealth[VictimID];
+			Damages[AttackerID] <- LastHealth;
 	}
 	
-	local DamageTable = clone(this.Player.Damages[VictimID]);
-	
-	foreach(atker, dmg in this.Player.Damages[VictimID])
+	foreach(atker, dmg in clone(Damages))
 	{
 		if (dmg <= 0)
 		{
 			if (atker != AttackerID)
-				delete DamageTable[atker];
+				delete Damages[atker];
 			continue;
 		}
 		
@@ -659,25 +752,16 @@ __CollectEventCallbacks(::DamageDisplayInChatEvents, "OnGameEvent_", "GameEventC
 		{
 			if(!GetPlayerFromUserID(atker))
 			{
-				if (DamageTable.rawin(0))
-					DamageTable[0] += dmg;
+				if (Damages.rawin(0))
+					Damages[0] += dmg;
 				else
-					DamageTable[0] <- dmg;
-				delete DamageTable[atker];
+					Damages[0] <- dmg;
+				delete Damages[atker];
 			}
 		}
 	}
 	
-	delete this.Player.Damages[VictimID];
-	delete this.Player.LastDamage[VictimID];
-	delete this.Player.LastAttacker[VictimID];
-	
-	if(this.Player.LastHealth.rawin(VictimID))
-		delete this.Player.LastHealth[VictimID];
-	if(this.Player.MaxHealth.rawin(VictimID))
-		delete this.Player.MaxHealth[VictimID];
-	
-	if(!DamageTable.len())
+	if(!Damages.len())
 		return;
 		
 	local Dmg = [];
@@ -687,10 +771,10 @@ __CollectEventCallbacks(::DamageDisplayInChatEvents, "OnGameEvent_", "GameEventC
 	
 	if (this.Settings.ShowKiller)
 	{
-		local AtkDmg = DamageTable[AttackerID];
-		delete DamageTable[AttackerID];
+		local AtkDmg = Damages[AttackerID];
+		delete Damages[AttackerID];
 		
-		foreach (attacker, damage in DamageTable)
+		foreach (attacker, damage in Damages)
 			sorted.append({attacker = attacker, damage = damage});
 		
 		sorted.sort(@(a, b) a.damage - b.damage);
@@ -705,7 +789,7 @@ __CollectEventCallbacks(::DamageDisplayInChatEvents, "OnGameEvent_", "GameEventC
 	}
 	else
 	{
-		foreach (attacker, damage in DamageTable)
+		foreach (attacker, damage in Damages)
 			sorted.append({attacker = attacker, damage = damage});
 		
 		sorted.sort(@(a, b) a.damage - b.damage);
@@ -720,7 +804,7 @@ __CollectEventCallbacks(::DamageDisplayInChatEvents, "OnGameEvent_", "GameEventC
 	local VictimName = Victim.GetPlayerName();
 	local IsIDInList = ::HelperLib.IsIDInList.bindenv(::HelperLib);
 	
-	foreach (player in HelperLib.GetHumans())
+	foreach (player in ::HelperLib.GetHumans())
 	{
 		if (this.Settings.BlacklistMode)
 		{
@@ -735,59 +819,75 @@ __CollectEventCallbacks(::DamageDisplayInChatEvents, "OnGameEvent_", "GameEventC
 	}
 }.bindenv(::DamageDisplayInChat)
 
-::EventLib.OnDeath.Tank.DamageDisplayInChat <- ::EventLib.OnDeath.Specials.DamageDisplayInChat;
-
-::EventLib.OnDeath.Witch.DamageDisplayInChat <- function(Victim, VictimID, AttackerPlayer, AttackerEntity, AttackerID, Damage, DamageType, HitGroup)
+::EventLib.OnDeath.Tank.DamageDisplayInChat <- function(Victim, VictimID, AttackerPlayer, AttackerEntity, AttackerID, Damage, DamageType, HitGroup)
 {
-	if (!this.Entity.Damages.rawin(VictimID))
+	if (!this.Player.Damages.rawin(VictimID))
 		return;
-	if (!this.Settings.ShowSuicide && Victim == AttackerEntity)
+	
+	local Damages = this.Player.Damages[VictimID];
+	local LastDamage = this.Player.LastDamage[VictimID];
+	local LastAttacker = this.Player.LastAttacker[VictimID];
+	local TotalDamage = this.Player.TotalDamage[VictimID];
+	local LastHealth = this.Player.LastHealth.rawin(VictimID) ? this.Player.LastHealth[VictimID] : null;
+	local MaxHealth = this.Player.MaxHealth.rawin(VictimID) ? this.Player.MaxHealth[VictimID] : null;
+
+	delete this.Player.Damages[VictimID];
+	delete this.Player.LastDamage[VictimID];
+	delete this.Player.LastAttacker[VictimID];
+	delete this.Player.TotalDamage[VictimID];
+	if(LastHealth != null)
+		delete this.Player.LastHealth[VictimID];
+	if(MaxHealth != null)
+		delete this.Player.MaxHealth[VictimID];
+	
+	if (!this.Settings.ShowSuicide && Victim == AttackerPlayer)
 	{
-		delete this.Entity.Damages[VictimID];
-		delete this.Entity.LastDamage[VictimID];
-		delete this.Entity.LastAttacker[VictimID];
-		
-		if(this.Entity.LastHealth.rawin(VictimID))
-			delete this.Entity.LastHealth[VictimID];
-		if(this.Entity.MaxHealth.rawin(VictimID))
-			delete this.Entity.MaxHealth[VictimID];
 		return;
 	}
 	
-	if (!(VictimID in this.Entity.MaxHealth)) //In case pre-hurt event not being called.
-		this.Entity.LastHealth[VictimID] <- Victim.GetMaxHealth();
-	/*
-	No need for witch
-	if (this.LastHealth[VictimIndex] > Damage) //Used for burn kill
-		Damage = this.LastHealth[VictimIndex];
-	*/
+	if(MaxHealth == null)
+	{
+		MaxHealth = Victim.GetMaxHealth();
+	}
+	
+	if (LastHealth == null) //Scripted Mode is not enabled, or the pre-event somehow isn't being called.
+	{
+		LastHealth = MaxHealth - TotalDamage;
+		if(LastHealth > 0)
+			LastDamage = LastHealth;
+		else
+			LastDamage = 0;
+	}
+	else
+	{
+		if (LastHealth > LastDamage) //Used for burn kill
+			LastDamage = LastHealth;
+	}
 	
 	if(AttackerEntity)
 		AttackerID = 0;
 	
 	if (this.Settings.Overflow)
 	{
-		if (this.Entity.Damages[VictimID].rawin(AttackerID))
-			this.Entity.Damages[VictimID][AttackerID] += this.Entity.LastDamage[VictimID];
+		if (Damages.rawin(AttackerID))
+			Damages[AttackerID] += LastDamage;
 		else
-			this.Entity.Damages[VictimID][AttackerID] <- this.Entity.LastDamage[VictimID];
+			Damages[AttackerID] <- LastDamage;
 	}
 	else
 	{
-		if (this.Entity.Damages[VictimID].rawin(AttackerID))
-			this.Entity.Damages[VictimID][AttackerID] += this.Entity.LastHealth[VictimID];
+		if (Damages.rawin(AttackerID))
+			Damages[AttackerID] += LastHealth;
 		else
-			this.Entity.Damages[VictimID][AttackerID] <- this.Entity.LastHealth[VictimID];
+			Damages[AttackerID] <- LastHealth;
 	}
 	
-	local DamageTable = clone(this.Entity.Damages[VictimID]);
-	
-	foreach(atker, dmg in this.Entity.Damages[VictimID])
+	foreach(atker, dmg in clone(Damages))
 	{
 		if (dmg <= 0)
 		{
 			if (atker != AttackerID)
-				delete DamageTable[atker];
+				delete Damages[atker];
 			continue;
 		}
 		
@@ -795,39 +895,29 @@ __CollectEventCallbacks(::DamageDisplayInChatEvents, "OnGameEvent_", "GameEventC
 		{
 			if(!GetPlayerFromUserID(atker))
 			{
-				if (DamageTable.rawin(0))
-					DamageTable[0] += dmg;
+				if (Damages.rawin(0))
+					Damages[0] += dmg;
 				else
-					DamageTable[0] <- dmg;
-				delete DamageTable[atker];
+					Damages[0] <- dmg;
+				delete Damages[atker];
 			}
 		}
 	}
 	
-	delete this.Entity.Damages[VictimID];
-	delete this.Entity.LastDamage[VictimID];
-	delete this.Entity.LastAttacker[VictimID];
-	
-	if(this.Entity.LastHealth.rawin(VictimID))
-		delete this.Entity.LastHealth[VictimID];
-	if(this.Entity.MaxHealth.rawin(VictimID))
-		delete this.Entity.MaxHealth[VictimID];
-	
-	if(!DamageTable.len())
+	if(!Damages.len())
 		return;
 		
 	local Dmg = [];
 	local Atk = [];
-	local len;
 	
 	local sorted = [];
 	
 	if (this.Settings.ShowKiller)
 	{
-		local AtkDmg = DamageTable[AttackerID];
-		delete DamageTable[AttackerID];
+		local AtkDmg = Damages[AttackerID];
+		delete Damages[AttackerID];
 		
-		foreach (attacker, damage in DamageTable)
+		foreach (attacker, damage in Damages)
 			sorted.append({attacker = attacker, damage = damage});
 		
 		sorted.sort(@(a, b) a.damage - b.damage);
@@ -842,7 +932,7 @@ __CollectEventCallbacks(::DamageDisplayInChatEvents, "OnGameEvent_", "GameEventC
 	}
 	else
 	{
-		foreach (attacker, damage in DamageTable)
+		foreach (attacker, damage in Damages)
 			sorted.append({attacker = attacker, damage = damage});
 		
 		sorted.sort(@(a, b) a.damage - b.damage);
@@ -854,22 +944,172 @@ __CollectEventCallbacks(::DamageDisplayInChatEvents, "OnGameEvent_", "GameEventC
 		}
 	}
 	
-	foreach (player in HelperLib.GetHumans())
+	local VictimName = Victim.GetPlayerName();
+	local IsIDInList = ::HelperLib.IsIDInList.bindenv(::HelperLib);
+	
+	foreach (player in ::HelperLib.GetHumans())
 	{
 		if (this.Settings.BlacklistMode)
 		{
-			if (!HelperLib.IsIDInList(player, this.PlayerList))
+			if (!IsIDInList(player, this.PlayerList))
+				this.Display(player, VictimName, AttackerPlayer, clone(Atk), clone(Dmg), DamageType);
+		}
+		else
+		{
+			if (IsIDInList(player, this.PlayerList))
+				this.Display(player, VictimName, AttackerPlayer, clone(Atk), clone(Dmg), DamageType);
+		}
+	}
+}.bindenv(::DamageDisplayInChat)
+
+::EventLib.OnDeath.Witch.DamageDisplayInChat <- function(Victim, VictimID, AttackerPlayer, AttackerEntity, AttackerID, Damage, DamageType, HitGroup)
+{
+	if (!this.Entity.Damages.rawin(VictimID))
+		return;
+	
+	local Damages = this.Entity.Damages[VictimID];
+	local LastDamage = this.Entity.LastDamage[VictimID];
+	local LastAttacker = this.Entity.LastAttacker[VictimID];
+	local TotalDamage = this.Entity.TotalDamage[VictimID];
+	local LastHealth = this.Entity.LastHealth.rawin(VictimID) ? this.Entity.LastHealth[VictimID] : null;
+	local MaxHealth = this.Entity.MaxHealth.rawin(VictimID) ? this.Entity.MaxHealth[VictimID] : null;
+
+	delete this.Entity.Damages[VictimID];
+	delete this.Entity.LastDamage[VictimID];
+	delete this.Entity.LastAttacker[VictimID];
+	delete this.Entity.TotalDamage[VictimID];
+	if(LastHealth != null)
+		delete this.Entity.LastHealth[VictimID];
+	if(MaxHealth != null)
+		delete this.Entity.MaxHealth[VictimID];
+	
+	if (!this.Settings.ShowSuicide && Victim == AttackerEntity)
+	{
+		return;
+	}
+	
+	if(MaxHealth == null)
+	{
+		MaxHealth = Victim.GetMaxHealth();
+	}
+	
+	if (LastHealth == null) //Scripted Mode is not enabled, or the pre-event somehow isn't being called.
+	{
+		if(TotalDamage > MaxHealth)
+			LastHealth = MaxHealth - TotalDamage;
+		else
+			LastHealth = 0;
+		
+		LastDamage = LastHealth - Victim.GetHealth();
+	}
+	else
+	{
+		/*
+		No need for witch
+		if (LastHealth > LastDamage) //Used for burn kill
+			LastDamage = LastHealth;
+		*/
+	}
+	
+	if(AttackerEntity)
+		AttackerID = 0;
+	
+	if (this.Settings.Overflow)
+	{
+		if (Damages.rawin(AttackerID))
+			Damages[AttackerID] += LastDamage;
+		else
+			Damages[AttackerID] <- LastDamage;
+	}
+	else
+	{
+		if (Damages.rawin(AttackerID))
+			Damages[AttackerID] += LastHealth;
+		else
+			Damages[AttackerID] <- LastHealth;
+	}
+	
+	foreach(atker, dmg in clone(Damages))
+	{
+		if (dmg <= 0)
+		{
+			if (atker != AttackerID)
+				delete Damages[atker];
+			continue;
+		}
+		
+		if (atker)
+		{
+			if(!GetPlayerFromUserID(atker))
+			{
+				if (Damages.rawin(0))
+					Damages[0] += dmg;
+				else
+					Damages[0] <- dmg;
+				delete Damages[atker];
+			}
+		}
+	}
+	
+	if(!Damages.len())
+		return;
+		
+	local Dmg = [];
+	local Atk = [];
+	local len;
+	
+	local sorted = [];
+	
+	if (this.Settings.ShowKiller)
+	{
+		local AtkDmg = Damages[AttackerID];
+		delete Damages[AttackerID];
+		
+		foreach (attacker, damage in Damages)
+			sorted.append({attacker = attacker, damage = damage});
+		
+		sorted.sort(@(a, b) a.damage - b.damage);
+		
+		foreach (entry in sorted)
+		{
+			Atk.append(entry.attacker);
+			Dmg.append(entry.damage);
+		}
+		
+		Dmg.append(AtkDmg);
+	}
+	else
+	{
+		foreach (attacker, damage in Damages)
+			sorted.append({attacker = attacker, damage = damage});
+		
+		sorted.sort(@(a, b) a.damage - b.damage);
+		
+		foreach (entry in sorted)
+		{
+			Atk.append(entry.attacker);
+			Dmg.append(entry.damage);
+		}
+	}
+	
+	local IsIDInList = ::HelperLib.IsIDInList.bindenv(::HelperLib);
+	
+	foreach (player in ::HelperLib.GetHumans())
+	{
+		if (this.Settings.BlacklistMode)
+		{
+			if (!IsIDInList(player, this.PlayerList))
 				this.Display(player, "Witch", AttackerPlayer, clone(Atk), clone(Dmg), DamageType);
 		}
 		else
 		{
-			if (HelperLib.IsIDInList(player, this.PlayerList))
+			if (IsIDInList(player, this.PlayerList))
 				this.Display(player, "Witch", AttackerPlayer, clone(Atk), clone(Dmg), DamageType);
 		}
 	}
 }.bindenv(::DamageDisplayInChat)
 
-function EventLib::OnChatTriggers::Player::DamageDisplayInChat (Player, PlayerID, args, length, text)
+::EventLib.OnChatTriggers.Player.DamageDisplayInChat <- function(Player, PlayerID, args, length, text)
 {
 	if (args[0].tolower() == "dmg")
 	{
@@ -879,24 +1119,24 @@ function EventLib::OnChatTriggers::Player::DamageDisplayInChat (Player, PlayerID
 		local Text;
 		local mode;
 		
-		if (DamageDisplayInChat.Settings.BlacklistMode)
+		if (this.Settings.BlacklistMode)
 		{
 			fileContents = FileToString("DamageDisplayInChat/Blacklist.txt");
-			if (UserLan in DamageDisplayInChat.Phrases.Blacklist)
-				mode = DamageDisplayInChat.Phrases.Blacklist[UserLan];
+			if (UserLan in this.Phrases.Blacklist)
+				mode = this.Phrases.Blacklist[UserLan];
 			else 
-				mode = DamageDisplayInChat.Phrases.Blacklist.english;
+				mode = this.Phrases.Blacklist.english;
 		}
 		else
 		{
 			fileContents = FileToString("DamageDisplayInChat/Whitelist.txt");
-			if (UserLan in DamageDisplayInChat.Phrases.Whitelist)
-				mode = DamageDisplayInChat.Phrases.Whitelist[UserLan];
+			if (UserLan in this.Phrases.Whitelist)
+				mode = this.Phrases.Whitelist[UserLan];
 			else 
-				mode = DamageDisplayInChat.Phrases.Whitelist.english;
+				mode = this.Phrases.Whitelist.english;
 		}
 		
-		if (HelperLib.IsIDInList(Player, DamageDisplayInChat.PlayerList))
+		if (::HelperLib.IsIDInList(Player, this.PlayerList))
 		{
 			local ListPlayers = split(fileContents, "\r\n");
 			local newfileContents = null;
@@ -912,7 +1152,7 @@ function EventLib::OnChatTriggers::Player::DamageDisplayInChat (Player, PlayerID
 			}
 			
 			fileContents = newfileContents;
-			PrintLib.TPrintToChatEx(0.1, Player, DamageDisplayInChat.Phrases.Remove, mode);
+			::PrintLib.TPrintToChatEx(0.1, Player, this.Phrases.Remove, mode);
 		}
 		else
 		{
@@ -921,25 +1161,25 @@ function EventLib::OnChatTriggers::Player::DamageDisplayInChat (Player, PlayerID
 			else
 				fileContents += "\n" + steamid + " //" + Player.GetPlayerName();
 			
-			PrintLib.TPrintToChatEx(0.1, Player, DamageDisplayInChat.Phrases.Add, mode);
+			::PrintLib.TPrintToChatEx(0.1, Player, this.Phrases.Add, mode);
 		}
 		
 		if (fileContents != null)
 		{
-			if (DamageDisplayInChat.Settings.BlacklistMode)
+			if (this.Settings.BlacklistMode)
 				StringToFile("DamageDisplayInChat/Blacklist.txt", fileContents);
 			else
 				StringToFile("DamageDisplayInChat/Whitelist.txt", fileContents);
 		}
 		else 
 		{
-			if (DamageDisplayInChat.Settings.BlacklistMode)
+			if (this.Settings.BlacklistMode)
 				StringToFile("DamageDisplayInChat/Blacklist.txt", "\n");
 			else
 				StringToFile("DamageDisplayInChat/Whitelist.txt", "\n");
 		}
 		
-		DamageDisplayInChat.PlayerList <- {};
-		DamageDisplayInChat.LoadPlayerList();
+		this.PlayerList.clear();
+		this.LoadPlayerList();
 	}
-}
+}.bindenv(::DamageDisplayInChat)
