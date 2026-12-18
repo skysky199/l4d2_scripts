@@ -1,5 +1,5 @@
 
-::__LIB_COLLECTIONS_VERSION__ <- 20261217
+::__LIB_COLLECTIONS_VERSION__ <- 20261219
 
 IncludeScript("EventLib/EventLib_OnBeginCustomFinaleStage");
 
@@ -281,6 +281,7 @@ if("EventLib" in root)
 //IncludeScript("EventLib/OnReloadFinished");			
 //IncludeScript("EventLib/OnFlashlight");				// Including: OnThink
 //IncludeScript("EventLib/OnPlayerButton");				// Including: OnThink (▲)
+//IncludeScript("EventLib/OnGrenadeThrown");
 
 //Response-Based Events (▲)
 //IncludeScript("EventLib/OnResponse");

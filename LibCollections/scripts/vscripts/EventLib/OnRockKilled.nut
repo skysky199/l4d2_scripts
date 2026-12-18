@@ -53,6 +53,15 @@ IncludeScript("EventLib/OnTakeDamage");
 				foreach(func in this.Tank)
 					func(Player, userid, Rock, Owner, DamageType, Weapon);
 			}
+			else if(!(userid in this._HasRockKilled))//OnTakeDamage is not called.
+			{
+				this._HasRockKilled[userid] <- true;
+				
+				DoEntFire("!self", "RunScriptCode", format("if(%d in ::EventLib.OnRockKilled._HasRockKilled){delete ::EventLib.OnRockKilled._HasRockKilled[%d];}", userid, userid), 0.01, null, Entities.First());
+				
+				foreach(func in this.Tank)
+					func(Player, userid, null, null, 0, null);
+			}
 		}
 	}
 }//OnRockKilled End

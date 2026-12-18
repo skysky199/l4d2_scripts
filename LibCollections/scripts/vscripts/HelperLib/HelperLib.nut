@@ -9,6 +9,7 @@ IncludeScript("ConstantLib/ConstantLib");
 
 local _World = Entities.First()
 local FindByClassname = Entities.FindByClassname.bindenv(Entities)
+local FindByClassnameWithin = Entities.FindByClassnameWithin.bindenv(Entities)
 
 local HasProp = NetProps.HasProp.bindenv(NetProps)
 local GetPropInt = NetProps.GetPropInt.bindenv(NetProps)
@@ -23,6 +24,8 @@ local GetPropEntity = NetProps.GetPropEntity.bindenv(NetProps)
 local SetPropEntity = NetProps.SetPropEntity.bindenv(NetProps)
 local GetPropString = NetProps.GetPropString.bindenv(NetProps)
 local SetPropString = NetProps.SetPropString.bindenv(NetProps)
+local GetPropVector = NetProps.GetPropVector.bindenv(NetProps)
+local SetPropVector = NetProps.SetPropVector.bindenv(NetProps)
 
 local GetFloat = Convars.GetFloat.bindenv(Convars)
 local SetValue = Convars.SetValue.bindenv(Convars)
@@ -127,6 +130,27 @@ local GetNavAreasInRadius = NavMesh.GetNavAreasInRadius.bindenv(NavMesh)
 	SetGroundEntity = function (Entity, value)
 	{
 		SetPropEntity(Entity, "m_hGroundEntity", value);
+	}
+	
+	/*
+		Entity's collision
+	*/
+	GetCollisionMaxs = function (Entity)
+	{
+		return GetPropVector(Entity, "m_Collision.m_vecMaxs");
+	}
+	GetCollisionMins = function (Entity)
+	{
+		return GetPropVector(Entity, "m_Collision.m_vecMins");
+	}
+	
+	GetCollisionGroup  = function (Entity)
+	{
+		return GetPropInt(Entity, "m_CollisionGroup");
+	}
+	SetCollisionGroup  = function (Entity, value)
+	{
+		return SetPropInt(Entity, "m_CollisionGroup", value);
 	}
 	
 	/*
@@ -2957,160 +2981,272 @@ local GetNavAreasInRadius = NavMesh.GetNavAreasInRadius.bindenv(NavMesh)
 	
 	/*
 		Trace line
-		Almost the same as VSLib
+		Some of them the same as VSLib
 	*/
-	GetLookingPosition = function (Player)
+	//                                            TRACE_MASK_SHOT
+	GetLookingPosition = function (player, mask = 1174421507, dist_max = 999999.9)
 	{
-		local startpos = Player.EyePosition();
-		local TraceTable = 
-		{
-			start = startpos
-			end = startpos + Player.EyeAngles().Forward().Scale(999999)
-			ignore = Player
-			mask = 1174421507 //TRACE_MASK_SHOT
-		}
+		local start = player.EyePosition();
+		local forward = player.EyeAngles().Forward();
 		
-		if (!TraceLine(TraceTable))
-			return null;
-		
-		return TraceTable.pos;
-	}
-	
-	GetLookingEntity = function (Player, mask = 33579137)
-	{
-		local startpos = Player.EyePosition();
-		local TraceTable = 
+		local trace = 
 		{
-			start = startpos
-			end = startpos + Player.EyeAngles().Forward().Scale(999999)
-			ignore = Player
+			start = start
+			end = start + forward.Scale(dist_max)
+			ignore = player
 			mask = mask
 		}
 		
-		if (!TraceLine(TraceTable))
-			return null;
-		
-		if (!TraceTable.hit)
-			return null;
-		
-		if (TraceTable.enthit == _World || !TraceTable.enthit.IsValid())
-			return null;
-		
-		return TraceTable.enthit;
-	}
-	
-	GetPositionBelow = function(Entity)
-	{
-		local pos = Entity.GetOrigin();
-		
-		local TraceTable = 
+		if(TraceLine(trace))
 		{
-			start = pos
-			end = pos + Vector(0, 0, -9999999)
-			ignore = Entity
-			mask = 1174421507 //TRACE_MASK_SHOT
+			if("pos" in trace)
+				return trace.pos;
 		}
 		
-		if (!TraceLine(TraceTable))
-			return null;
-		
-		return TraceTable.pos;
+		return start;
 	}
 	
-	GetPositionBelowPosition = function(Pos)
+	//                                          TRACE_MASK_VISIBLE_AND_NPCS
+	GetLookingEntity = function (player, mask = 33579137, dist_max = 999999.9)
 	{
-		local TraceTable = 
+		local start = player.EyePosition();
+		local forward = player.EyeAngles().Forward();
+		
+		local trace = 
+		{
+			start = start
+			end = start + forward.Scale(dist_max)
+			ignore = player
+			mask = mask
+		}
+		
+		if(TraceLine(trace))
+		{
+			if(trace.hit && trace.enthit != _World)
+				return trace.enthit;
+		}
+		
+		return null;
+	}
+	
+	GetLookingEntityEx = function(player, check_names = ["player", "infected", "witch", "weapon*", "upgrade*", "prop*"], dist_max = 96.0, dot_min = 0.87)
+	{
+		local pos_player = player.GetOrigin();
+		local pos_eye = player.EyePosition();
+		local forward = player.EyeAngles().Forward();
+		
+		local trace = 
+		{
+			start = pos_eye
+			end = pos_eye + forward.Scale(dist_max)
+			ignore = player
+			mask = -1 //TRACE_MASK_ALL
+		}
+		
+		if(TraceLine(trace))
+		{
+			if(trace.hit && trace.enthit != _World)
+			{
+				local classname = trace.enthit.GetClassname();
+				local is_match;
+				
+				foreach(i, name in check_names)
+				{
+					is_match = true;
+					
+					for(local j = 0; j < name.len(); j++)
+					{
+						if(name[j] == '*')
+							break;
+						
+						if(!(j in classname) || classname[j] != name[j])
+						{
+							is_match = false;
+							break;
+						}
+					}
+					
+					if(is_match)
+						return trace.enthit;
+				}
+			}
+		}
+		
+		local ents = [];
+		local ent;
+		foreach(i, name in check_names)
+		{
+			ent = null;
+			while(ent = FindByClassnameWithin(ent, name, pos_player, dist_max))
+			{
+				ents.append(ent);
+			}
+		}
+		
+		local best = null;
+		local best_dot = -1.0;
+		
+		local pos_ent, dir, dist, dot;
+		
+		foreach(i, e in ents)
+		{
+			pos_ent = e.GetCenter();
+			dir = pos_ent - pos_eye;
+			dir.Norm();
+			dist = dir.Length();
+			
+			if(dist <= 0.0001)
+				continue;
+			
+			dot = forward.Dot(dir);
+			
+			if(dot >= dot_min && dot > best_dot)
+			{
+				best_dot = dot;
+				best = e;
+			}
+		}
+		
+		if(!best)
+			return null;
+		
+		trace = 
+		{
+			start = pos_eye
+			end = best.GetCenter()
+			ignore = player
+			mask = -1 //TRACE_MASK_ALL
+		}
+		
+		if(TraceLine(trace))
+		{
+			if(trace.hit && trace.enthit == best)
+				return best;
+			
+			if("fraction" in trace && trace.fraction >= 0.99)
+				return best;
+		}
+		
+		return null;
+	}
+	
+	//                                         TRACE_MASK_SHOT
+	GetPositionBelow = function(entity, mask = 1174421507, dist_max = 999999.9)
+	{
+		local start = entity.GetOrigin();
+		
+		local trace = 
+		{
+			start = start
+			end = start + Vector(0, 0, -dist_max)
+			ignore = entity
+			mask = mask
+		}
+		
+		if(TraceLine(trace))
+		{
+			if("pos" in trace)
+				return trace.pos;
+		}
+		
+		return start;
+	}
+	
+	//                                                             TRACE_MASK_SHOT
+	GetPositionBelowPosition = function(Pos, ignore = null, mask = 1174421507, dist_max = 999999.9)
+	{
+		local trace = 
 		{
 			start = Pos
-			end = Pos + Vector(0, 0, -9999999)
-			ignore = Entity
-			mask = 1174421507 //TRACE_MASK_SHOT
+			end = Pos + Vector(0, 0, -dist_max)
+			ignore = ignore
+			mask = mask
 		}
 		
-		if (!TraceLine(TraceTable))
-			return null;
+		if(TraceLine(trace))
+		{
+			if("pos" in trace)
+				return trace.pos;
+		}
 		
-		if (!TraceTable.hit)
-			return null;
-		
-		return TraceTable.pos;
+		return Pos;
 	}
-	
-	CanTraceToOtherEntity = function (Entity, Other, height = 5)
+	//                                                                 TRACE_MASK_SHOT
+	CanTraceToOtherEntity = function(entity, other, height = 5, mask = 1174421507)
 	{
-		local startpos = Entity.GetOrigin() + Vector(0, 0, height);
-		local endpos = Other.GetOrigin() + Vector(0, 0, height);
 		//add 5 to z-axis so it doesn't collide with level ground
-		local TraceTable = 
+		local offset = Vector(0, 0, height);
+		local start = entity.GetOrigin() + offset;
+		local end = other.GetOrigin() + offset;
+		
+		local trace = 
 		{
-			start = startpos
-			end = endpos
-			ignore = Entity
-			mask = 1174421507 //TRACE_MASK_SHOT
+			start = start
+			end = end
+			ignore = entity
+			mask = mask
 		}
 		
-		if (!TraceLine(TraceTable))
-			return false;
-		
-		if (TraceTable.hit)
+		if(TraceLine(trace))
 		{
-			if(TraceTable.enthit == Other)
+			if(trace.hit && trace.enthit == other)
 				return true;
 		}
 		
-		if (TraceTable.fraction >= 0.99)
+		if("fraction" in trace && trace.fraction >= 0.99)
 			return true;
 		
 		return false;
 	}
 	
-	CanTraceToPosition = function(Entity, EndPos, traceMask = 131083)//MASK_NPCWORLDSTATIC
+	//                                                MASK_NPCWORLDSTATIC
+	CanTraceToPosition = function(entity, end, mask = 131083)
 	{
-		local begin;
-		if(Entity.IsPlayer())
-			begin = Entity.EyePosition();
+		local start;
+		if(entity.IsPlayer())
+			start = entity.EyePosition();
 		else
-			begin = Entity.GetOrigin();
+			start = entity.GetOrigin();
 		
-		local TraceTable = 
+		local trace = 
 		{
-			start = begin
-			end = EndPos
-			ignore = Entity
-			mask = traceMask
+			start = start
+			end = end
+			ignore = entity
+			mask = mask
 		}
-		TraceLine(TraceTable);
 		
-		if (TraceTable.fraction >= 1.0)
-			return true;
+		if(TraceLine(trace))
+		{
+			if("fraction" in trace && trace.fraction >= 0.99)
+				return true;
+		}
 		
 		return false;
 	}
 	
-	CanSeeOtherEntity = function (Player, Other, allowed = 0.99, traceMask = 1174421507)//TRACE_MASK_SHOT
+	//                                                                  TRACE_MASK_SHOT
+	CanSeeOtherEntity = function (player, other, allowed = 0.99, mask = 1174421507)
 	{
-		local startpos = Player.EyePosition();
-		local endpos = Other.GetCenter();
+		local start = player.EyePosition();
+		local end = other.GetCenter();
 		
-		local TraceTable = 
+		local trace = 
 		{
-			start = startpos
-			end = endpos
-			ignore = Player
-			mask = traceMask 
+			start = start
+			end = end
+			ignore = player
+			mask = mask 
 		}
 		
-		if (!TraceLine(TraceTable))
-			return false;
-		
-		if (TraceTable.hit)
+		if(TraceLine(trace))
 		{
-			if(TraceTable.enthit == Other)
+			if(trace.hit && trace.enthit == other)
+				return true;
+			
+			if("fraction" in trace && trace.fraction >= allowed)
 				return true;
 		}
-		
-		if (TraceTable.fraction >= allowed)
-			return true;
 		
 		return false;
 	}
@@ -3133,7 +3269,6 @@ local GetNavAreasInRadius = NavMesh.GetNavAreasInRadius.bindenv(NavMesh)
 		CBaseEntity		enthit		Handle of the entity the trace hit.
 		bool			startsolid	Whether the trace started inside something. (Note: This parameter is not set if it is false)
 	*/
-	
 	TraceLineEx = function(trace, _recursion = 0, _real_start = null)
 	{
 		if(_recursion > 100)
@@ -3784,25 +3919,28 @@ local GetNavAreasInRadius = NavMesh.GetNavAreasInRadius.bindenv(NavMesh)
 		return QAngle(pitch, yaw, 0.0);
 	}
 	
-	KnockBackEntity = function (Entity, ang, vec = null, force = 800.0)
+	KnockBackEntity = function (entity, ang = null, dir = null, force = 800.0, z_min = 270.0)
 	{
-		local Velocity = Vector(0,0,0);
-		if(vec != null)
+		local vel;
+		if(dir != null)
 		{
-			local VecLen = vec.Length();
-			if(VecLen)
-				Velocity = (vec.Scale(force/VecLen));
-			else
-				return;
-			
-			Velocity.z = 270.0*force/800.0;
+			dir.Norm();
+			vel = dir.Scale(force);
+		}
+		else if(ang != null)
+		{
+			ang.x = 340.0;
+			vel = ang.Forward() * force;
 		}
 		else
 		{
-			ang.x = 340.0;
-			Velocity = this.VectorFromQAngle(ang, force);
+			vel = entity.GetForwardVector().Scale(force);
 		}
-		Entity.SetVelocity(Velocity);
+		
+		if(vel.z < z_min)
+			vel.z = z_min;
+		
+		entity.ApplyAbsVelocityImpulse(vel);
 	}
 	
 	Normalize = function (vec)
@@ -3963,47 +4101,7 @@ local GetNavAreasInRadius = NavMesh.GetNavAreasInRadius.bindenv(NavMesh)
 	//Deprecated, use @ForceWitchAttack() instead.
 	ForceWitchAttackSurvivor = function (Witch, Target)
 	{
-		if(GetPropInt(Witch, "m_lifeState") != 0)
-		{
-			return;
-		}
-		
-		if(!Target)
-		{
-			SetPropFloat(Witch, "m_rage", 0.0);
-			SetPropFloat(Witch, "m_wanderrage", 0.0);
-			SetPropEntity(Witch, "m_clientLookatTarget", null);
-			CommandABot({bot = Witch, cmd = 3}); //BOT_CMD_RESET
-			return;
-		}
-		if(Target.IsDead() || Target.IsDying())
-		{
-			SetPropFloat(Witch, "m_rage", 0.0);
-			SetPropFloat(Witch, "m_wanderrage", 0.0);
-			SetPropEntity(Witch, "m_clientLookatTarget", null);
-			CommandABot({bot = Witch, cmd = 3}); //BOT_CMD_RESET
-			return;
-		}
-			
-		local time = this.GetTimeOfDay();
-		
-		this.SetTimeOfDay(0);
-		
-		SetPropFloat(Witch, "m_rage", 0.0);
-		SetPropFloat(Witch, "m_wanderrage", 0.0);
-		CommandABot({bot = Witch, cmd = 3}); //BOT_CMD_RESET
-		
-		this.SetTimeOfDay(time);
-		
-		this.RequestFrame(function()
-		{
-			if(activator && GetPropInt(self, "m_lifeState") == 0)
-			{
-				SetPropFloat(self, "m_rage", 1.0);
-				SetPropFloat(self, "m_wanderrage", 1.0);
-				CommandABot({bot = self, cmd = 0, target = activator}); //BOT_CMD_ATTACK
-			}
-		}, null, Witch, Target);
+		this.ForceWitchAttack(Witch, Target, Target ? Target.IsPlayer() : false);
 	}
 	
 	/*
@@ -4848,4 +4946,4 @@ local GetNavAreasInRadius = NavMesh.GetNavAreasInRadius.bindenv(NavMesh)
 	}
 }//Table End
 
-printl(format("Loaded HelperLib version %d", 20261209));
+printl(format("Loaded HelperLib version %d", 20261219));

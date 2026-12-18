@@ -454,3 +454,61 @@ if ("OnPlayerButton" in ::EventLib)
 		ClientPrint(null, HUD_PRINTTALK, "OnPlayerButton.Release: " + Player.tostring() + ", " + PlayerID.tostring() + ", " + Button.tostring());
 	}
 }
+
+/*
+	On Grenade Thrown Events
+	*Note:
+		Fire when a survivor has throws a grenade or fires a grenade launcher.
+		The projectile may be null.
+	
+	*Params:
+		1. player instance
+		2. player userid
+		3. projectile entity instance
+		4. projectile entity index
+		
+	*Example:
+		::EventLib.OnGrenadeThrown.Molotov.FUNC_NMAE <- function(player, player_id, prj, prj_index)
+		{
+			//do something...
+		}
+*/
+
+if("OnGrenadeThrown" in EventLib)
+{
+	::EventLib.OnGrenadeThrown.Molotov.Debug <- function(Player, PlayerID, Projectile, ProjectileIndex)
+	{
+		if(Projectile == null)
+			Projectile = "(null)";
+		
+		printl("OnGrenadeThrown.Molotov Time: " + Time());
+		ClientPrint(null, HUD_PRINTTALK, "OnGrenadeThrown.Molotov: " + Player.tostring() + ", " + PlayerID.tostring() + ", " + Projectile.tostring() + ", " + ProjectileIndex.tostring());
+	}
+	
+	::EventLib.OnGrenadeThrown.VomitJar.Debug <- function(Player, PlayerID, Projectile, ProjectileIndex)
+	{
+		if(Projectile == null)
+			Projectile = "(null)";
+		
+		printl("OnGrenadeThrown.VomitJar Time: " + Time());
+		ClientPrint(null, HUD_PRINTTALK, "OnGrenadeThrown.VomitJar: " + Player.tostring() + ", " + PlayerID.tostring() + ", " + Projectile.tostring() + ", " + ProjectileIndex.tostring());
+	}
+	
+	::EventLib.OnGrenadeThrown.PipeBomb.Debug <- function(Player, PlayerID, Projectile, ProjectileIndex)
+	{
+		if(Projectile == null)
+			Projectile = "(null)";
+		
+		printl("OnGrenadeThrown.PipeBomb Time: " + Time());
+		ClientPrint(null, HUD_PRINTTALK, "OnGrenadeThrown.PipeBomb: " + Player.tostring() + ", " + PlayerID.tostring() + ", " + Projectile.tostring() + ", " + ProjectileIndex.tostring());
+	}
+	
+	::EventLib.OnGrenadeThrown.Launcher.Debug <- function(Player, PlayerID, Projectile, ProjectileIndex)
+	{
+		if(Projectile == null)
+			Projectile = "(null)";
+		
+		printl("OnGrenadeThrown.Launcher Time: " + Time());
+		ClientPrint(null, HUD_PRINTTALK, "OnGrenadeThrown.Launcher: " + Player.tostring() + ", " + PlayerID.tostring() + ", " + Projectile.tostring() + ", " + ProjectileIndex.tostring());
+	}
+}
