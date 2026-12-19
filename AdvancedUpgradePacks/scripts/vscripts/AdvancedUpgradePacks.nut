@@ -236,30 +236,44 @@ __CollectEventCallbacks(::AdvancedUpgradePacksEvents, "OnGameEvent_", "GameEvent
 			if(!upgrade)
 				return;
 			
-			local ammotype = NetProps.GetPropInt(Weapon, "m_iPrimaryAmmoType");
-			local ammo = NetProps.GetPropIntArray(Player, "m_iAmmo", ammotype) + Weapon.Clip1();
-			
-			NetProps.SetPropIntArray(Player, "m_iAmmo", ammo, ammotype);
-			Weapon.SetClip1(0);
-			
-			if(PlayerID in this.IsUpgradeEnable)
+			if((NetProps.GetPropInt(Weapon, "m_upgradeBitVec") & 3) || NetProps.GetPropInt(Weapon, "m_nUpgradedPrimaryAmmoLoaded") <= 0)
 			{
-				HelperLib.SetUpgradeAmmoLoaded(Weapon, 0);
-				HelperLib.SetUpgrade(Weapon, HelperLib.GetUpgrade(Weapon) & (~3));
+				local clip = Weapon.Clip1();
+				local ammotype = NetProps.GetPropInt(Weapon, "m_iPrimaryAmmoType");
+				local ammo = NetProps.GetPropIntArray(Player, "m_iAmmo", ammotype) + clip;
+				NetProps.SetPropIntArray(Player, "m_iAmmo", ammo, ammotype);
+				Weapon.SetClip1(0);
 				
-				delete this.IsUpgradeEnable[PlayerID];
+				if(PlayerID in this.IsUpgradeEnable)
+				{
+					HelperLib.SetUpgradeAmmoLoaded(Weapon, 0);
+					HelperLib.SetUpgrade(Weapon, HelperLib.GetUpgrade(Weapon) & (~3));
+					
+					delete this.IsUpgradeEnable[PlayerID];
+				}
+				else
+				{
+					local maxclip1 = Weapon.GetMaxClip1();
+					
+					HelperLib.SetUpgradeAmmoLoaded(Weapon, maxclip1 <= ammo ? maxclip1 : ammo);
+					if(upgrade == 1)
+						HelperLib.SetUpgrade(Weapon, (HelperLib.GetUpgrade(Weapon) & (~2)) | 1);
+					else
+						HelperLib.SetUpgrade(Weapon, (HelperLib.GetUpgrade(Weapon) & (~1)) | 2);
+					
+					this.IsUpgradeEnable[PlayerID] <- true;
+				}
 			}
 			else
 			{
-				local maxclip1 = Weapon.GetMaxClip1();
-				
-				HelperLib.SetUpgradeAmmoLoaded(Weapon, maxclip1 <= ammo ? maxclip1 : ammo);
-				if(upgrade == 1)
-					HelperLib.SetUpgrade(Weapon, (HelperLib.GetUpgrade(Weapon) & (~2)) | 1);
+				if(PlayerID in this.IsUpgradeEnable)
+				{
+					delete this.IsUpgradeEnable[PlayerID];
+				}
 				else
-					HelperLib.SetUpgrade(Weapon, (HelperLib.GetUpgrade(Weapon) & (~1)) | 2);
-				
-				this.IsUpgradeEnable[PlayerID] <- true;
+				{
+					this.IsUpgradeEnable[PlayerID] <- true;
+				}
 			}
 		}
 		else
