@@ -708,12 +708,20 @@ __CollectEventCallbacks(::DamageDisplayInChatEvents, "OnGameEvent_", "GameEventC
 	
 	if (LastHealth == null) //Scripted Mode is not enabled, or the pre-event somehow isn't being called.
 	{
-		if(TotalDamage > MaxHealth)
-			LastHealth = MaxHealth - TotalDamage;
+		if(TotalDamage == 0)
+		{
+			LastHealth = MaxHealth;
+			LastDamage = MaxHealth;
+		}
 		else
-			LastHealth = 0;
-		
-		LastDamage = 0;
+		{
+			if(TotalDamage > MaxHealth)
+				LastHealth = MaxHealth - TotalDamage;
+			else
+				LastHealth = 0;
+			
+			LastDamage = 0;
+		}
 	}
 	else
 	{
