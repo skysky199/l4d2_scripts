@@ -2,6 +2,12 @@
 	Custom Boss Spawner by skysky199 (STEAM_1:0:56199937)
 */
 
+local gamemode = Director.GetGameModeBase();
+if(gamemode != "coop" && gamemode != "realism")
+	return;
+
+local SessionOptions = DirectorScript.GetDirectorOptions();
+
 IncludeScript("HelperLib/HelperLib");
 IncludeScript("TimerLib/TimerLib");
 IncludeScript("EventLib/OnFinaleStart");
@@ -112,7 +118,9 @@ IncludeScript("EventLib/OnSpawn");
 	Distance = 
 	{
 		Witch = []
+		WitchCount = 0
 		Tank = []
+		TankCount = 0
 	}
 	
 	function LoadSettings()
@@ -348,152 +356,6 @@ IncludeScript("EventLib/OnSpawn");
 				CustomBossSpawner.Settings[setting] = v.tointeger();
 		}
 		
-		if(CustomBossSpawner.Settings.TankSuicideRespawn == 1)
-		{
-			CustomBossSpawnerEvents.OnGameEvent_tank_killed = function (params)
-			{
-				if("attacker" in params)
-				{
-					if(params.attacker == params.userid)
-					{
-						local Player = GetPlayerFromUserID(params.userid);
-						if(!Player)
-							return;
-						if(!IsPlayerABot(Player))
-							return;
-						
-						local temp = "PreferredSpecialDirection" in SessionOptions ? SessionOptions.PreferredSpecialDirection : null;
-						
-						if(CustomBossSpawner.Settings.ManualSearch.Tank.Ambush)
-						{
-							CustomBossSpawner.SpawnZombie(8, CustomBossSpawner.GetRandomPosition(CustomBossSpawner.Settings.SearchDistance.Tank.Ambush[0], CustomBossSpawner.Settings.SearchDistance.Tank.Ambush[1], CustomBossSpawner.Settings.OnEscapeRoute.Tank, true));
-						}
-						else
-						{
-							SessionOptions.PreferredSpecialDirection <- SPAWN_BEHIND_SURVIVORS;
-							if(CustomBossSpawner.Settings.OnEscapeRoute.Tank)
-							{
-								EventLib.OnSpawn.Tank.CustomBossSpawner_CheckEscapeRoute <- CustomBossSpawner.CheckEscapeRoute;
-								HelperLib.SpawnZombie(8);
-								delete EventLib.OnSpawn.Tank.CustomBossSpawner_CheckEscapeRoute;
-							}
-							else
-								HelperLib.SpawnZombie(8);
-						}
-						
-						if(temp != null)
-							SessionOptions.PreferredSpecialDirection <- temp;
-						else if ("PreferredSpecialDirection" in SessionOptions)
-							delete SessionOptions.PreferredSpecialDirection;
-					}
-				}
-			}
-		}
-		else if (CustomBossSpawner.Settings.TankSuicideRespawn == 2)
-		{
-			CustomBossSpawnerEvents.OnGameEvent_tank_killed = function (params)
-			{
-				if("attacker" in params)
-				{
-					if(params.attacker == params.userid)
-					{
-						local Player = GetPlayerFromUserID(params.userid);
-						if(!Player)
-							return;
-						if(!IsPlayerABot(Player))
-							return;
-						
-						local temp = "PreferredSpecialDirection" in SessionOptions ? SessionOptions.PreferredSpecialDirection : null;
-						
-						if(CustomBossSpawner.Settings.ManualSearch.Tank.Normal)
-						{
-							CustomBossSpawner.SpawnZombie(8, CustomBossSpawner.GetRandomPosition(CustomBossSpawner.Settings.SearchDistance.Tank.Normal[0], CustomBossSpawner.Settings.SearchDistance.Tank.Normal[1], CustomBossSpawner.Settings.OnEscapeRoute.Tank));
-						}
-						else
-						{
-							SessionOptions.PreferredSpecialDirection <- SPAWN_SPECIALS_IN_FRONT_OF_SURVIVORS;
-							if(CustomBossSpawner.Settings.OnEscapeRoute.Tank)
-							{
-								EventLib.OnSpawn.Tank.CustomBossSpawner_CheckEscapeRoute <- CustomBossSpawner.CheckEscapeRoute;
-								HelperLib.SpawnZombie(8);
-								delete EventLib.OnSpawn.Tank.CustomBossSpawner_CheckEscapeRoute;
-							}
-							else
-								HelperLib.SpawnZombie(8);
-						}
-						
-						if(temp != null)
-							SessionOptions.PreferredSpecialDirection <- temp;
-						else if ("PreferredSpecialDirection" in SessionOptions)
-							delete SessionOptions.PreferredSpecialDirection;
-					}
-				}
-			}
-		}
-		else if (CustomBossSpawner.Settings.TankSuicideRespawn == 3)
-		{
-			CustomBossSpawnerEvents.OnGameEvent_tank_killed = function (params)
-			{
-				if("attacker" in params)
-				{
-					if(params.attacker == params.userid)
-					{
-						local Player = GetPlayerFromUserID(params.userid);
-						if(!Player)
-							return;
-						if(!IsPlayerABot(Player))
-							return;
-						
-						local temp = "PreferredSpecialDirection" in SessionOptions ? SessionOptions.PreferredSpecialDirection : null;
-						
-						if(RandomInt(0,1))
-						{
-							if(CustomBossSpawner.Settings.ManualSearch.Tank.Normal)
-							{
-								CustomBossSpawner.SpawnZombie(8, CustomBossSpawner.GetRandomPosition(CustomBossSpawner.Settings.SearchDistance.Tank.Normal[0], CustomBossSpawner.Settings.SearchDistance.Tank.Normal[1], CustomBossSpawner.Settings.OnEscapeRoute.Tank));
-							}
-							else
-							{
-								SessionOptions.PreferredSpecialDirection <- SPAWN_SPECIALS_IN_FRONT_OF_SURVIVORS;
-								if(CustomBossSpawner.Settings.OnEscapeRoute.Tank)
-								{
-									EventLib.OnSpawn.Tank.CustomBossSpawner_CheckEscapeRoute <- CustomBossSpawner.CheckEscapeRoute;
-									HelperLib.SpawnZombie(8);
-									delete EventLib.OnSpawn.Tank.CustomBossSpawner_CheckEscapeRoute;
-								}
-								else
-									HelperLib.SpawnZombie(8);
-							}
-						}
-						else
-						{
-							if(CustomBossSpawner.Settings.ManualSearch.Tank.Ambush)
-							{
-								CustomBossSpawner.SpawnZombie(8, CustomBossSpawner.GetRandomPosition(CustomBossSpawner.Settings.SearchDistance.Tank.Ambush[0], CustomBossSpawner.Settings.SearchDistance.Tank.Ambush[1], CustomBossSpawner.Settings.OnEscapeRoute.Tank, true));
-							}
-							else
-							{
-								SessionOptions.PreferredSpecialDirection <- SPAWN_BEHIND_SURVIVORS;
-								if(CustomBossSpawner.Settings.OnEscapeRoute.Tank)
-								{
-									EventLib.OnSpawn.Tank.CustomBossSpawner_CheckEscapeRoute <- CustomBossSpawner.CheckEscapeRoute;
-									HelperLib.SpawnZombie(8);
-									delete EventLib.OnSpawn.Tank.CustomBossSpawner_CheckEscapeRoute;
-								}
-								else
-									HelperLib.SpawnZombie(8);
-							}
-						}
-						
-						if(temp != null)
-							SessionOptions.PreferredSpecialDirection <- temp;
-						else if ("PreferredSpecialDirection" in SessionOptions)
-							delete SessionOptions.PreferredSpecialDirection;
-					}
-				}
-			}
-		}
-		
 		CustomBossSpawner.Settings.SearchDistance.Witch.Sitting[0] = CustomBossSpawner.Settings.SearchDistance.Witch.Sitting[0].tofloat();
 		CustomBossSpawner.Settings.SearchDistance.Witch.Sitting[1] = CustomBossSpawner.Settings.SearchDistance.Witch.Sitting[1].tofloat();
 		
@@ -586,6 +448,149 @@ IncludeScript("EventLib/OnSpawn");
 			CustomBossSpawner.Settings.Threshold.Witch[0] = temp;
 		}
 		
+		if(CustomBossSpawner.Settings.TankSuicideRespawn == 1)
+		{
+			CustomBossSpawnerEvents.OnGameEvent_tank_killed = function (params)
+			{
+				if("attacker" in params && params.attacker == params.userid)
+				{
+					local Player = GetPlayerFromUserID(params.userid);
+					if(!Player)
+						return;
+					if(!IsPlayerABot(Player))
+						return;
+					
+					local temp = "PreferredSpecialDirection" in SessionOptions ? SessionOptions.PreferredSpecialDirection : null;
+					
+					if(this.Settings.ManualSearch.Tank.Ambush)
+					{
+						this.SpawnTank(this.GetRandomPosition(this.Settings.SearchDistance.Tank.Ambush[0], this.Settings.SearchDistance.Tank.Ambush[1], this.Settings.OnEscapeRoute.Tank, true));
+					}
+					else
+					{
+						SessionOptions.PreferredSpecialDirection <- SPAWN_BEHIND_SURVIVORS;
+						if(this.Settings.OnEscapeRoute.Tank)
+						{
+							::EventLib.OnSpawn.Tank.CustomBossSpawner_CheckEscapeRoute <- this.CheckEscapeRoute.bindenv(this);
+							::HelperLib.SpawnZombie(8);
+							delete ::EventLib.OnSpawn.Tank.CustomBossSpawner_CheckEscapeRoute;
+						}
+						else
+							::HelperLib.SpawnZombie(8);
+					}
+					
+					if(temp != null)
+						SessionOptions.PreferredSpecialDirection <- temp;
+					else if ("PreferredSpecialDirection" in SessionOptions)
+						delete SessionOptions.PreferredSpecialDirection;
+					
+					this.AreaCache.clear();
+				}
+			}.bindenv(::CustomBossSpawner)
+		}
+		else if (CustomBossSpawner.Settings.TankSuicideRespawn == 2)
+		{
+			CustomBossSpawnerEvents.OnGameEvent_tank_killed = function (params)
+			{
+				if("attacker" in params && params.attacker == params.userid)
+				{
+					local Player = GetPlayerFromUserID(params.userid);
+					if(!Player)
+						return;
+					if(!IsPlayerABot(Player))
+						return;
+					
+					local temp = "PreferredSpecialDirection" in SessionOptions ? SessionOptions.PreferredSpecialDirection : null;
+					
+					if(this.Settings.ManualSearch.Tank.Normal)
+					{
+						this.SpawnTank(this.GetRandomPosition(this.Settings.SearchDistance.Tank.Normal[0], this.Settings.SearchDistance.Tank.Normal[1], this.Settings.OnEscapeRoute.Tank));
+					}
+					else
+					{
+						SessionOptions.PreferredSpecialDirection <- SPAWN_SPECIALS_IN_FRONT_OF_SURVIVORS;
+						if(this.Settings.OnEscapeRoute.Tank)
+						{
+							::EventLib.OnSpawn.Tank.CustomBossSpawner_CheckEscapeRoute <- this.CheckEscapeRoute.bindenv(this);
+							::HelperLib.SpawnZombie(8);
+							delete ::EventLib.OnSpawn.Tank.CustomBossSpawner_CheckEscapeRoute;
+						}
+						else
+							::HelperLib.SpawnZombie(8);
+					}
+					
+					if(temp != null)
+						SessionOptions.PreferredSpecialDirection <- temp;
+					else if ("PreferredSpecialDirection" in SessionOptions)
+						delete SessionOptions.PreferredSpecialDirection;
+					
+					this.AreaCache.clear();
+				}
+			}.bindenv(::CustomBossSpawner)
+		}
+		else if (CustomBossSpawner.Settings.TankSuicideRespawn == 3)
+		{
+			CustomBossSpawnerEvents.OnGameEvent_tank_killed = function (params)
+			{
+				if("attacker" in params && params.attacker == params.userid)
+				{
+					local Player = GetPlayerFromUserID(params.userid);
+					if(!Player)
+						return;
+					if(!IsPlayerABot(Player))
+						return;
+					
+					local temp = "PreferredSpecialDirection" in SessionOptions ? SessionOptions.PreferredSpecialDirection : null;
+					
+					if(RandomInt(0,1))
+					{
+						if(this.Settings.ManualSearch.Tank.Normal)
+						{
+							this.SpawnTank(this.GetRandomPosition(this.Settings.SearchDistance.Tank.Normal[0], this.Settings.SearchDistance.Tank.Normal[1], this.Settings.OnEscapeRoute.Tank));
+						}
+						else
+						{
+							SessionOptions.PreferredSpecialDirection <- SPAWN_SPECIALS_IN_FRONT_OF_SURVIVORS;
+							if(this.Settings.OnEscapeRoute.Tank)
+							{
+								::EventLib.OnSpawn.Tank.CustomBossSpawner_CheckEscapeRoute <- this.CheckEscapeRoute.bindenv(this);
+								::HelperLib.SpawnZombie(8);
+								delete ::EventLib.OnSpawn.Tank.CustomBossSpawner_CheckEscapeRoute;
+							}
+							else
+								::HelperLib.SpawnZombie(8);
+						}
+					}
+					else
+					{
+						if(this.Settings.ManualSearch.Tank.Ambush)
+						{
+							this.SpawnTank(this.GetRandomPosition(this.Settings.SearchDistance.Tank.Ambush[0], this.Settings.SearchDistance.Tank.Ambush[1], this.Settings.OnEscapeRoute.Tank, true));
+						}
+						else
+						{
+							SessionOptions.PreferredSpecialDirection <- SPAWN_BEHIND_SURVIVORS;
+							if(this.Settings.OnEscapeRoute.Tank)
+							{
+								::EventLib.OnSpawn.Tank.CustomBossSpawner_CheckEscapeRoute <- this.CheckEscapeRoute.bindenv(this);
+								::HelperLib.SpawnZombie(8);
+								delete ::EventLib.OnSpawn.Tank.CustomBossSpawner_CheckEscapeRoute;
+							}
+							else
+								::HelperLib.SpawnZombie(8);
+						}
+					}
+					
+					if(temp != null)
+						SessionOptions.PreferredSpecialDirection <- temp;
+					else if ("PreferredSpecialDirection" in SessionOptions)
+						delete SessionOptions.PreferredSpecialDirection;
+					
+					this.AreaCache.clear();
+				}
+			}.bindenv(::CustomBossSpawner)
+		}
+		
 		//Select threshold
 		
 		local Threshold_Witch = [];
@@ -647,12 +652,14 @@ IncludeScript("EventLib/OnSpawn");
 					if(thr != CustomBossSpawner.Distance.Witch[pos] && (thr - CustomBossSpawner.Distance.Witch[pos]) >= CustomBossSpawner.Settings.MinInterval.Witch)
 					{
 						CustomBossSpawner.Distance.Witch.append(thr);
+						CustomBossSpawner.Distance.WitchCount++;
 						pos++;
 					}
 				}
 				else
 				{
 					CustomBossSpawner.Distance.Witch.append(thr);
+					CustomBossSpawner.Distance.WitchCount++;
 					pos++;
 				}
 			}
@@ -669,12 +676,14 @@ IncludeScript("EventLib/OnSpawn");
 					if(thr != CustomBossSpawner.Distance.Tank[pos] && (thr - CustomBossSpawner.Distance.Tank[pos]) >= CustomBossSpawner.Settings.MinInterval.Tank)
 					{
 						CustomBossSpawner.Distance.Tank.append(thr);
+						CustomBossSpawner.Distance.TankCount++;
 						pos++;
 					}
 				}
 				else
 				{
 					CustomBossSpawner.Distance.Tank.append(thr);
+					CustomBossSpawner.Distance.TankCount++;
 					pos++;
 				}
 			}
@@ -685,24 +694,24 @@ IncludeScript("EventLib/OnSpawn");
 	
 	GetSpawningArray = function(who)
 	{
-		if(CustomBossSpawner.Settings.RoundLimit[who].Total <= 0)
+		if(this.Settings.RoundLimit[who].Total <= 0)
 			return [];
 		
-		local limit = clone(CustomBossSpawner.Settings.WaveLimit[who]);
+		local limit = clone(this.Settings.WaveLimit[who]);
 		if(limit.Total <= 0)
 			return [];
 		
-		local amount = RandomInt(CustomBossSpawner.Settings.Amount[who][0], CustomBossSpawner.Settings.Amount[who][1]);
+		local amount = RandomInt(this.Settings.Amount[who][0], this.Settings.Amount[who][1]);
 		if(amount <= 0)
 			return [];
-		local level = CustomBossSpawner.GetSurvivorsLevel();
-		if(level < CustomBossSpawner.Settings.MercyLevel[who])
+		local level = this.GetSurvivorsLevel();
+		if(level < this.Settings.MercyLevel[who])
 			return [];
 			
 		foreach(n, v in limit)
 		{
-			if(CustomBossSpawner.Settings.RoundLimit[who][n] < limit[n])
-				limit[n] = CustomBossSpawner.Settings.RoundLimit[who][n];
+			if(this.Settings.RoundLimit[who][n] < limit[n])
+				limit[n] = this.Settings.RoundLimit[who][n];
 		}
 		
 		local ret = [];
@@ -767,18 +776,14 @@ IncludeScript("EventLib/OnSpawn");
 		return ret;
 	}
 	
-	SpawnZombie = function(typ, pos = null)
+	SpawnTank = function(pos = null)
 	{
-		//local maxsi = "cm_MaxSpecials" in SessionOptions ? SessionOptions.cm_MaxSpecials : null;
-		//SessionOptions.cm_MaxSpecials <- 111;
+		local TankLimit = "TankLimit" in SessionOptions ? SessionOptions.TankLimit : null;
+		SessionOptions.TankLimit <- 147;
+		local cm_TankLimit = "cm_TankLimit" in SessionOptions ? SessionOptions.cm_TankLimit : null;
+		SessionOptions.cm_TankLimit <- 147;
 		
-		local tanklimit = "cm_TankLimit" in SessionOptions ? SessionOptions.cm_TankLimit : null;
-		SessionOptions.cm_TankLimit <- 111;
-		
-		//local witchlimit = "cm_WitchLimit" in SessionOptions ? SessionOptions.cm_WitchLimit : null;
-		//SessionOptions.cm_WitchLimit <- 111;
-		
-		local tbl = {type = typ};
+		local tbl = {type = 8};
 		local ret;
 		
 		if(pos == null)
@@ -789,132 +794,129 @@ IncludeScript("EventLib/OnSpawn");
 		{
 			tbl.pos <- pos;
 			
-			EventLib.OnSpawn.Tank.CustomBossSpawner_ForcePosition <- function(Player, PlayerID)
+			::EventLib.OnSpawn.Tank.CustomBossSpawner_ForcePosition <- function(Player, PlayerID)
 			{
 				Player.SetOrigin(pos);
 			}
 			
 			ret = ZSpawn(tbl);
 			
-			delete EventLib.OnSpawn.Tank.CustomBossSpawner_ForcePosition;
+			delete ::EventLib.OnSpawn.Tank.CustomBossSpawner_ForcePosition;
 		}
 		
-		/*
-		if (maxsi == null)
-			delete SessionOptions.cm_MaxSpecials;
-		else
-			SessionOptions.cm_MaxSpecials = maxsi;
-		*/
+		if("TankLimit" in SessionOptions && SessionOptions.TankLimit == 147)
+		{
+			if(TankLimit == null)
+				delete SessionOptions.TankLimit;
+			else
+				SessionOptions.TankLimit = TankLimit;
+		}
 		
-		if (tanklimit == null)
-			delete SessionOptions.cm_TankLimit;
-		else
-			SessionOptions.cm_TankLimit = tanklimit;
-		
-		/*
-		if (witchlimit == null)
-			delete SessionOptions.cm_MaxSpecials;
-		else
-			SessionOptions.cm_MaxSpecials = witchlimit;
-		*/
+		if("cm_TankLimit" in SessionOptions && SessionOptions.cm_TankLimit == 147)
+		{
+			if(cm_TankLimit == null)
+				delete SessionOptions.cm_TankLimit;
+			else
+				SessionOptions.cm_TankLimit = cm_TankLimit;
+		}
 	}
 	
 	CheckFlowDistance = function()
 	{
-		local flowdist = GetCurrentFlowDistanceForPlayer(Director.GetRandomSurvivor()).tointeger()*100/CustomBossSpawner.MaxFlowDistance;
+		local flowdist = GetCurrentFlowDistanceForPlayer(Director.GetRandomSurvivor()).tointeger()*100/this.MaxFlowDistance;
 		local empty = true;
 		local level = -1;
 		
-		if(CustomBossSpawner.Distance.Tank.len())
+		if(this.Distance.TankCount > 0)
 		{
 			empty = false;
 			
-			if(flowdist >= CustomBossSpawner.Distance.Tank[0])
+			if(flowdist >= this.Distance.Tank[0])
 			{
-				local SpawningArray = CustomBossSpawner.GetSpawningArray("Tank");
+				local SpawningArray = this.GetSpawningArray("Tank");
 				
 				local temp = "PreferredSpecialDirection" in SessionOptions ? SessionOptions.PreferredSpecialDirection : null;
 				
 				if(SpawningArray.len() >= 1)
 				{
-					if(CustomBossSpawner.Settings.TankReinforcement == 1)
+					if(this.Settings.TankReinforcement == 1)
 					{
-						CustomBossSpawner.Settings.RoundLimit.Tank.Total--;
+						this.Settings.RoundLimit.Tank.Total--;
 						
 						local InitTank = SpawningArray.pop();
 						switch(InitTank)
 						{
 							case 0:
 							{
-								if(CustomBossSpawner.Settings.ManualSearch.Tank.Normal)
+								if(this.Settings.ManualSearch.Tank.Normal)
 								{
-									CustomBossSpawner.SpawnZombie(8, CustomBossSpawner.GetRandomPosition(CustomBossSpawner.Settings.SearchDistance.Tank.Normal[0], CustomBossSpawner.Settings.SearchDistance.Tank.Normal[1], CustomBossSpawner.Settings.OnEscapeRoute.Tank));
+									this.SpawnTank(this.GetRandomPosition(this.Settings.SearchDistance.Tank.Normal[0], this.Settings.SearchDistance.Tank.Normal[1], this.Settings.OnEscapeRoute.Tank));
 								}
 								else
 								{
 									SessionOptions.PreferredSpecialDirection <- SPAWN_SPECIALS_IN_FRONT_OF_SURVIVORS;
-									if(CustomBossSpawner.Settings.OnEscapeRoute.Tank)
+									if(this.Settings.OnEscapeRoute.Tank)
 									{
-										EventLib.OnSpawn.Tank.CustomBossSpawner_CheckEscapeRoute <- CustomBossSpawner.CheckEscapeRoute;
-										HelperLib.SpawnZombie(8);
-										delete EventLib.OnSpawn.Tank.CustomBossSpawner_CheckEscapeRoute;
+										::EventLib.OnSpawn.Tank.CustomBossSpawner_CheckEscapeRoute <- this.CheckEscapeRoute.bindenv(this);
+										::HelperLib.SpawnZombie(8);
+										delete ::EventLib.OnSpawn.Tank.CustomBossSpawner_CheckEscapeRoute;
 									}
 									else
-										HelperLib.SpawnZombie(8);
+										::HelperLib.SpawnZombie(8);
 								}
 								
-								CustomBossSpawner.Settings.RoundLimit.Tank.Normal--;
+								this.Settings.RoundLimit.Tank.Normal--;
 								
 								break;
 							}
 							case 1:
 							{
-								if(CustomBossSpawner.Settings.ManualSearch.Tank.Ambush)
+								if(this.Settings.ManualSearch.Tank.Ambush)
 								{
-									CustomBossSpawner.SpawnZombie(8, CustomBossSpawner.GetRandomPosition(CustomBossSpawner.Settings.SearchDistance.Tank.Ambush[0], CustomBossSpawner.Settings.SearchDistance.Tank.Ambush[1], CustomBossSpawner.Settings.OnEscapeRoute.Tank, true));
+									this.SpawnTank(this.GetRandomPosition(this.Settings.SearchDistance.Tank.Ambush[0], this.Settings.SearchDistance.Tank.Ambush[1], this.Settings.OnEscapeRoute.Tank, true));
 								}
 								else
 								{
 									SessionOptions.PreferredSpecialDirection <- SPAWN_BEHIND_SURVIVORS;
-									if(CustomBossSpawner.Settings.OnEscapeRoute.Tank)
+									if(this.Settings.OnEscapeRoute.Tank)
 									{
-										EventLib.OnSpawn.Tank.CustomBossSpawner_CheckEscapeRoute <- CustomBossSpawner.CheckEscapeRoute;
-										HelperLib.SpawnZombie(8);
-										delete EventLib.OnSpawn.Tank.CustomBossSpawner_CheckEscapeRoute;
+										::EventLib.OnSpawn.Tank.CustomBossSpawner_CheckEscapeRoute <- this.CheckEscapeRoute.bindenv(this);
+										::HelperLib.SpawnZombie(8);
+										delete ::EventLib.OnSpawn.Tank.CustomBossSpawner_CheckEscapeRoute;
 									}
 									else
-										HelperLib.SpawnZombie(8);
+										::HelperLib.SpawnZombie(8);
 								}
 								
-								CustomBossSpawner.Settings.RoundLimit.Tank.Ambush--;
+								this.Settings.RoundLimit.Tank.Ambush--;
 								break;
 							}
 							case 2:
 							{
-								local pos = CustomBossSpawner.GetRandomRescueClosetPosition(CustomBossSpawner.Settings.SearchDistance.Tank.Surprising[0], CustomBossSpawner.Settings.SearchDistance.Tank.Surprising[1]);
+								local pos = this.GetRandomRescueClosetPosition(this.Settings.SearchDistance.Tank.Surprising[0], this.Settings.SearchDistance.Tank.Surprising[1]);
 								if(pos)
 								{
-									EventLib.OnSpawn.Tank.CustomBossSpawner_SurprisingTank <- CustomBossSpawner.SurprisingTank;
-									HelperLib.SpawnZombie(8, pos);
-									delete EventLib.OnSpawn.Tank.CustomBossSpawner_SurprisingTank;
+									::EventLib.OnSpawn.Tank.CustomBossSpawner_SurprisingTank <- CustomBossSpawner.SurprisingTank;
+									::HelperLib.SpawnZombie(8, pos);
+									delete ::EventLib.OnSpawn.Tank.CustomBossSpawner_SurprisingTank;
 								}
 								
-								CustomBossSpawner.Settings.RoundLimit.Tank.Surprising--;
+								this.Settings.RoundLimit.Tank.Surprising--;
 								break;
 							}
 						}
 						
-						CustomBossSpawner.Reinforcement(clone(SpawningArray), true);
+						this.Reinforcement(clone(SpawningArray), true);
 						
 						SpawningArray.clear();
 						
 					}
-					else if(CustomBossSpawner.Settings.TankReinforcement == 2)
+					else if(this.Settings.TankReinforcement == 2)
 					{
 						local sparr = clone(SpawningArray);
 						local Tank = null;
 						
-						foreach(tank in HelperLib.GetTanks())
+						foreach(tank in ::HelperLib.GetTanks())
 						{
 							if(IsPlayerABot(tank) && !tank.IsDead() && !tank.IsDying())
 							{
@@ -925,48 +927,44 @@ IncludeScript("EventLib/OnSpawn");
 						
 						if(Tank)
 						{
-							local CheckVisible = function(spawningarray)
+							::TimerLib.AddTimer(2.0, function(spawningarray)
 							{
 								if(!Tank.IsValid())
 								{
-									CustomBossSpawner.Reinforcement(spawningarray);
+									this.Reinforcement(spawningarray);
 									return false;
 								}
 								if (Tank.IsDead() || Tank.IsDying() || Tank.IsIncapacitated() || NetProps.GetPropInt(Tank, "m_hasVisibleThreats"))
 								{
-									CustomBossSpawner.Reinforcement(spawningarray);
+									this.Reinforcement(spawningarray);
 									return false;
 								}
 								
 								return true;
-							}
-							
-							TimerLib.AddTimer(2.0, CheckVisible, sparr, TIMER_REPEAT);
+							}.bindenv(this), sparr, TIMER_REPEAT);
 						}
 						else
 						{
-							EventLib.OnSpawn.Tank.CustomBossSpawner_InitTank <- function(Tank, TankID)
+							::EventLib.OnSpawn.Tank.CustomBossSpawner_InitTank <- function(Tank, TankID)
 							{
-								local CheckVisible = function(spawningarray)
+								::TimerLib.AddTimer(2.0, function(spawningarray)
 								{
 									if(!Tank.IsValid())
 									{
-										CustomBossSpawner.Reinforcement(spawningarray);
+										this.Reinforcement(spawningarray);
 										return false;
 									}
 									if (Tank.IsDead() || Tank.IsDying() || Tank.IsIncapacitated() || NetProps.GetPropInt(Tank, "m_hasVisibleThreats"))
 									{
-										CustomBossSpawner.Reinforcement(spawningarray);
+										this.Reinforcement(spawningarray);
 										return false;
 									}
 									
 									return true;
-								}
+								}.bindenv(this), sparr, TIMER_REPEAT);
 								
-								TimerLib.AddTimer(2.0, CheckVisible, sparr, TIMER_REPEAT);
-								
-								delete EventLib.OnSpawn.Tank.CustomBossSpawner_InitTank;
-							}
+								delete ::EventLib.OnSpawn.Tank.CustomBossSpawner_InitTank;
+							}.bindenv(this)
 						}
 						
 						SpawningArray.clear();
@@ -975,66 +973,66 @@ IncludeScript("EventLib/OnSpawn");
 				
 				foreach(idx, typ in SpawningArray)
 				{
-					CustomBossSpawner.Settings.RoundLimit.Tank.Total--;
+					this.Settings.RoundLimit.Tank.Total--;
 					
 					switch(typ)
 					{
 						case 0:
 						{
-							if(CustomBossSpawner.Settings.ManualSearch.Tank.Normal)
+							if(this.Settings.ManualSearch.Tank.Normal)
 							{
-								CustomBossSpawner.SpawnZombie(8, CustomBossSpawner.GetRandomPosition(CustomBossSpawner.Settings.SearchDistance.Tank.Normal[0], CustomBossSpawner.Settings.SearchDistance.Tank.Normal[1], CustomBossSpawner.Settings.OnEscapeRoute.Tank));
+								this.SpawnTank(this.GetRandomPosition(this.Settings.SearchDistance.Tank.Normal[0], this.Settings.SearchDistance.Tank.Normal[1], this.Settings.OnEscapeRoute.Tank));
 							}
 							else
 							{
 								SessionOptions.PreferredSpecialDirection <- SPAWN_SPECIALS_IN_FRONT_OF_SURVIVORS;
-								if(CustomBossSpawner.Settings.OnEscapeRoute.Tank)
+								if(this.Settings.OnEscapeRoute.Tank)
 								{
-									EventLib.OnSpawn.Tank.CustomBossSpawner_CheckEscapeRoute <- CustomBossSpawner.CheckEscapeRoute;
-									HelperLib.SpawnZombie(8);
-									delete EventLib.OnSpawn.Tank.CustomBossSpawner_CheckEscapeRoute;
+									::EventLib.OnSpawn.Tank.CustomBossSpawner_CheckEscapeRoute <- this.CheckEscapeRoute.bindenv(this);
+									::HelperLib.SpawnZombie(8);
+									delete ::EventLib.OnSpawn.Tank.CustomBossSpawner_CheckEscapeRoute;
 								}
 								else
-									HelperLib.SpawnZombie(8);
+									::HelperLib.SpawnZombie(8);
 							}
 							
-							CustomBossSpawner.Settings.RoundLimit.Tank.Normal--;
+							this.Settings.RoundLimit.Tank.Normal--;
 							
 							break;
 						}
 						case 1:
 						{
-							if(CustomBossSpawner.Settings.ManualSearch.Tank.Ambush)
+							if(this.Settings.ManualSearch.Tank.Ambush)
 							{
-								CustomBossSpawner.SpawnZombie(8, CustomBossSpawner.GetRandomPosition(CustomBossSpawner.Settings.SearchDistance.Tank.Ambush[0], CustomBossSpawner.Settings.SearchDistance.Tank.Ambush[1], CustomBossSpawner.Settings.OnEscapeRoute.Tank, true));
+								this.SpawnTank(this.GetRandomPosition(this.Settings.SearchDistance.Tank.Ambush[0], this.Settings.SearchDistance.Tank.Ambush[1], this.Settings.OnEscapeRoute.Tank, true));
 							}
 							else
 							{
 								SessionOptions.PreferredSpecialDirection <- SPAWN_BEHIND_SURVIVORS;
-								if(CustomBossSpawner.Settings.OnEscapeRoute.Tank)
+								if(this.Settings.OnEscapeRoute.Tank)
 								{
-									EventLib.OnSpawn.Tank.CustomBossSpawner_CheckEscapeRoute <- CustomBossSpawner.CheckEscapeRoute;
-									HelperLib.SpawnZombie(8);
-									delete EventLib.OnSpawn.Tank.CustomBossSpawner_CheckEscapeRoute;
+									::EventLib.OnSpawn.Tank.CustomBossSpawner_CheckEscapeRoute <- this.CheckEscapeRoute.bindenv(this);
+									::HelperLib.SpawnZombie(8);
+									delete ::EventLib.OnSpawn.Tank.CustomBossSpawner_CheckEscapeRoute;
 								}
 								else
-									HelperLib.SpawnZombie(8);
+									::HelperLib.SpawnZombie(8);
 							}
 							
-							CustomBossSpawner.Settings.RoundLimit.Tank.Ambush--;
+							this.Settings.RoundLimit.Tank.Ambush--;
 							break;
 						}
 						case 2:
 						{
-							local pos = CustomBossSpawner.GetRandomRescueClosetPosition(CustomBossSpawner.Settings.SearchDistance.Tank.Surprising[0], CustomBossSpawner.Settings.SearchDistance.Tank.Surprising[1]);
+							local pos = this.GetRandomRescueClosetPosition(this.Settings.SearchDistance.Tank.Surprising[0], this.Settings.SearchDistance.Tank.Surprising[1]);
 							if(pos)
 							{
-								EventLib.OnSpawn.Tank.CustomBossSpawner_SurprisingTank <- CustomBossSpawner.SurprisingTank;
-								HelperLib.SpawnZombie(8, pos);
-								delete EventLib.OnSpawn.Tank.CustomBossSpawner_SurprisingTank;
+								::EventLib.OnSpawn.Tank.CustomBossSpawner_SurprisingTank <- this.SurprisingTank;
+								::HelperLib.SpawnZombie(8, pos);
+								delete ::EventLib.OnSpawn.Tank.CustomBossSpawner_SurprisingTank;
 							}
 							
-							CustomBossSpawner.Settings.RoundLimit.Tank.Surprising--;
+							this.Settings.RoundLimit.Tank.Surprising--;
 							break;
 						}
 					}
@@ -1045,17 +1043,19 @@ IncludeScript("EventLib/OnSpawn");
 				else if ("PreferredSpecialDirection" in SessionOptions)
 					delete SessionOptions.PreferredSpecialDirection;
 				
-				CustomBossSpawner.Distance.Tank.remove(0);
+				this.Distance.Tank.remove(0);
+				this.Distance.TankCount--;
+				this.AreaCache.clear();
 			}
 		}
 		
-		if(CustomBossSpawner.Distance.Witch.len())
+		if(this.Distance.WitchCount > 0)
 		{
 			empty = false;
 			
-			if(flowdist >= CustomBossSpawner.Distance.Witch[0])
+			if(flowdist >= this.Distance.Witch[0])
 			{
-				local SpawningArray = CustomBossSpawner.GetSpawningArray("Witch");
+				local SpawningArray = this.GetSpawningArray("Witch");
 				
 				local DelaySpawn = function(Type)
 				{
@@ -1066,42 +1066,42 @@ IncludeScript("EventLib/OnSpawn");
 					{
 						case 0:
 						{
-							HelperLib.SetTimeOfDay(0);
-							if(CustomBossSpawner.Settings.ManualSearch.Witch.Sitting)
-								HelperLib.SpawnZombie(7, CustomBossSpawner.GetRandomPosition(CustomBossSpawner.Settings.SearchDistance.Witch.Sitting[0], CustomBossSpawner.Settings.SearchDistance.Witch.Sitting[1], CustomBossSpawner.Settings.OnEscapeRoute.Witch));
+							::HelperLib.SetTimeOfDay(0);
+							if(this.Settings.ManualSearch.Witch.Sitting)
+								::HelperLib.SpawnZombie(7, this.GetRandomPosition(this.Settings.SearchDistance.Witch.Sitting[0], this.Settings.SearchDistance.Witch.Sitting[1], this.Settings.OnEscapeRoute.Witch));
 							else
 							{
-								if(CustomBossSpawner.Settings.OnEscapeRoute.Witch)
+								if(this.Settings.OnEscapeRoute.Witch)
 								{
-									EventLib.OnSpawn.Witch.CustomBossSpawner_CheckEscapeRoute <- CustomBossSpawner.CheckEscapeRoute;
-									HelperLib.SpawnZombie(7);
-									delete EventLib.OnSpawn.Witch.CustomBossSpawner_CheckEscapeRoute;
+									::EventLib.OnSpawn.Witch.CustomBossSpawner_CheckEscapeRoute <- this.CheckEscapeRoute.bindenv(this);
+									::HelperLib.SpawnZombie(7);
+									delete ::EventLib.OnSpawn.Witch.CustomBossSpawner_CheckEscapeRoute;
 								}
 								else
-									HelperLib.SpawnZombie(7);
+									::HelperLib.SpawnZombie(7);
 							}
-							CustomBossSpawner.Settings.RoundLimit.Witch.Sitting--;
+							this.Settings.RoundLimit.Witch.Sitting--;
 							break;
 						}
 						case 1:
 						{
-							HelperLib.SetTimeOfDay(3);
-							EventLib.OnSpawn.Witch.CustomBossSpawner_CheckWandering <- CustomBossSpawner.CheckWandering;
-							if(CustomBossSpawner.Settings.ManualSearch.Witch.Wandering)
-								HelperLib.SpawnZombie(7, CustomBossSpawner.GetRandomPosition(CustomBossSpawner.Settings.SearchDistance.Witch.Wandering[0], CustomBossSpawner.Settings.SearchDistance.Witch.Wandering[1], CustomBossSpawner.Settings.OnEscapeRoute.Witch));
+							::HelperLib.SetTimeOfDay(3);
+							::EventLib.OnSpawn.Witch.CustomBossSpawner_CheckWandering <- this.CheckWandering;
+							if(this.Settings.ManualSearch.Witch.Wandering)
+								::HelperLib.SpawnZombie(7, this.GetRandomPosition(this.Settings.SearchDistance.Witch.Wandering[0], this.Settings.SearchDistance.Witch.Wandering[1], this.Settings.OnEscapeRoute.Witch));
 							else
 							{
-								if(CustomBossSpawner.Settings.OnEscapeRoute.Witch)
+								if(this.Settings.OnEscapeRoute.Witch)
 								{
-									EventLib.OnSpawn.Witch.CustomBossSpawner_CheckEscapeRoute <- CustomBossSpawner.CheckEscapeRoute;
-									HelperLib.SpawnZombie(7);
-									delete EventLib.OnSpawn.Witch.CustomBossSpawner_CheckEscapeRoute;
+									::EventLib.OnSpawn.Witch.CustomBossSpawner_CheckEscapeRoute <- this.CheckEscapeRoute.bindenv(this);
+									::HelperLib.SpawnZombie(7);
+									delete ::EventLib.OnSpawn.Witch.CustomBossSpawner_CheckEscapeRoute;
 								}
 								else
-									HelperLib.SpawnZombie(7);
+									::HelperLib.SpawnZombie(7);
 							}
-							delete EventLib.OnSpawn.Witch.CustomBossSpawner_CheckWandering;
-							CustomBossSpawner.Settings.RoundLimit.Witch.Wandering--;
+							delete ::EventLib.OnSpawn.Witch.CustomBossSpawner_CheckWandering;
+							this.Settings.RoundLimit.Witch.Wandering--;
 							break;
 						}
 					}
@@ -1111,35 +1111,39 @@ IncludeScript("EventLib/OnSpawn");
 					else if ("PreferredSpecialDirection" in SessionOptions)
 						delete SessionOptions.PreferredSpecialDirection;
 					
+					this.AreaCache.clear();
+					
 					return false;
 				}
 				
 				SpawningArray.sort();
 				
+				local delay = 0.1;
+				
 				foreach(idx, typ in SpawningArray)
 				{
-					CustomBossSpawner.Settings.RoundLimit.Witch.Total--;
+					this.Settings.RoundLimit.Witch.Total--;
 					
-					TimerLib.AddTimer(delay, DelaySpawn, typ);
+					::TimerLib.AddTimer(delay, DelaySpawn.bindenv(this), typ);
 					delay += 0.2;
 				}
 				
-				if(TimerLib.IsTimerExist("CBS_RestoreTime"))
+				if(::TimerLib.IsTimerExist("CBS_RestoreTime"))
 				{
-					TimerLib.TriggerTimer("CBS_RestoreTime", true);
+					::TimerLib.TriggerTimer("CBS_RestoreTime", true);
 				}
 				else
 				{
-					local RestoreTime = function(time)
+					::TimerLib.AddTimerByName("CBS_RestoreTime", delay + 0.1, function(time)
 					{
-						HelperLib.SetTimeOfDay(time);
+						::HelperLib.SetTimeOfDay(time);
 						
 						return false;
-					}
-					
-					TimerLib.AddTimerByName("CBS_RestoreTime", delay + 0.1, RestoreTime, HelperLib.GetTimeOfDay());
+					}, ::HelperLib.GetTimeOfDay());
 				}
-				CustomBossSpawner.Distance.Witch.remove(0);
+				
+				this.Distance.Witch.remove(0);
+				this.Distance.WitchCount--;
 			}
 		}
 		
@@ -1157,7 +1161,7 @@ IncludeScript("EventLib/OnSpawn");
 		local ItemAmount = 0; //Kit = 1, Defib = 0.5, Pills = 0.5, Adren = 0.25
 		local inv = {}
 		
-		foreach(player in HelperLib.GetSurvivors())
+		foreach(player in ::HelperLib.GetSurvivors())
 		{	
 			Players++;
 			MaxHealth += player.GetMaxHealth();
@@ -1212,7 +1216,8 @@ IncludeScript("EventLib/OnSpawn");
 	
 	CheckWandering = function(Witch, WitchID)
 	{
-		local Delay = function()
+		//Wait for CheckEscapeRoute
+		::HelperLib.RequestFrame(function()
 		{
 			if(Witch.IsValid())
 			{
@@ -1243,9 +1248,7 @@ IncludeScript("EventLib/OnSpawn");
 				if(pos_saved != null)
 					Witch.SetOrigin(pos_saved);
 			}
-		}
-		
-		HelperLib.RequestFrame(Delay);//Wait for CheckEscapeRoute
+		});
 	}
 	
 	SurprisingTank = function(Player, PlayerID)
@@ -1253,11 +1256,11 @@ IncludeScript("EventLib/OnSpawn");
 		if(!IsPlayerABot(Player))
 			return;
 		
-		HelperLib.SetRenderMode(Player, RENDER_NONE);
+		::HelperLib.SetRenderMode(Player, RENDER_NONE);
 		
 		local pos = Player.GetOrigin();
 		
-		local CheckVisible = function()
+		::TimerLib.AddTimer(0.01, function()
 		{
 			if(!Player.IsValid())
 				return false;
@@ -1266,22 +1269,21 @@ IncludeScript("EventLib/OnSpawn");
 			
 			if (NetProps.GetPropInt(Player, "m_hasVisibleThreats") || (pos - Player.GetOrigin()).LengthSqr() >= 10000.0)
 			{
-				HelperLib.SetRenderMode(Player, RENDER_NORMAL);
+				::HelperLib.SetRenderMode(Player, RENDER_NORMAL);
 				return false;
 			}
 			
 			return true;
-		}
-		
-		TimerLib.CreateTimer(0.01, CheckVisible, null, TIMER_REPEAT);
+		}, null, TIMER_REPEAT);
 		
 		local door = null;
+		local scope;
 		
 		while((door = Entities.FindByClassnameWithin(door, "prop_door_rotating*", pos, 500.0)))
 		{
-			if(door.GetClassname().len() > 20)
+			if(door.GetClassname() == "prop_door_rotating_checkpoint")
 			{
-				local CheckMove = function(checkpoint_door)
+				::TimerLib.AddTimer(1.0, function(checkpoint_door)
 				{
 					if(Player.IsValid() && checkpoint_door.IsValid())
 					{
@@ -1297,16 +1299,14 @@ IncludeScript("EventLib/OnSpawn");
 					}
 					
 					return false;
-				}
-				
-				TimerLib.AddTimer(1.0, CheckMove, door, TIMER_REPEAT);
+				}, door, TIMER_REPEAT);
 			}
 			else
 			{
 				if(!door.ValidateScriptScope())
 					continue;
 				
-				local scope = door.GetScriptScope();
+				scope = door.GetScriptScope();
 				
 				scope.CBS_OnTakeDamage <- function()
 				{
@@ -1327,12 +1327,16 @@ IncludeScript("EventLib/OnSpawn");
 		if(!IsWitch && !IsPlayerABot(Player))
 			return;
 		
+		local survivor = Director.GetHighestFlowSurvivor();
+		if(!survivor)
+			return;
+		
 		local pos = Player.GetOrigin();
 		local n = NavMesh.GetNearestNavArea(pos, 100.0, true, true);
 		local ret = false;
 		if(n)
 		{
-			foreach(name, nav in CustomBossSpawner.EscapeRouteAreas)
+			foreach(name, nav in this.EscapeRouteAreas)
 			{
 				if(n == nav)
 				{
@@ -1347,12 +1351,11 @@ IncludeScript("EventLib/OnSpawn");
 		
 		local playerflow = GetFlowDistanceForPosition(pos);
 		local navAreas = {};
-		local survivor = Director.GetHighestFlowSurvivor();
 		local IsBehind = false;
 		local sur_pos = survivor.GetOrigin();
 		local DistBetween = (pos - sur_pos).LengthSqr();
-		if(!IsWitch && survivor)
-			IsBehind = (playerflow > GetCurrentFlowDistanceForPlayer(Director.GetHighestFlowSurvivor()));
+		if(!IsWitch)
+			IsBehind = (playerflow > GetCurrentFlowDistanceForPlayer(survivor));
 		
 		NavMesh.GetNavAreasInRadius(pos, 2000.0, navAreas);
 		
@@ -1361,8 +1364,9 @@ IncludeScript("EventLib/OnSpawn");
 		local diff;
 		local diff_saved = 100000.0;
 		
-		local survivors = HelperLib.GetAliveSurvivors();
+		local survivors = ::HelperLib.GetAliveSurvivors();
 		local min_pos = 250000.0;
+		local IsDistanceValid;
 		
 		foreach(name, nav in navAreas)
 		{
@@ -1371,7 +1375,7 @@ IncludeScript("EventLib/OnSpawn");
 				pos = nav.FindRandomSpot();
 				if(pos)
 				{
-					local IsDistanceValid = true;
+					IsDistanceValid = true;
 					foreach(sur in survivors)
 					{
 						if((sur.GetOrigin() - pos).LengthSqr() < min_pos)
@@ -1381,7 +1385,7 @@ IncludeScript("EventLib/OnSpawn");
 						}
 					}
 					
-					if(IsDistanceValid && CustomBossSpawner.IsPositionValid(pos))
+					if(IsDistanceValid && this.IsPositionValid(pos))
 					{
 						flow = GetFlowDistanceForPosition(pos);
 						diff = fabs((pos - sur_pos).LengthSqr() - DistBetween);
@@ -1454,128 +1458,167 @@ IncludeScript("EventLib/OnSpawn");
 		return true;
 	}
 	
+	AreaCache = []
+	
 	GetRandomPosition = function(min, max, OnEscapeRoute = false, IsBehind = false)
 	{
 		local player = Director.GetHighestFlowSurvivor();
 		
-		if(player)
+		if(!player)
+			return;
+		
+		local player_pos = player.GetOrigin();
+		local player_nav = NavMesh.GetNearestNavArea(player_pos, 100.0, true, true);
+		local nav_dist_max = max;
+		local playerflow = GetFlowDistanceForPosition(player_pos);
+		
+		local length = this.AreaCache.len();
+		if(length == 0)
 		{
-			local player_pos = player.GetOrigin();
-			local player_nav = NavMesh.GetNearestNavArea(player_pos, 100.0, true, true);
-			local nav_dist_max = max;
-			local playerflow = GetFlowDistanceForPosition(player_pos);
 			local navAreas = {};
 			NavMesh.GetNavAreasInRadius(player_pos, max, navAreas);
 			
-			local pos;
-			local pos_saved = [];
-			local flow;
-			
-			local survivors = HelperLib.GetAliveSurvivors();
-			local min_pos = 250000.0;
-			
-			if(IsBehind)
+			foreach(name, nav in navAreas)
 			{
-				local temp = playerflow - min;
-				min = playerflow - max;
-				max = temp;
-				
-				foreach(name, nav in navAreas)
+				if(OnEscapeRoute)
 				{
-					if(OnEscapeRoute)
-					{
-						if(!(name in CustomBossSpawner.EscapeRouteAreas))
-							continue;
-					}
-					
-					if(nav.IsSpawningAllowed() && nav.IsValidForWanderingPopulation() && !nav.IsPotentiallyVisibleToTeam(2))
-					{
-						if(player_nav)
-						{
-							local nav_dist = NavMesh.NavAreaTravelDistance(player_nav, nav, 9999.0)
-							if(nav_dist < 0.0 || nav_dist > (nav_dist_max + 500.0))
-								continue;
-						}
-						
-						pos = nav.FindRandomSpot();
-						if(pos)
-						{
-							local IsDistanceValid = true;
-							foreach(sur in survivors)
-							{
-								if((sur.GetOrigin() - pos).LengthSqr() < min_pos)
-								{
-									IsDistanceValid = false;
-									break;
-								}
-							}
-							
-							if(IsDistanceValid && CustomBossSpawner.IsPositionValid(pos))
-							{
-								flow = GetFlowDistanceForPosition(pos);
-								
-								if(flow >= min && flow <= max)
-								{
-									pos_saved.append(pos);
-								}
-							}
-						}
-					}
+					if(!(name in this.EscapeRouteAreas))
+						continue;
 				}
-			}
-			else
-			{
-				min += playerflow;
-				max += playerflow;
 				
-				foreach(name, nav in navAreas)
-				{
-					if(OnEscapeRoute)
-					{
-						if(!(name in CustomBossSpawner.EscapeRouteAreas))
-							continue;
-					}
-					
-					if(nav.IsSpawningAllowed() && nav.IsValidForWanderingPopulation() && !nav.IsPotentiallyVisibleToTeam(2))
-					{
-						if(player_nav)
-						{
-							local nav_dist = NavMesh.NavAreaTravelDistance(player_nav, nav, 9999.0)
-							if(nav_dist < 0.0 || nav_dist > (nav_dist_max + 500.0))
-								continue;
-						}
-						
-						pos = nav.FindRandomSpot();
-						if(pos)
-						{
-							local IsDistanceValid = true;
-							foreach(sur in survivors)
-							{
-								if((sur.GetOrigin() - pos).LengthSqr() < min_pos)
-								{
-									IsDistanceValid = false;
-									break;
-								}
-							}
-							
-							if(IsDistanceValid && CustomBossSpawner.IsPositionValid(pos))
-							{
-								flow = GetFlowDistanceForPosition(pos);
-								
-								if(flow >= min && flow <= max)
-								{
-									pos_saved.append(pos);
-								}
-							}
-						}
-					}
-				}
+				if(nav.IsSpawningAllowed() && nav.IsValidForWanderingPopulation())
+					this.AreaCache.append(nav);
 			}
-			
-			local length = pos_saved.len();
-			if(length > 0)
-				return pos_saved[RandomInt(0, length-1)];
 		}
+		
+		local j, temp;
+		
+		for(local i = length-1; i > 0; i--)
+		{
+			j = RandomInt(0, i);
+			temp = this.AreaCache[i];
+			this.AreaCache[i] = this.AreaCache[j];
+			this.AreaCache[j] = temp;
+		}
+		
+		local pos;
+		local pos_saved = [];
+		local count = 0;
+		local total = 0;
+		local flow;
+		
+		local survivors = ::HelperLib.GetAliveSurvivors();
+		local min_pos = 250000.0;
+		local nav_dist;
+		local IsDistanceValid;
+		
+		if(IsBehind)
+		{
+			temp = playerflow - min;
+			min = playerflow - max;
+			max = temp;
+			
+			foreach(i, nav in this.AreaCache)
+			{
+				total++
+				if(total > 256)
+					break;
+				else if(total > 128 && count > 16)
+					break;
+				
+				if(nav.IsPotentiallyVisibleToTeam(2))
+					continue;
+				
+				if(player_nav)
+				{
+					nav_dist = NavMesh.NavAreaTravelDistance(player_nav, nav, nav_dist_max + 500.0)
+					if(nav_dist < 0.0)
+						continue;
+				}
+				
+				pos = nav.FindRandomSpot();
+				if(!pos)
+					continue;
+				
+				IsDistanceValid = true;
+				foreach(sur in survivors)
+				{
+					if((sur.GetOrigin() - pos).LengthSqr() < min_pos)
+					{
+						IsDistanceValid = false;
+						break;
+					}
+				}
+				
+				if(IsDistanceValid && this.IsPositionValid(pos))
+				{
+					flow = GetFlowDistanceForPosition(pos);
+					
+					if(flow >= min && flow <= max)
+					{
+						pos_saved.append(pos);
+						count++;
+						if(count > 32)
+							break;
+					}
+				}
+			}
+		}
+		else
+		{
+			min += playerflow;
+			max += playerflow;
+			
+			foreach(i, nav in this.AreaCache)
+			{
+				total++
+				if(total > 256)
+					break;
+				else if(total > 128 && count > 16)
+					break;
+				
+				if(nav.IsPotentiallyVisibleToTeam(2))
+					continue;
+				
+				if(player_nav)
+				{
+					nav_dist = NavMesh.NavAreaTravelDistance(player_nav, nav, nav_dist_max + 500.0)
+					if(nav_dist < 0.0)
+						continue;
+				}
+				
+				pos = nav.FindRandomSpot();
+				if(pos)
+				{
+					IsDistanceValid = true;
+					foreach(sur in survivors)
+					{
+						if((sur.GetOrigin() - pos).LengthSqr() < min_pos)
+						{
+							IsDistanceValid = false;
+							break;
+						}
+					}
+					
+					if(IsDistanceValid && this.IsPositionValid(pos))
+					{
+						flow = GetFlowDistanceForPosition(pos);
+						
+						if(flow >= min && flow <= max)
+						{
+							pos_saved.append(pos);
+							count++;
+							if(count > 32)
+								break;
+						}
+					}
+				}
+			}
+		}
+		
+		if(count > 0)
+			return pos_saved[RandomInt(0, count-1)];
+		
 		return null;
 	}
 	
@@ -1596,74 +1639,104 @@ IncludeScript("EventLib/OnSpawn");
 	GetRandomRescueClosetPosition = function(min, max)
 	{
 		local player = Director.GetHighestFlowSurvivor();
+		if(!player)
+			return null;
 		
-		if(player)
+		local player_pos = player.GetOrigin();
+		local player_nav = NavMesh.GetNearestNavArea(player_pos, 100.0, true, true);
+		
+		//GetCurrentFlowDistanceForPlayer() != GetFlowDistanceForPosition()
+		local min_flow = GetFlowDistanceForPosition(player_pos) - 500.0;
+		
+		local length = this.AreaCache.len();
+		if(length == 0)
 		{
-			local player_pos = player.GetOrigin();
-			local player_nav = NavMesh.GetNearestNavArea(player_pos, 100.0, true, true);
-			
-			//GetCurrentFlowDistanceForPlayer() != GetFlowDistanceForPosition()
-			local min_flow = GetFlowDistanceForPosition(player_pos) - 500.0;
-			
 			local navAreas = {};
-			NavMesh.GetNavAreasInRadius(player.GetOrigin(), max, navAreas);
-			
-			local pos;
-			local pos_saved = [];
-			local flow;
-			
-			local survivors = HelperLib.GetAliveSurvivors();
-			local min_pos = 250000.0;
+			NavMesh.GetNavAreasInRadius(player_pos, max, navAreas);
 			
 			foreach(name, nav in navAreas)
 			{
-				if(!nav.IsPotentiallyVisibleToTeam(2))
+				if((nav.IsSpawningAllowed() && nav.HasSpawnAttributes(NAV_SPAWN_RESCUE_CLOSET)) || (this.Settings.EndIsRescueCloset && this.IsEndCheckPoint(nav)))
+					this.AreaCache.append(nav);
+			}
+		}
+		
+		local j, temp;
+		
+		for(local i = length-1; i > 0; i--)
+		{
+			j = RandomInt(0, i);
+			temp = this.AreaCache[i];
+			this.AreaCache[i] = this.AreaCache[j];
+			this.AreaCache[j] = temp;
+		}
+		
+		local pos;
+		local pos_saved = [];
+		local count = 0;
+		local total = 0;
+		local flow;
+		
+		local survivors = ::HelperLib.GetAliveSurvivors();
+		local min_pos = 250000.0;
+		local nav_dist;
+		local IsDistanceValid;
+		
+		foreach(i, nav in this.AreaCache)
+		{
+			total++
+			if(total > 256)
+				break;
+			else if(total > 128 && count > 16)
+				break;
+			
+			if(nav.IsPotentiallyVisibleToTeam(2))
+				continue;
+			
+			if(player_nav)
+			{
+				nav_dist = NavMesh.NavAreaTravelDistance(nav, player_nav, max + 500.0)
+				if(nav_dist < 0.0)
+					continue;
+			}
+			
+			pos = nav.FindRandomSpot();
+			if(!pos)
+				continue;
+			
+			IsDistanceValid = true;
+			foreach(sur in survivors)
+			{
+				if((sur.GetOrigin() - pos).LengthSqr() < min_pos)
 				{
-					if((nav.IsSpawningAllowed() && nav.HasSpawnAttributes(NAV_SPAWN_RESCUE_CLOSET)) || (CustomBossSpawner.Settings.EndIsRescueCloset && CustomBossSpawner.IsEndCheckPoint(nav)))
-					{
-						if(player_nav)
-						{
-							local nav_dist = NavMesh.NavAreaTravelDistance(player_nav, nav, 9999.0)
-							if(nav_dist < 0.0 || nav_dist > (max + 500.0))
-								continue;
-						}
-						
-						pos = nav.FindRandomSpot();
-						if(pos)
-						{
-							local IsDistanceValid = true;
-							foreach(sur in survivors)
-							{
-								if((sur.GetOrigin() - pos).LengthSqr() < min_pos)
-								{
-									IsDistanceValid = false;
-									break;
-								}
-							}
-							
-							if(IsDistanceValid && CustomBossSpawner.IsPositionValid(pos))
-							{
-								flow = GetFlowDistanceForPosition(pos);
-								
-								if(flow >= min_flow)
-									pos_saved.append(pos);
-							}
-						}
-					}
+					IsDistanceValid = false;
+					break;
 				}
 			}
 			
-			local length = pos_saved.len();
-			
-			if(length > 0)
-				return pos_saved[RandomInt(0, length-1)];
+			if(IsDistanceValid && this.IsPositionValid(pos))
+			{
+				flow = GetFlowDistanceForPosition(pos);
+				
+				if(flow >= min_flow)
+				{
+					pos_saved.append(pos);
+					count++;
+					if(count > 32)
+						break;
+				}
+			}
 		}
+		
+		if(count > 0)
+			return pos_saved[RandomInt(0, count-1)];
+		
 		return null;
 	}
 	
 	GetNewTank = function()
 	{
-		foreach(tank in HelperLib.GetTanks())
+		foreach(tank in ::HelperLib.GetTanks())
 		{
 			if(IsPlayerABot(tank) && "GetAliveDuration" in tank)
 			{
@@ -1705,7 +1778,7 @@ IncludeScript("EventLib/OnSpawn");
 			local pos_temp;
 			local pos_tank = Tank.GetOrigin();
 			
-			foreach(player in HelperLib.GetAliveSurvivors())
+			foreach(player in ::HelperLib.GetAliveSurvivors())
 			{
 				pos_temp = player.GetOrigin();
 				dist_temp = (pos_temp - pos_tank).LengthSqr();
@@ -1739,29 +1812,28 @@ IncludeScript("EventLib/OnSpawn");
 		
 		if(HasInitTank)
 		{
-			local Tank = CustomBossSpawner.GetNewTank();
+			local Tank = this.GetNewTank();
 			if(!Tank)
 			{
-				CustomBossSpawner.Reinforcement(SpawningArray);
+				this.Reinforcement(SpawningArray);
 				return false;
 			}
 			
-			local CheckVisible = function()
+			::TimerLib.AddTimer(2.0, function()
 			{
 				if(!Tank.IsValid())
 				{
-					CustomBossSpawner.Reinforcement(SpawningArray);
+					this.Reinforcement(SpawningArray);
 					return false;
 				}
 				if (Tank.IsDead() || Tank.IsDying() || Tank.IsIncapacitated() || NetProps.GetPropInt(Tank, "m_hasVisibleThreats"))
 				{
-					CustomBossSpawner.Reinforcement(SpawningArray);
+					this.Reinforcement(SpawningArray);
 					return false;
 				}
 				
 				return true;
-			}
-			TimerLib.AddTimer(2.0, CheckVisible, null, TIMER_REPEAT);
+			}.bindenv(this), null, TIMER_REPEAT);
 		}
 		else
 		{
@@ -1771,62 +1843,62 @@ IncludeScript("EventLib/OnSpawn");
 			{
 				case 0:
 				{
-					if(CustomBossSpawner.Settings.ManualSearch.Tank.Normal)
+					if(this.Settings.ManualSearch.Tank.Normal)
 					{
-						CustomBossSpawner.SpawnZombie(8, CustomBossSpawner.GetRandomPosition(CustomBossSpawner.Settings.SearchDistance.Tank.Normal[0], CustomBossSpawner.Settings.SearchDistance.Tank.Normal[1], CustomBossSpawner.Settings.OnEscapeRoute.Tank));
+						this.SpawnTank(this.GetRandomPosition(this.Settings.SearchDistance.Tank.Normal[0], this.Settings.SearchDistance.Tank.Normal[1], this.Settings.OnEscapeRoute.Tank));
 					}
 					else
 					{
 						SessionOptions.PreferredSpecialDirection <- SPAWN_SPECIALS_IN_FRONT_OF_SURVIVORS;
-						if(CustomBossSpawner.Settings.OnEscapeRoute.Tank)
+						if(this.Settings.OnEscapeRoute.Tank)
 						{
-							EventLib.OnSpawn.Tank.CustomBossSpawner_CheckEscapeRoute <- CustomBossSpawner.CheckEscapeRoute;
-							HelperLib.SpawnZombie(8);
-							delete EventLib.OnSpawn.Tank.CustomBossSpawner_CheckEscapeRoute;
+							::EventLib.OnSpawn.Tank.CustomBossSpawner_CheckEscapeRoute <- this.CheckEscapeRoute.bindenv(this);
+							::HelperLib.SpawnZombie(8);
+							delete ::EventLib.OnSpawn.Tank.CustomBossSpawner_CheckEscapeRoute;
 						}
 						else
-							HelperLib.SpawnZombie(8);
+							::HelperLib.SpawnZombie(8);
 					}
 					
-					CustomBossSpawner.Settings.RoundLimit.Tank.Normal--;
+					this.Settings.RoundLimit.Tank.Normal--;
 					
-					TimerLib.AddTimer(2.0, CustomBossSpawner.CommandTankAttack, CustomBossSpawner.GetNewTank(), TIMER_REPEAT);
+					::TimerLib.AddTimer(2.0, this.CommandTankAttack.bindenv(this), this.GetNewTank(), TIMER_REPEAT);
 					
 					break;
 				}
 				case 1:
 				{
-					if(CustomBossSpawner.Settings.ManualSearch.Tank.Ambush)
+					if(this.Settings.ManualSearch.Tank.Ambush)
 					{
-						CustomBossSpawner.SpawnZombie(8, CustomBossSpawner.GetRandomPosition(CustomBossSpawner.Settings.SearchDistance.Tank.Ambush[0], CustomBossSpawner.Settings.SearchDistance.Tank.Ambush[1], CustomBossSpawner.Settings.OnEscapeRoute.Tank, true));
+						this.SpawnTank(this.GetRandomPosition(this.Settings.SearchDistance.Tank.Ambush[0], this.Settings.SearchDistance.Tank.Ambush[1], this.Settings.OnEscapeRoute.Tank, true));
 					}
 					else
 					{
 						SessionOptions.PreferredSpecialDirection <- SPAWN_BEHIND_SURVIVORS;
-						if(CustomBossSpawner.Settings.OnEscapeRoute.Tank)
+						if(this.Settings.OnEscapeRoute.Tank)
 						{
-							EventLib.OnSpawn.Tank.CustomBossSpawner_CheckEscapeRoute <- CustomBossSpawner.CheckEscapeRoute;
-							HelperLib.SpawnZombie(8);
-							delete EventLib.OnSpawn.Tank.CustomBossSpawner_CheckEscapeRoute;
+							::EventLib.OnSpawn.Tank.CustomBossSpawner_CheckEscapeRoute <- this.CheckEscapeRoute.bindenv(this);
+							::HelperLib.SpawnZombie(8);
+							delete ::EventLib.OnSpawn.Tank.CustomBossSpawner_CheckEscapeRoute;
 						}
 						else
-							HelperLib.SpawnZombie(8);
+							::HelperLib.SpawnZombie(8);
 					}
 					
-					CustomBossSpawner.Settings.RoundLimit.Tank.Ambush--;
+					this.Settings.RoundLimit.Tank.Ambush--;
 					break;
 				}
 				case 2:
 				{
-					local pos = CustomBossSpawner.GetRandomRescueClosetPosition(CustomBossSpawner.Settings.SearchDistance.Tank.Surprising[0], CustomBossSpawner.Settings.SearchDistance.Tank.Surprising[1]);
+					local pos = this.GetRandomRescueClosetPosition(this.Settings.SearchDistance.Tank.Surprising[0], this.Settings.SearchDistance.Tank.Surprising[1]);
 					if(pos)
 					{
-						EventLib.OnSpawn.Tank.CustomBossSpawner_SurprisingTank <- CustomBossSpawner.SurprisingTank;
-						HelperLib.SpawnZombie(8, pos);
-						delete EventLib.OnSpawn.Tank.CustomBossSpawner_SurprisingTank;
+						::EventLib.OnSpawn.Tank.CustomBossSpawner_SurprisingTank <- this.SurprisingTank;
+						::HelperLib.SpawnZombie(8, pos);
+						delete ::EventLib.OnSpawn.Tank.CustomBossSpawner_SurprisingTank;
 					}
 					
-					CustomBossSpawner.Settings.RoundLimit.Tank.Surprising--;
+					this.Settings.RoundLimit.Tank.Surprising--;
 					break;
 				}
 			}
@@ -1836,7 +1908,9 @@ IncludeScript("EventLib/OnSpawn");
 			else if ("PreferredSpecialDirection" in SessionOptions)
 				delete SessionOptions.PreferredSpecialDirection;
 			
-			TimerLib.AddTimer(5.0, CustomBossSpawner.Reinforcement, SpawningArray);
+			::TimerLib.AddTimer(5.0, this.Reinforcement.bindenv(this), SpawningArray);
+			
+			this.AreaCache.clear();
 		}
 	}
 }
@@ -1879,8 +1953,8 @@ IncludeScript("EventLib/OnSpawn");
 				SessionOptions.DisallowThreatType <- 8;
 		}
 		
-		TimerLib.AddTimer(1.0, CustomBossSpawner.CheckFlowDistance);
-		TimerLib.AddTimer(5.0, CustomBossSpawner.CheckFlowDistance, null, TIMER_REPEAT);
+		TimerLib.AddTimer(1.0, CustomBossSpawner.CheckFlowDistance.bindenv(::CustomBossSpawner));
+		TimerLib.AddTimer(5.0, CustomBossSpawner.CheckFlowDistance.bindenv(::CustomBossSpawner), null, TIMER_REPEAT);
 		
 		CustomBossSpawner.MaxFlowDistance <- GetMaxFlowDistance().tointeger();
 		if(CustomBossSpawner.MaxFlowDistance <= 0)
@@ -1898,19 +1972,22 @@ IncludeScript("EventLib/OnSpawn");
 			}
 		}
 		
-		if("DO_Cache" in CustomBossSpawner)
+		if(gamemode == "realism")
 		{
-			if(CustomBossSpawner.DO_Cache == null)
+			if("DO_Cache" in CustomBossSpawner)
 			{
-				SessionOptions.cm_AllowSurvivorRescue <- 0;
-				delete SessionOptions.cm_AllowSurvivorRescue;
+				if(CustomBossSpawner.DO_Cache == null)
+				{
+					SessionOptions.cm_AllowSurvivorRescue <- 0;
+					delete SessionOptions.cm_AllowSurvivorRescue;
+				}
+				else
+				{
+					SessionOptions.cm_AllowSurvivorRescue <- CustomBossSpawner.DO_Cache;
+				}
+				
+				delete CustomBossSpawner.DO_Cache;
 			}
-			else
-			{
-				SessionOptions.cm_AllowSurvivorRescue <- CustomBossSpawner.DO_Cache;
-			}
-			
-			delete CustomBossSpawner.DO_Cache;
 		}
 		
 		CustomBossSpawnerEvents.OnGameEvent_round_start_post_nav = function (params) {}
@@ -1930,42 +2007,50 @@ IncludeScript("EventLib/OnSpawn");
 	*/
 	OnGameEvent_tank_killed = function (params)
 	{
-		//
+		//for TankSuicideRespawn.
 	}
 }
 
 __CollectEventCallbacks(::CustomBossSpawnerEvents, "OnGameEvent_", "GameEventCallbacks", ::RegisterScriptGameEventListener);
 
-function EventLib::OnFinaleStart::Scanner::CustomBossSpawner ()
+::EventLib.OnFinaleStart.Scanner.CustomBossSpawner <- function()
 {
-	if(CustomBossSpawner.Settings.DisableDirector & 1)
+	if(this.Settings.DisableDirector & 1)
 	{
 		SessionOptions.cm_WitchLimit <- 0;
 		delete SessionOptions.cm_WitchLimit;
 	}
-	if(CustomBossSpawner.Settings.DisableDirector & 2)
+	if(this.Settings.DisableDirector & 2)
 	{
 		SessionOptions.cm_TankLimit <- 0;
 		delete SessionOptions.cm_TankLimit;
 	}
-	if(CustomBossSpawner.Settings.DisableDirector & 12)
+	if(this.Settings.DisableDirector & 12)
 	{
 		SessionOptions.DisallowThreatType <- 0;
 		delete SessionOptions.DisallowThreatType;
-		if(CustomBossSpawner.Settings.DisableDirector >= 12)
+		if(this.Settings.DisableDirector >= 12)
 		{
 			SessionOptions.cm_ProhibitBosses <- 0;
 			delete SessionOptions.cm_ProhibitBosses;
 		}
 	}
 	
-	if(CustomBossSpawner.Settings.DisableOnFinale & 1)
+	if(this.Settings.DisableOnFinale & 1)
 	{
 		delete ::CustomBossSpawnerEvents;
 	}
-	else if (CustomBossSpawner.Settings.DisableOnFinale & 2)
+	else if (this.Settings.DisableOnFinale & 2)
 	{
-		CustomBossSpawner.Distance.Tank.clear();
-		CustomBossSpawner.Distance.Witch.clear();
+		this.Distance.Tank.clear();
+		this.Distance.TankCount = 0;
+		this.Distance.Witch.clear();
+		this.Distance.WitchCount = 0;
 	}
+}.bindenv(::CustomBossSpawner)
+
+if(gamemode == "realism")
+{
+	::CustomBossSpawner.DO_Cache <- "cm_AllowSurvivorRescue" in SessionOptions ? SessionOptions.cm_AllowSurvivorRescue : null;
+	SessionOptions.cm_AllowSurvivorRescue <- 1;
 }
