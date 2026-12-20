@@ -334,6 +334,7 @@ Left 4 Dead 2 (L4D2) 的 VScript 腳本與一點 SourceMod 插件
 | [Witch Behind Fix](WitchBehindFix) | 當有人在背後驚嚇Witch Witch會秒轉身攻擊 |
 | [Witch Burn Mechanic Modifier](WitchBurnMechanicModifier) | 使 Witch 的燃燒機制與 Tank 一致: 限制燃燒彈藥燃燒時間 按百分比扣血 且在水中可熄滅 |
 | [Witch Burn Mechanic Modifier \<Variant\>](WitchBurnMechanicModifierVariant) | Witch Burn Mechanic Modifier 的改版 僅保留燃燒彈藥的有限燃燒時間限制 並使其在水中可熄滅 |
+| [Witch Environmental Fire Rage](WitchEnvironmentalFireRage) | 被環境火點燃的Witch會隨機找一位倖存者打球 |
 | [Witch Fast Ragdoll](WitchFastRagdoll) | Witch 死亡後 立即變成布娃娃(Ragdoll) |
 | [Witch Melee Attached on Spawn](WitchMeleeAttachedOnSpawn) | Witch生成時 附加近戰在手上 |
 | [Witch Replace SI](WitchReplaceSI) | 特感生成時會被 Witch 取代 |

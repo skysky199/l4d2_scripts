@@ -334,6 +334,7 @@ Left 4 Dead 2 (L4D2) VScript addons and a few SourceMod plugins.
 | [Witch Behind Fix](WitchBehindFix) | The witch turns back if nearby survivor scares her behind. |
 | [Witch Burn Mechanic Modifier](WitchBurnMechanicModifier) | Aligns Witch's burn mechanics with Tank's: limited incendiary ammo burn duration, percentage-based damage, and extinguishable in water. |
 | [Witch Burn Mechanic Modifier \<Variant\>](WitchBurnMechanicModifierVariant) | Variant of `Witch Burn Mechanic Modifier` that keeps only limited burn duration from incendiary ammo and extinguishes her in water. |
+| [Witch Environmental Fire Rage](WitchEnvironmentalFireRage) | Witch ignited by environmental fire will randomly target a survivor and attack them. |
 | [Witch Fast Ragdoll](WitchFastRagdoll) | After the Witch dies, she immediately turns into a ragdoll. |
 | [Witch Melee Attached on Spawn](WitchMeleeAttachedOnSpawn) | Attach a melee weapon to witch's hand on spawn. |
 | [Witch Replace SI](WitchReplaceSI) | Special infected will be replaced with a witch on spawn. |
