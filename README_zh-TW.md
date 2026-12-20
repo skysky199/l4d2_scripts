@@ -217,6 +217,7 @@ Left 4 Dead 2 (L4D2) 的 VScript 腳本與一點 SourceMod 插件
 | [Prioritize Temp Health](PrioritizeTempHealth) | 受到攻擊時 優先扣除虛血 |
 | [Prohibit Heal Revive](ProhibitHealRevive) | 禁止同時拉人與使用醫療包補血 |
 | [Prohibit Jumping Off](ProhibitJumpingOff) | 自動復活一進遊戲就跳樓的人 |
+| [Projectile Grabing](ProjectileGrabing) | 允許倖存者抓住飛行中的投射物 |
 | [Projectile Line Predict](ProjectileLinePredict) | 拿著投擲物/使用榴彈發射器時按按鍵可顯示預測線供參考 |
 | [Projectile Trail Effects](ProjectileTrailEffects) | 投擲系投出時 會有拖尾效果 |
 | [Prop Color Randomizer](PropColorRandomizer) | 回合開始時 隨機變換物件的顏色一次 |

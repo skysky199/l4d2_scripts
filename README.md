@@ -217,6 +217,7 @@ Left 4 Dead 2 (L4D2) VScript addons and a few SourceMod plugins.
 | [Prioritize Temp Health](PrioritizeTempHealth) | Damage is taken from temp health first. |
 | [Prohibit Heal Revive](ProhibitHealRevive) | Prohibit you from taking actions if you are reviving and self healing at the same time. |
 | [Prohibit Jumping Off](ProhibitJumpingOff) | Respawn those who jump off immediately upon joining the game. |
+| [Projectile Grabing](ProjectileGrabing) | Allow survivors grabbing mid-air projectiles. |
 | [Projectile Line Predict](ProjectileLinePredict) | When holding a throwable item/using grenade launcher, pressing a button displays a predicted line for reference. |
 | [Projectile Trail Effects](ProjectileTrailEffects) | Adds a trail effect to thrown projectiles. |
 | [Prop Color Randomizer](PropColorRandomizer) | Randomizes prop colors once at the start of each round. |
