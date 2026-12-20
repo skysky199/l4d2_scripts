@@ -1068,7 +1068,10 @@ local GetNavAreasInRadius = NavMesh.GetNavAreasInRadius.bindenv(NavMesh)
 		
 		SetPropInt(deathModel, "m_nCharacterType", playercharacter);
 		
+		local ret_time = GetFloat("defibrillator_return_to_life_time");
+		SetValue("defibrillator_return_to_life_time", 0.0);
 		player.ReviveByDefib();
+		SetValue("defibrillator_return_to_life_time", ret_time);
 		
 		foreach(idx, tbl in survivorcharacter)
 		{
@@ -4946,4 +4949,4 @@ local GetNavAreasInRadius = NavMesh.GetNavAreasInRadius.bindenv(NavMesh)
 	}
 }//Table End
 
-printl(format("Loaded HelperLib version %d", 20261219));
+printl(format("Loaded HelperLib version %d", 20261220));

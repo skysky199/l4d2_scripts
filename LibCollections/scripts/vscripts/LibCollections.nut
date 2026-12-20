@@ -1,5 +1,5 @@
 
-::__LIB_COLLECTIONS_VERSION__ <- 20261219
+::__LIB_COLLECTIONS_VERSION__ <- 20261220
 
 IncludeScript("EventLib/EventLib_OnBeginCustomFinaleStage");
 
