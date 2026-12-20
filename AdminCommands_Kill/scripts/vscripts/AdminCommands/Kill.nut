@@ -114,7 +114,15 @@ if ("Kill" in AdminCommands.Phrases)
 	if(!(player.IsDead() || player.IsDying()))
 	{
 		if(player.IsSurvivor() && Convars.GetFloat("god") == 0.0)
+		{
 			HelperLib.KillSurvivor(player);
+			
+			if(!(player.IsDead() || player.IsDying()))
+			{
+				NetProps.SetPropInt(player, "m_isIncapacitated", 1);
+				player.SetHealth(1);
+			}
+		}
 		else if(IsTank)
 		{
 			NetProps.SetPropInt(player, "m_isIncapacitated", 1);
