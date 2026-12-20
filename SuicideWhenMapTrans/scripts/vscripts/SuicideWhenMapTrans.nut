@@ -349,17 +349,17 @@ if (!("SuicideWhenMapTransCache" in getroottable()))
 		if(player.IsDead() || player.IsDying())
 			return false;
 			
-		local InvTable = SuicideWhenMapTransCache.Inv;
+		local InvTable = this.Cache.Inv;
 		local CharName = GetCharacterDisplayName(player);
 		
-		if (!(CharName in InvTable) || (CharName in SuicideWhenMapTrans.IsLoaded))
+		if (!(CharName in InvTable) || (CharName in this.IsLoaded))
 			return false;
 		
 		local Inventory = {};
 		GetInvTable(player, Inventory);
 		foreach(slot, wep in Inventory)
 		{
-			HelperLib.DropItemNoFireEvents(player, wep.GetClassname());
+			::HelperLib.DropItemNoFireEvents(player, wep.GetClassname());
 			wep.Kill();
 		}
 		
@@ -384,7 +384,7 @@ if (!("SuicideWhenMapTransCache" in getroottable()))
 				player.GiveItemWithSkin(tbl.name, tbl.skin);
 			player.GiveItemWithSkin(tbl.name, tbl.skin);
 			
-			weapon = HelperLib.GetPlayerWeaponSlot(player, GetSlotNum(slot));
+			weapon = ::HelperLib.GetPlayerWeaponSlot(player, GetSlotNum(slot));
 			if(!weapon)
 				continue;
 			
@@ -393,14 +393,14 @@ if (!("SuicideWhenMapTransCache" in getroottable()))
 			if(tbl.clip2 >= 0)
 				weapon.SetClip2(tbl.clip2);
 			if(tbl.ammo >= 0)
-				HelperLib.SetReserveAmmo(weapon, tbl.ammo, player);
+				::HelperLib.SetReserveAmmo(weapon, tbl.ammo, player);
 			if(tbl.upgrade >= 0)
 			{
-				HelperLib.SetUpgrade(weapon, tbl.upgrade);
+				::HelperLib.SetUpgrade(weapon, tbl.upgrade);
 				if(tbl.upgrade & 3)
-					HelperLib.SetUpgradeAmmoLoaded(weapon, tbl.upgradeloaded);
+					::HelperLib.SetUpgradeAmmoLoaded(weapon, tbl.upgradeloaded);
 				else
-					HelperLib.SetUpgradeAmmoLoaded(weapon, 0);
+					::HelperLib.SetUpgradeAmmoLoaded(weapon, 0);
 			}
 		}
 		
@@ -417,7 +417,7 @@ if (!("SuicideWhenMapTransCache" in getroottable()))
 		else if("slot4" in Inventory)
 			player.SwitchToItem(Inventory.slot4.GetClassname());
 		
-		SuicideWhenMapTrans.IsLoaded[CharName] <- true;
+		this.IsLoaded[CharName] <- true;
 	}
 	
 	SaveWeaponsDelay = function (args)
@@ -442,7 +442,7 @@ if (!("SuicideWhenMapTransCache" in getroottable()))
 			local name = wep.GetClassname();
 			if (name == "weapon_melee")
 			{
-				name = WeaponLib.GetMeleeName(wep);
+				name = ::WeaponLib.GetMeleeName(wep);
 				if (name == null)
 					name = "tonfa";//For default game, riot is the only zombie that drops melee.
 			}
@@ -464,6 +464,9 @@ if (!("SuicideWhenMapTransCache" in getroottable()))
 		
 		SaveTable("SWMT_InvTable", InvTable);
 	}
+	
+	Cache = ::SuicideWhenMapTransCache
+	IsCoop = Director.GetGameModeBase() == "coop" || Director.GetGameModeBase() == "realism"
 }
 
 ::SuicideWhenMapTransEvents <-
@@ -474,7 +477,6 @@ if (!("SuicideWhenMapTransCache" in getroottable()))
 			SuicideWhenMapTransCache.Inv <- {};
 		
 		SuicideWhenMapTrans.LoadSettings();
-		SuicideWhenMapTrans.LoadRegPlayers();
 		SuicideWhenMapTrans.LoadPhrases();
 		
 		if(!("IsSMPluginEnable" in SuicideWhenMapTransCache))
@@ -490,27 +492,49 @@ if (!("SuicideWhenMapTransCache" in getroottable()))
 			}
 		}
 		
-		if (!CacheLib.IsFirstRound)
+		if(SuicideWhenMapTrans.IsCoop)
 		{
-			SuicideWhenMapTransEvents.OnGameEvent_player_team = function (params){};
+			SuicideWhenMapTrans.LoadRegPlayers();
 			
-			foreach(survivor in HelperLib.GetAliveSurvivors())
+			if (!CacheLib.IsFirstRound)
 			{
-				TimerLib.AddTimerByName("SWMT_GiveWeaponsDelay" + survivor.GetPlayerUserId().tostring(), 0.5, SuicideWhenMapTrans.GiveWeaponsDelay, survivor);
+				SuicideWhenMapTransEvents.OnGameEvent_player_team = function (params){};
+				
+				foreach(survivor in HelperLib.GetAliveSurvivors())
+				{
+					TimerLib.AddTimerByName("SWMT_GiveWeaponsDelay" + survivor.GetPlayerUserId().tostring(), 0.5, SuicideWhenMapTrans.GiveWeaponsDelay.bindenv(::SuicideWhenMapTrans), survivor);
+				}
 			}
+		}
+		else
+		{
+			delete ::SuicideWhenMapTransEvents;
+			delete SuicideWhenMapTrans.HasRegistered;
+			delete SuicideWhenMapTrans.GetMeetReqSurvivor;
+			delete SuicideWhenMapTrans.GiveWeaponsDelay;
+			delete SuicideWhenMapTrans.SaveWeaponsDelay;
+			
+			return;
 		}
 		
 		SuicideWhenMapTransEvents.OnGameEvent_round_start_post_nav = function (params) {}
 	}
+	
 	OnGameEvent_player_transitioned = function (params)
 	{
+		if(!this.IsCoop)
+			return;
+		
 		local Player = GetPlayerFromUserID(params.userid);
 		if(Player)
-			TimerLib.AddTimerByName("SWMT_GiveWeaponsDelay" + params.userid.tostring(), 0.5, SuicideWhenMapTrans.GiveWeaponsDelay, Player);
-	}
+			::TimerLib.AddTimerByName("SWMT_GiveWeaponsDelay" + params.userid.tostring(), 0.5, this.GiveWeaponsDelay.bindenv(this), Player);
+	}.bindenv(::SuicideWhenMapTrans)
 	
 	OnGameEvent_player_team = function (params)
 	{
+		if(!this.IsCoop)
+			return;
+		
 		if(Time() >= 30.0)
 		{
 			SuicideWhenMapTransEvents.OnGameEvent_player_team = function (params){};
@@ -522,17 +546,20 @@ if (!("SuicideWhenMapTransCache" in getroottable()))
 		
 		local Player = GetPlayerFromUserID(params.userid);
 		if(Player)
-			TimerLib.AddTimerByName("SWMT_GiveWeaponsDelay" + params.userid.tostring(), 0.5, SuicideWhenMapTrans.GiveWeaponsDelay, Player);
-	}
+			::TimerLib.AddTimerByName("SWMT_GiveWeaponsDelay" + params.userid.tostring(), 0.5, this.GiveWeaponsDelay.bindenv(this), Player);
+	}.bindenv(::SuicideWhenMapTrans)
 	
     OnGameEvent_map_transition = function (params)
     {
+		if(!this.IsCoop)
+			return;
+		
 		local IsGod = Convars.GetFloat("god");
 		Convars.SetValue("god", 0);
 		local player;
 		local revive_health = Convars.GetFloat("survivor_revive_health");
 		
-		foreach(survivor in HelperLib.GetAliveSurvivors())
+		foreach(survivor in ::HelperLib.GetAliveSurvivors())
 		{
 			if(survivor.IsIncapacitated())
 			{
@@ -542,13 +569,15 @@ if (!("SuicideWhenMapTransCache" in getroottable()))
 			}
 		}
 		
-		while((player = SuicideWhenMapTrans.GetMeetReqSurvivor()) != null)
+		local CharName, Inventory, IsDual, Ammo, ReviveCount;
+		
+		while((player = this.GetMeetReqSurvivor()) != null)
 		{
-			local CharName = GetCharacterDisplayName(player);
-			local Inventory = {};
+			CharName = GetCharacterDisplayName(player);
+			Inventory = {};
 			GetInvTable(player, Inventory);
-			local IsDual = {};
-			local Ammo = {};
+			IsDual = {};
+			Ammo = {};
 			
 			if("Held" in Inventory)
 				delete Inventory.Held;
@@ -557,7 +586,7 @@ if (!("SuicideWhenMapTransCache" in getroottable()))
 			{
 				if(NetProps.HasProp(wep, "m_iPrimaryAmmoType"))
 				{
-					Ammo[slot] <- HelperLib.GetReserveAmmo(wep, player);
+					Ammo[slot] <- ::HelperLib.GetReserveAmmo(wep, player);
 				}
 				if(NetProps.HasProp(wep, "m_isDualWielding"))
 				{
@@ -565,47 +594,47 @@ if (!("SuicideWhenMapTransCache" in getroottable()))
 					NetProps.SetPropInt(wep, "m_isDualWielding", 0);
 				}
 				
-				HelperLib.DropItemNoFireEvents(player, wep.GetClassname());
+				::HelperLib.DropItemNoFireEvents(player, wep.GetClassname());
 				NetProps.SetPropInt(wep, "m_fEffects", NetProps.GetPropInt(wep, "m_fEffects") | 32);
 				NetProps.SetPropInt(wep, "m_CollisionGroup", COLLISION_GROUP_DEBRIS);
 			}
 			
 			player.GiveItemWithSkin("weapon_pistol", 0);
 			
-			TimerLib.AddTimer(0.1, SuicideWhenMapTrans.SaveWeaponsDelay, {inv = Inventory, char = CharName, isdual = IsDual, ammo = Ammo});
+			::TimerLib.AddTimer(0.1, this.SaveWeaponsDelay.bindenv(this), {inv = Inventory, char = CharName, isdual = IsDual, ammo = Ammo});
 			
-			if (SuicideWhenMapTransCache.IsSMPluginEnable)
+			if (this.Cache.IsSMPluginEnable)
 				Convars.SetValue("swmt_kill", player.GetEntityIndex());
 			else
 			{
-				local ReviveCount = HelperLib.GetReviveCount(player);
-				HelperLib.KillPlayer(player);
-				if(HelperLib.IsPlayerAlive(player))
+				ReviveCount = ::HelperLib.GetReviveCount(player);
+				::HelperLib.KillPlayer(player);
+				if(::HelperLib.IsPlayerAlive(player))
 				{
-					HelperLib.KillSurvivor(player);
+					::HelperLib.KillSurvivor(player);
 					
-					if(HelperLib.IsPlayerAlive(player))
+					if(::HelperLib.IsPlayerAlive(player))
 						Player.SetReviveCount(ReviveCount);
 				}
 			}
 			
-			SuicideWhenMapTrans.HasKilled[player.GetEntityIndex()] <- true;
+			this.HasKilled[player.GetEntityIndex()] <- true;
 		}
 		
 		if (IsGod)
 			Convars.SetValue("god", IsGod);
-    }
+    }.bindenv(::SuicideWhenMapTrans)
 }
 
 __CollectEventCallbacks(::SuicideWhenMapTransEvents, "OnGameEvent_", "GameEventCallbacks", ::RegisterScriptGameEventListener);
 
-function EventLib::OnChatTriggers::Player::SuicideWhenMapTrans (Player, PlayerID, args, length, Text)
+::EventLib.OnChatTriggers.Player.SuicideWhenMapTrans <- function(Player, PlayerID, args, length, Text)
 {
 	local cmd = args[0].tolower();
-	if(SuicideWhenMapTrans.Settings.cmd_suicide.find(cmd) != null)
-		SuicideWhenMapTrans.Command.Suicide(Player);
-	else if(SuicideWhenMapTrans.Settings.cmd_incap.find(cmd) != null)
-		SuicideWhenMapTrans.Command.Incap(Player);
-	else if (SuicideWhenMapTrans.Settings.cmd_reg.find(cmd) != null)
-		SuicideWhenMapTrans.Command.Reg(Player);
-}
+	if(this.Settings.cmd_suicide.find(cmd) != null)
+		this.Command.Suicide(Player);
+	else if(this.Settings.cmd_incap.find(cmd) != null)
+		this.Command.Incap(Player);
+	else if (this.Settings.cmd_reg.find(cmd) != null)
+		this.Command.Reg(Player);
+}.bindenv(::SuicideWhenMapTrans)
