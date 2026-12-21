@@ -26,10 +26,20 @@ Default settings:
 
 ```
 {
-    Bot = 1.0
-    Human = 1.0
+Bot = 1.0
+Human = 1.0
+
+AddUp = 0.0
+AddUpTimes = 0
 }
 ```
+
+Description of settings:
+
+| Setting | Default | Description |
+| :--- | :---: | :--- |
+| `AddUp` | `0.0` | After each use, the multiplier is additionally increased by this value (can be negative).<br>Formula: `Bot or Human + (AddUp * (number of uses - 1))`<br>The usage count resets when the effect ends. |
+| `AddUpTimes` | `0` | Maximum number of uses. |
 
 ---
 
@@ -53,7 +63,17 @@ Default settings:
 
 ```
 {
-    Bot = 1.0
-    Human = 1.0
+Bot = 1.0
+Human = 1.0
+
+AddUp = 0.0
+AddUpTimes = 0
 }
 ```
+
+設定說明:
+
+| 設定 | 預設值 | 說明 |
+| :--- | :---: | :--- |
+| `AddUp` | `0.0` | 每次使用後倍率額外加上此值 (可以是負數)<br>公式: `Bot or Human + (AddUp * (使用次數 - 1))`<br>效果結束後重置次數 |
+| `AddUpTimes` | `0` | 使用次數的最大值 |
