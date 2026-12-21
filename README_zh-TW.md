@@ -69,6 +69,7 @@ Left 4 Dead 2 (L4D2) 的 VScript 腳本與一點 SourceMod 插件
 | [Boomer No Fall Damage](BoomerNoFallDamage) | (Bot) Boomer不會摔傷 |
 | [Borrow Health with Adrenaline](BorrowHealthWithAdrenaline) | 使用腎上腺素後獲得200點實血量 效果結束後歸還 |
 | [Bot Can Use Defibrillator](BotCanUseDefibrillator) | Bot會使用電擊器 |
+| [Bot Shooting Witch Rage Prevention](BotShootingWitchRagePrevention) | Witch在觸發前不會受到遠距離倖存者Bot的子彈傷害 以避免誤觸發 |
 | [Bot Tank Bunny Hop](BotTankBunnyHop) | Bot Tank 學會了如何連跳 |
 | [Breakable Guns](BreakableGuns) | 槍射久了會壞 |
 | [Breakable Melees](BreakableMelees) | 近戰用久了會壞 |
