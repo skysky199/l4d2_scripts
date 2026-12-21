@@ -89,6 +89,7 @@ Left 4 Dead 2 (L4D2) 的 VScript 腳本與一點 SourceMod 插件
 | [CI No Head-Step Kill](CINoHeadStepKill) | 踩普感頭上無法殺死他 |
 | [Client Announcement](ClientAnnouncement) | 有玩家加入/進入/離開時 顯示訊息與播放聲音 |
 | [Cold Stream Light Removal](ColdStreamLightRemoval) | 移除`Cold Stream` 地圖2 隧道處的瞎眼亮光 |
+| [Common Infected Group Damage Multiplier](CommonInfectedGroupDamageMultiplier) | 普感聚在一起時 對倖存者具有傷害加成 |
 | [Common Infected Jump Stagger](CommonInfectedJumpStagger) | 普感從一定高度跳下來會僵直 |
 | [Common Infected Limiter](CILimiter) | 限制普感的數量 避免遊戲lag |
 | [Common Infected No Collision On Death](CommonNoCollisionOnDeath) | 普感死後立即取消碰撞判定 |
