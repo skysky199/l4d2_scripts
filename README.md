@@ -91,6 +91,7 @@ Left 4 Dead 2 (L4D2) VScript addons and a few SourceMod plugins.
 | [Church Guy Transformation](ChurchGuyTransformation) | The church guy (in `Death Toll`) can transform into other types of infected. |
 | [Client Announcement](ClientAnnouncement) | Announce when a client is joining, has connected, and has disconnected. |
 | [Cold Stream Light Removal](ColdStreamLightRemoval) | Remove the blinding light in the tunnel of `Cold Stream` Map 2. |
+| [Common Infected Group Damage Multiplier](CommonInfectedGroupDamageMultiplier) | Common infected have a damage multiplier to survivors when grouped together. |
 | [Common Infected Jump Stagger](CommonInfectedJumpStagger) | Falling from a certain height causes CIs to stagger. |
 | [Common Infected Shove Fix](CommonInfectedShoveFix) | Falling/crouching common infected can be stunned by a shove. |
 | [Common Infected No Collision On Death](CommonNoCollisionOnDeath) | Collision is immediately disabled for CIs after death. |
