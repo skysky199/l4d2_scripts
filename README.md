@@ -69,6 +69,7 @@ Left 4 Dead 2 (L4D2) VScript addons and a few SourceMod plugins.
 | [Boomer No Fall Damage](BoomerNoFallDamage) | (Bot) Boomers don't take fall damage. |
 | [Borrow Health with Adrenaline](BorrowHealthWithAdrenaline) | Gain 200 raw health after using adrenaline. When the effect ends, the health will be returned. |
 | [Bot Can Use Defibrillator](BotCanUseDefibrillator) | Bots know how to use a defibrillator. |
+| [Bot Shooting Witch Rage Prevention](BotShootingWitchRagePrevention) | Witch won't take damage from survivor bot's bullets at long range before being triggered, to prevent accidental triggering. |
 | [Bot Tank Bunny Hop](BotTankBunnyHop) | Bot tank is capable of bunny hopping. |
 | [Breakable Guns](BreakableGuns) | Guns will break after extended use. |
 | [Breakable Melees](BreakableMelees) | Melees will break after extended use. |
