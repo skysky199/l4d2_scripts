@@ -324,6 +324,7 @@ Left 4 Dead 2 (L4D2) VScript addons and a few SourceMod plugins.
 | [Wan Li Finale Fix](WanLiFinaleFix) | Fix the buggy finale of `Wan Li` when you are playing on realism or mutations. |
 | [Wandering Witch Random Stumble](WanderingWitchRandomStumble) | Randomly make a wandering and non-triggered witch stumble. |
 | [Weak Boss Spawner](WeakBossSpawner) | When spawning SIs, there is a chance to additionally spawn extra (weak) Tanks or Witches. |
+| [Weapon Auto Reload](WeaponAutoReload) | All weapons will automatically reload when not attacking. |
 | [Weapon Cleaner](WeaponCleaner) | Clear dropped weapons on the ground after a delay. |
 | [Weapon Collision Modifier](WeaponCollisionModifier) | Changes the collision from all weapons or carryables to collide only with the world and static stuff. |
 | [Weapon Count Modifier](WeaponCountModifier) | Modify the count of weapons that can be picked up. |
