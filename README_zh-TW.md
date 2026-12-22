@@ -324,6 +324,7 @@ Left 4 Dead 2 (L4D2) 的 VScript 腳本與一點 SourceMod 插件
 | [Wan Li Finale Fix](WanLiFinaleFix) | 修復 `Wan Li` 救援無法在寫實或突變模式下正常執行的 Bug |
 | [Wandering Witch Random Stumble](WanderingWitchRandomStumble) | 隨機僵直站立且未觸發的 Witch |
 | [Weak Boss Spawner](WeakBossSpawner) | 生成特感時 有機率額外生成額外的(弱)Tank/Witch |
+| [Weapon Auto Reload](WeaponAutoReload) | 所有武器在未攻擊時會觸發換彈 |
 | [Weapon Cleaner](WeaponCleaner) | 定時清除在地上的武器 |
 | [Weapon Collision Modifier](WeaponCollisionModifier) | 修改武器的碰撞 使之只會與世界與物件碰撞 |
 | [Weapon Count Modifier](WeaponCountModifier) | 變更武器可拿取的數量 |
