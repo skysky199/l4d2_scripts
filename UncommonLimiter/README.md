@@ -29,7 +29,7 @@ Description of settings:
 | Setting | Default | Description |
 | :--- | :---: | :--- |
 | `Enable` | `1` | `0` = Disable this script. |
-| `Mode` | `0` | `0` = total count limit mode.<br>'1' = simultaneous in-game count limit mode. |
+| `Mode` | `0` | `0` = total count limit mode.<br>`1` = simultaneous in-game count limit mode. |
 | `"Uncommons"` | `-1` for fallen survivor and jimmy,<br>`30` for others | The amount allowed to spawn per round.<br>※`-1` = unlimited |
 
 ---
