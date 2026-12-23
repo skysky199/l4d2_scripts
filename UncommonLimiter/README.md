@@ -57,5 +57,5 @@ Description of settings:
 | 設定 | 預設值 | 說明 |
 | :--- | :---: | :--- |
 | `Enable` | `1` | `0` = 關閉腳本 |
-| `Mode` | `0` | `0` = 總數限制模式.<br>'1' = 同時在場數限制模式 |
+| `Mode` | `0` | `0` = 總數限制模式.<br>`1` = 同時在場數限制模式 |
 | `"Uncommons"` | `-1` for fallen survivor and jimmy,<br>`30` for others | 每回合允許生成的數量<br>※`-1` = 無限制 |
