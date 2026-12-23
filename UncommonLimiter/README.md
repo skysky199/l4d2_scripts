@@ -29,6 +29,7 @@ Description of settings:
 | Setting | Default | Description |
 | :--- | :---: | :--- |
 | `Enable` | `1` | `0` = Disable this script. |
+| `Mode` | `0` | `0` = total count limit mode.<br>'1' = simultaneous in-game count limit mode. |
 | `"Uncommons"` | `-1` for fallen survivor and jimmy,<br>`30` for others | The amount allowed to spawn per round.<br>※`-1` = unlimited |
 
 ---
@@ -56,4 +57,5 @@ Description of settings:
 | 設定 | 預設值 | 說明 |
 | :--- | :---: | :--- |
 | `Enable` | `1` | `0` = 關閉腳本 |
+| `Mode` | `0` | `0` = 總數限制模式.<br>'1' = 同時在場數限制模式 |
 | `"Uncommons"` | `-1` for fallen survivor and jimmy,<br>`30` for others | 每回合允許生成的數量<br>※`-1` = 無限制 |
