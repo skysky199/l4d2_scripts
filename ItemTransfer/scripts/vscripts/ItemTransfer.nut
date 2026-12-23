@@ -13,6 +13,8 @@
 
 IncludeScript("HelperLib/HelperLib");
 IncludeScript("TimerLib/TimerLib");
+IncludeScript("PrintLib/PrintLib");
+IncludeScript("WeaponLib/WeaponLib");
 IncludeScript("EventLib/OnPlayerRunCmd");
 
 /*
@@ -297,89 +299,45 @@ IncludeScript("EventLib/OnPlayerRunCmd");
 			}
 		}
 		
-		if(ItemTransfer.Settings.TimerBotGive < 0)
-			ItemTransfer.Settings.TimerBotGive = 0;
-		if(ItemTransfer.Settings.TimerBotGrab < 0)
-			ItemTransfer.Settings.TimerBotGrab = 0;
-		if(ItemTransfer.Settings.TransferStartAuto < 0)
-			ItemTransfer.Settings.TransferStartAuto = 0;
-			
-		if(ItemTransfer.Settings.TransferHoldButton)
-		{
-			EventLib.OnPlayerRunCmd.Scanner.ItemTransfer <- function(Player, PlayerID, Button)
-			{
-				if(Player.GetButtonMask() & ItemTransfer.Settings.TransferHoldButton)
-				{
-					if((Button & ItemTransfer.Settings.TransferButton && ItemTransfer.Settings.TransferMethod & 2) || (Button & BUTTON_SHOVE && ItemTransfer.Settings.TransferMethod & 1))
-					{
-						if (PlayerID in ItemTransfer.NextTransferTime)
-						{
-							if(Time() <= ItemTransfer.NextTransferTime[PlayerID])
-								return;
-						}
-						
-						local LookingPlayer = null;
-						local pos = Player.GetOrigin();
-						local vec = Player.GetForwardVector();
-						local dot_saved = 0.0;
-						
-						foreach(i, survivorid in ItemTransfer.SurvivorTable)
-						{
-							if(survivorid == PlayerID)
-								continue;
-							
-							local survivor = GetPlayerFromUserID(survivorid);
-							if(survivor)
-							{
-								if(!survivor.IsSurvivor())
-									continue;
-								
-								local vec2 = survivor.GetOrigin() - pos;
-								local dot = vec.x*vec2.x + vec.y*vec2.y + vec.z*vec2.z;
-								if(dot < 0.0)
-									continue;
-								
-								local vec_len = (vec.LengthSqr())*(vec2.LengthSqr());
-								if(vec_len == 0.0)
-									continue;
-									
-								dot = dot*dot/vec_len;
-								
-								if(dot > 0.8 && dot > dot_saved)
-								{
-									dot_saved = dot;
-									LookingPlayer = survivor;
-								}
-							}
-						}
-						
-						//local LookingPlayer = HelperLib.GetLookingEntity(Player);
-						if(!LookingPlayer)
-							return;
-						//if(!LookingPlayer.IsPlayer())
-							//return;
-						
-						local delay = function(args)
-						{
-							if(args.Player.IsValid() && args.LookingPlayer.IsValid())
-								ItemTransfer.TransferItem(args.Player, args.LookingPlayer, args.Button);
-						}
-						
-						TimerLib.AddTimer(0.1, delay, {Player = Player, LookingPlayer = LookingPlayer, Button = Button & BUTTON_SHOVE});
-						
-						//ItemTransfer.TransferItem(Player, LookingPlayer, Button & BUTTON_SHOVE);
-					}
-				}
-			}
-		}
+		ItemTransfer.Settings.GiveDistance = ItemTransfer.Settings.GiveDistance.tofloat();
 		
-		if (!(ItemTransfer.Settings.TransferMethod))
-		{
-			EventLib.OnPlayerRunCmd.Scanner.ItemTransfer <- function(a,b,c){};
-			delete EventLib.OnPlayerRunCmd.Scanner.ItemTransfer;
-		}
-		if (ItemTransfer.Settings.TransferVocalize)
-			ItemTransfer.Settings.TransferVocalize = Time() + 60.0;
+		ItemTransfer.Settings.GrabDistance = ItemTransfer.Settings.GrabDistance.tofloat();
+		
+		ItemTransfer.Settings.TransferIdle = !!ItemTransfer.Settings.TransferIdle;
+		
+		ItemTransfer.Settings.TransferSwitch = ItemTransfer.Settings.TransferSwitch.tointeger();
+		
+		ItemTransfer.Settings.TransferMethod = ItemTransfer.Settings.TransferMethod.tointeger();
+		
+		ItemTransfer.Settings.TransferHoldButton = ItemTransfer.Settings.TransferHoldButton.tointeger();
+		
+		ItemTransfer.Settings.TransferButton = ItemTransfer.Settings.TransferButton.tointeger();
+		
+		ItemTransfer.Settings.TransferNotifies = ItemTransfer.Settings.TransferNotifies.tointeger();
+		
+		ItemTransfer.Settings.TransferSounds = !!ItemTransfer.Settings.TransferSounds;
+		
+		ItemTransfer.Settings.TransferVocalize = !!ItemTransfer.Settings.TransferVocalize;
+		
+		ItemTransfer.Settings.TransferStartAuto = ItemTransfer.Settings.TransferStartAuto.tofloat();
+		if(ItemTransfer.Settings.TransferStartAuto < 0.0)
+			ItemTransfer.Settings.TransferStartAuto = 0.0;
+		
+		ItemTransfer.Settings.TransferTimeout = ItemTransfer.Settings.TransferTimeout.tofloat();
+		
+		ItemTransfer.Settings.TransferTypesGive = ItemTransfer.Settings.TransferTypesGive.tointeger();
+		
+		ItemTransfer.Settings.TransferTypesGrab = ItemTransfer.Settings.TransferTypesGrab.tointeger();
+		
+		ItemTransfer.Settings.TransferTypesHuman = ItemTransfer.Settings.TransferTypesHuman.tointeger();
+		
+		ItemTransfer.Settings.TimerBotGive = ItemTransfer.Settings.TimerBotGive.tofloat();
+		if(ItemTransfer.Settings.TimerBotGive < 0.0)
+			ItemTransfer.Settings.TimerBotGive = 0.0;
+		
+		ItemTransfer.Settings.TimerBotGrab = ItemTransfer.Settings.TimerBotGrab.tofloat();
+		if(ItemTransfer.Settings.TimerBotGrab < 0.0)
+			ItemTransfer.Settings.TimerBotGrab = 0.0;
 		
 		delete LoadSettings;
 	}
@@ -391,325 +349,6 @@ IncludeScript("EventLib/OnPlayerRunCmd");
 		slot2 = ["weapon_molotov", "weapon_pipe_bomb", "weapon_vomitjar"]
 		slot3 = ["weapon_first_aid_kit", "weapon_upgradepack_explosive", "weapon_upgradepack_incendiary", "weapon_defibrillator"]
 		slot4 = ["weapon_adrenaline", "weapon_pain_pills"]
-	}
-	
-	TransferItem = function (Giver, Target, IsFromShove)
-	{
-		if(!Giver.IsSurvivor() || NetProps.GetPropEntity(Giver, "m_reviveTarget") || Giver.IsIncapacitated() || Giver.IsHangingFromLedge() || Giver.IsDominatedBySpecialInfected() || Giver.IsDead() || Giver.IsDying()
-		|| !Target.IsSurvivor() || Target.IsIncapacitated() || Target.IsHangingFromLedge() || Target.IsDominatedBySpecialInfected() || Target.IsDead() || Target.IsDying())
-			return;
-			
-		local ActiveWeapon = Target.GetActiveWeapon();
-		if(ActiveWeapon && ActiveWeapon.GetClassname() == "weapon_chainsaw" && Target.GetButtonMask() & IN_ATTACK)
-			return;
-
-		local TransType = 6;//Swap or Give
-		local ItemType = -1;
-		local Item = Giver.GetActiveWeapon();
-		local Slot = -1;
-		
-		if(Item)
-		{
-			local Classname = Item.GetClassname();
-			
-			if (Classname in ItemTransfer.ItemTable)
-				ItemType = ItemTransfer.ItemTable[Classname];
-		}
-
-		if(ItemType == -1 || !(ItemType & ItemTransfer.Settings.TransferTypesHuman))
-			TransType = 0;
-		else 
-		{
-			Slot = ItemTransfer.GetItemSlot(ItemType);
-			if(HelperLib.GetPlayerWeaponSlot(Target, Slot))
-				TransType = 2;//Can not give
-			else
-				TransType = 4;//Can not swap
-		}
-
-		local IsFakeTarget = IsPlayerABot(Target) && (NetProps.GetPropInt(Target, "m_humanSpectatorUserID") < 1 || ItemTransfer.Settings.TransferIdle);
-		if(TransType == 0 && IsFakeTarget)
-			TransType = 1;
-		
-		if(TransType == 0 || (TransType != 4 && !IsFakeTarget))//Not give and not a valid bot
-			return;
-		
-		//Don't give pills/adrenaline from shoves, the game already does this.
-		//Don't allow medkits to be transferred from shoves, so they can heal others!
-		if(IsFromShove && ((TransType == 4 && ItemType <= 2) ||(TransType == 4 || TransType == 2) && ItemType == 32))
-		{
-			ItemTransfer.NextTransferTime[Giver.GetPlayerUserId()] <- Time() + 0.5;
-			return;
-		}
-		
-		local Dist = (Giver.GetOrigin() - Target.GetOrigin()).Length();
-		if((TransType == 2 || TransType == 4) && Dist <= ItemTransfer.Settings.GiveDistance)
-			ItemTransfer.GivePlayerItem(Giver, Target, Item, Slot, ItemType, TransType);
-		else if (TransType == 1 && Dist <= ItemTransfer.Settings.GrabDistance)
-			ItemTransfer.GivePlayerItem(Giver, Target, Item, Slot, ItemType, TransType);
-	}
-	
-	GivePlayerItem = function (Giver, Target, Item, Slot, ItemType, TransType)
-	{
-		local GiverID = Giver.GetPlayerUserId();
-		local TargetID = Target.GetPlayerUserId();
-		local CurrentTime = Time();
-		
-		if (GiverID in ItemTransfer.NextTransferTime)
-		{
-			if(CurrentTime <= ItemTransfer.NextTransferTime[GiverID])
-				return;
-		}
-		
-		ItemTransfer.NextTransferTime[GiverID] <- CurrentTime + 1.5;
-		
-		if(ItemTransfer.Settings.TimerBotGive && TransType != 1)
-			ItemTransfer.NextTransferTime[TargetID] <- CurrentTime + ItemTransfer.Settings.TransferTimeout;
-		else
-			ItemTransfer.NextTransferTime[TargetID] <- CurrentTime + 1.2;
-			
-		if(TransType == 1)//Grab
-		{
-			local GiverInvTable = {};
-			local TargetInvTable = {};
-			local TargetItemName = "";
-			local GrabAnyItem = false;
-			
-			GetInvTable(Giver, GiverInvTable);
-			GetInvTable(Target, TargetInvTable);
-			
-			foreach(slotname, weaponarray in ItemTransfer.SlotTable)
-			{
-				if (slotname in TargetInvTable)
-				{
-					if (!(slotname in GiverInvTable))
-					{
-						TargetItemName = TargetInvTable[slotname].GetClassname();
-						if(ItemTransfer.ItemTable[TargetItemName] & ItemTransfer.Settings.TransferTypesHuman)
-						{
-							GrabAnyItem = true;
-							
-							ItemTransfer.ItemDropTime[TargetInvTable[slotname].GetEntityIndex()] <- Time();
-							HelperLib.DropItemNoFireEvents(Target, TargetItemName);
-							
-							//Giver.GiveItemWithSkin(TargetItemName, 0);
-							
-							if (ItemTransfer.Settings.TransferSwitch == 1)
-							{
-								TargetInvTable[slotname].Kill();
-								Giver.GiveItemWithSkin(TargetItemName, 0);
-								
-								Giver.SwitchToItem(TargetItemName);
-							}
-							else if (ItemTransfer.Settings.TransferSwitch == 2)
-							{
-								local GiverActiveWeapon = Giver.GetActiveWeapon();
-								
-								TargetInvTable[slotname].Kill();
-								Giver.GiveItemWithSkin(TargetItemName, 0);
-								
-								Giver.SwitchToItem(TargetItemName);
-								
-								if(GiverActiveWeapon)
-									Giver.SwitchToItem(GiverActiveWeapon.GetClassname());
-							}
-							else
-							{
-								//TargetInvTable[slotname].SetOrigin(Giver.GetCenter());
-								DoEntFire("!self", "Use", "", 0.0, Giver, TargetInvTable[slotname]);
-							}
-							
-							break;
-						}
-					}
-				}
-			}
-			
-			if(!GrabAnyItem)
-				return;
-			
-			if(ItemTransfer.Settings.TransferSounds)
-			{
-				Giver.PrecacheScriptSound("UI/LittleReward.wav");
-				EmitSoundOn("UI/LittleReward.wav", Giver);
-			}
-			
-			if(ItemTransfer.Settings.TransferVocalize)
-			{
-				ItemTransfer.Vocalize(Giver, ItemType);
-			}
-			
-			if(ItemTransfer.Settings.TransferNotifies & 1 && Time() >= 60.0)
-			{
-				foreach(player in HelperLib.GetHumans())
-				{
-					local UserLan = Convars.GetClientConvarValue("cl_language", player.GetEntityIndex());
-					local Text;
-					
-					if (UserLan in ItemTransfer.Phrases.Grabbed)
-						Text = ItemTransfer.Phrases.Grabbed[UserLan];
-					else 
-						Text = ItemTransfer.Phrases.Grabbed.english;
-						
-					Text = HelperLib.StringReplace(Text, "{1}", Giver.GetPlayerName());
-					Text = HelperLib.StringReplace(Text, "{3}", Target.GetPlayerName());
-					
-					if(UserLan in ItemTransfer.Phrases[TargetItemName])
-						Text = HelperLib.StringReplace(Text, "{2}", ItemTransfer.Phrases[TargetItemName][UserLan]);
-					else
-						Text = HelperLib.StringReplace(Text, "{2}", ItemTransfer.Phrases[TargetItemName].english);
-					
-					ClientPrint(player, HUD_PRINTTALK, Text);
-				}
-			}
-		}
-		else if(TransType == 2)//Swap
-		{
-			local ItemClassname = Item.GetClassname();
-			local TargetItem = HelperLib.GetPlayerWeaponSlot(Target, Slot);
-			local TargetItemName = TargetItem.GetClassname();
-			
-			ItemTransfer.ItemDropTime[Item.GetEntityIndex()] <- Time();
-			HelperLib.DropItemNoFireEvents(Giver, ItemClassname);
-			//Item.SetOrigin(Giver.GetCenter());
-			
-			ItemTransfer.ItemDropTime[TargetItem.GetEntityIndex()] <- Time();
-			HelperLib.DropItemNoFireEvents(Target, TargetItemName);
-			//TargetItem.SetOrigin(Target.GetCenter());
-			
-			DoEntFire("!self", "Use", "", 0.0, Giver, TargetItem);
-			DoEntFire("!self", "Use", "", 0.0, Target, Item);
-			DoEntFire("!self", "RunScriptCode", format("self.SwitchToItem(\"%s\")", TargetItemName), 0.0, null, Giver);
-			
-			if(ItemTransfer.Settings.TransferSounds)
-			{
-				Giver.PrecacheScriptSound("UI/LittleReward.wav");
-				EmitSoundOn("UI/LittleReward.wav", Giver);
-			}
-			
-			if(ItemTransfer.Settings.TransferVocalize)
-			{
-				local TargetItemType = -1;
-				if(TargetItem)
-				{
-					local Classname = TargetItem.GetClassname();
-					
-					if (Classname in ItemTransfer.ItemTable)
-						TargetItemType = ItemTransfer.ItemTable[Classname];
-				}
-				
-				ItemTransfer.Vocalize(Giver, TargetItemType);
-				ItemTransfer.Vocalize(Target, ItemType);
-			}
-			
-			if(ItemTransfer.Settings.TransferNotifies & 2 && Time() >= 60.0)
-			{
-				foreach(player in HelperLib.GetHumans())
-				{
-					local UserLan = Convars.GetClientConvarValue("cl_language", player.GetEntityIndex());
-					local Text;
-					
-					if (UserLan in ItemTransfer.Phrases.Switched)
-						Text = ItemTransfer.Phrases.Switched[UserLan];
-					else 
-						Text = ItemTransfer.Phrases.Switched.english;
-						
-					Text = HelperLib.StringReplace(Text, "{1}", Giver.GetPlayerName());
-					Text = HelperLib.StringReplace(Text, "{3}", Target.GetPlayerName());
-					
-					if(UserLan in ItemTransfer.Phrases[ItemClassname])
-						Text = HelperLib.StringReplace(Text, "{2}", ItemTransfer.Phrases[ItemClassname][UserLan]);
-					else
-						Text = HelperLib.StringReplace(Text, "{2}", ItemTransfer.Phrases[ItemClassname].english);
-					
-					ClientPrint(player, HUD_PRINTTALK, "\x01" + Text);
-					
-					if (UserLan in ItemTransfer.Phrases.Gave)
-						Text = ItemTransfer.Phrases.Gave[UserLan];
-					else 
-						Text = ItemTransfer.Phrases.Gave.english;
-						
-					Text = HelperLib.StringReplace(Text, "{1}", Target.GetPlayerName());
-					Text = HelperLib.StringReplace(Text, "{3}", Giver.GetPlayerName());
-					
-					if(UserLan in ItemTransfer.Phrases[TargetItemName])
-						Text = HelperLib.StringReplace(Text, "{2}", ItemTransfer.Phrases[TargetItemName][UserLan]);
-					else
-						Text = HelperLib.StringReplace(Text, "{2}", ItemTransfer.Phrases[TargetItemName].english);
-					
-					ClientPrint(player, HUD_PRINTTALK, "\x01" + Text);
-				}
-			}
-		}
-		else if(TransType == 4)//Give
-		{
-			local ItemClassname = Item.GetClassname();
-			
-			ItemTransfer.ItemDropTime[Item.GetEntityIndex()] <- Time();
-			HelperLib.DropItemNoFireEvents(Giver, ItemClassname);
-			
-			if (ItemTransfer.Settings.TransferSwitch == 1)
-			{
-				Item.Kill();
-				Target.GiveItemWithSkin(ItemClassname, 0);
-				
-				Target.SwitchToItem(ItemClassname);
-			}
-			else if (ItemTransfer.Settings.TransferSwitch == 2)
-			{
-				local TargetActiveWeapon = Target.GetActiveWeapon();
-				
-				Item.Kill();
-				Target.GiveItemWithSkin(ItemClassname, 0);
-				
-				Target.SwitchToItem(ItemClassname);
-				
-				if(TargetActiveWeapon)
-					Target.SwitchToItem(TargetActiveWeapon.GetClassname());
-			}
-			else
-			{
-				//Item.SetOrigin(Target.GetCenter());
-				DoEntFire("!self", "Use", "", 0.0, Target, Item);
-			}
-			
-			if(ItemTransfer.Settings.TransferSounds)
-			{
-				Target.PrecacheScriptSound("UI/LittleReward.wav");
-				Giver.PrecacheScriptSound("UI/BigReward.wav");
-				EmitSoundOn("UI/LittleReward.wav", Target);
-				EmitSoundOn("UI/BigReward.wav", Giver);
-			}
-			
-			if(ItemTransfer.Settings.TransferVocalize)
-			{
-				ItemTransfer.Vocalize(Target, ItemType);
-			}
-			
-			if(ItemTransfer.Settings.TransferNotifies & 4 && Time() >= 60.0)
-			{
-				foreach(player in HelperLib.GetHumans())
-				{
-					local UserLan = Convars.GetClientConvarValue("cl_language", player.GetEntityIndex());
-					local Text;
-					
-					if (UserLan in ItemTransfer.Phrases.Gave)
-						Text = ItemTransfer.Phrases.Gave[UserLan];
-					else 
-						Text = ItemTransfer.Phrases.Gave.english;
-						
-					Text = HelperLib.StringReplace(Text, "{1}", Giver.GetPlayerName());
-					Text = HelperLib.StringReplace(Text, "{3}", Target.GetPlayerName());
-					
-					if(UserLan in ItemTransfer.Phrases[ItemClassname])
-						Text = HelperLib.StringReplace(Text, "{2}", ItemTransfer.Phrases[ItemClassname][UserLan]);
-					else
-						Text = HelperLib.StringReplace(Text, "{2}", ItemTransfer.Phrases[ItemClassname].english);
-					
-					ClientPrint(player, HUD_PRINTTALK, "\x01" + Text);
-				}
-			}
-		}
 	}
 	
 	ItemTable = 
@@ -725,78 +364,540 @@ IncludeScript("EventLib/OnPlayerRunCmd");
 		weapon_defibrillator			= 256
 	}
 	
-	GetItemSlot = function (itemtype)
+	ItemToSlot = 
 	{
-		if(itemtype <= 0)
-			return -1;
-		else if(itemtype <= 2)
-			return 4;
-		else if(itemtype <= 16)
-			return 2;
-		else if(itemtype <= 256)
-			return 3;
-		else
-			return -1;
+		weapon_adrenaline				= 4
+		weapon_pain_pills				= 4
+		weapon_molotov					= 2
+		weapon_pipe_bomb				= 2
+		weapon_vomitjar					= 2
+		weapon_first_aid_kit			= 3
+		weapon_upgradepack_explosive	= 3
+		weapon_upgradepack_incendiary	= 3
+		weapon_defibrillator			= 3
 	}
 	
+	TransferItem = function (Giver, Target, IsFromShove)
+	{
+		if(!Giver.IsSurvivor()  || Giver.IsIncapacitated()  || Giver.IsDead()  || Giver.IsDying()  || Giver.IsDominatedBySpecialInfected()  
+		|| !Target.IsSurvivor() || Target.IsIncapacitated() || Target.IsDead() || Target.IsDying() || Target.IsDominatedBySpecialInfected())
+			return;
+		
+		local ActiveWeapon = Target.GetActiveWeapon();
+		if(ActiveWeapon && ActiveWeapon.GetClassname() == "weapon_chainsaw" && Target.GetButtonMask() & IN_ATTACK)
+			return;
+
+		local TransType = 6;//Swap or Give
+		local ItemType = -1;
+		local Item = Giver.GetActiveWeapon();
+		local ItemName = Item ? Item.GetClassname() : null
+		local Slot = -1;
+		
+		if(ItemName && (ItemName in this.ItemTable))
+			ItemType = this.ItemTable[ItemName];
+
+		if(ItemType == -1 || !(ItemType & this.Settings.TransferTypesHuman))
+		{
+			TransType = 0;
+		}
+		else 
+		{
+			Slot = (ItemName && (ItemName in this.ItemToSlot)) ? this.ItemToSlot[ItemName] : -1;
+			if(::HelperLib.GetPlayerWeaponSlot(Target, Slot))
+				TransType = 2;//Can not give
+			else
+				TransType = 4;//Can not swap
+		}
+
+		local IsFakeTarget = IsPlayerABot(Target) && (this.Settings.TransferIdle || NetProps.GetPropInt(Target, "m_humanSpectatorUserID") < 1);
+		if(TransType == 0 && IsFakeTarget)
+			TransType = 1;
+		
+		if(TransType == 0 || (TransType != 4 && !IsFakeTarget))//Not give and not a valid bot
+			return;
+		
+		//Don't give pills/adrenaline from shoves, the game already does this.
+		//Don't allow medkits to be transferred from shoves, so they can heal others!
+		if(IsFromShove && ((TransType == 4 && ItemType <= 2) ||(TransType == 4 || TransType == 2) && ItemType == 32))
+		{
+			this.NextTransferTime[Giver.GetPlayerUserId()] <- Time() + 0.5;
+			return;
+		}
+		
+		local Dist = (Giver.GetOrigin() - Target.GetOrigin()).Length();
+		if((TransType == 2 || TransType == 4) && Dist <= this.Settings.GiveDistance)
+			this.GivePlayerItem(Giver, Target, Item, Slot, ItemType, TransType);
+		else if (TransType == 1 && Dist <= this.Settings.GrabDistance)
+			this.GivePlayerItem(Giver, Target, Item, Slot, ItemType, TransType);
+	}
+	
+	GivePlayerItem = function (Giver, Target, GiverItem, Slot, ItemType, TransType)
+	{
+		local GiverID = Giver.GetPlayerUserId();
+		local TargetID = Target.GetPlayerUserId();
+		local t = Time();
+		
+		if (GiverID in this.NextTransferTime)
+		{
+			if(t <= this.NextTransferTime[GiverID])
+				return;
+		}
+		
+		this.NextTransferTime[GiverID] <- t + 1.5;
+		
+		if(this.Settings.TimerBotGive && TransType != 1)
+			this.NextTransferTime[TargetID] <- t + this.Settings.TransferTimeout;
+		else
+			this.NextTransferTime[TargetID] <- t + 1.2;
+			
+		if(TransType == 1)//Grab
+		{
+			local GiverInvTable = {};
+			local TargetInvTable = {};
+			local TargetItem;
+			local TargetItemName = "";
+			local GrabAnyItem = false;
+			
+			GetInvTable(Giver, GiverInvTable);
+			GetInvTable(Target, TargetInvTable);
+			
+			foreach(slotname, arr in this.SlotTable)
+			{
+				if(!(slotname in TargetInvTable))
+					continue;
+				if(slotname in GiverInvTable)
+					continue;
+				
+				TargetItem = TargetInvTable[slotname];
+				TargetItemName = TargetItem.GetClassname();
+				
+				if(!(TargetItemName in this.ItemTable))
+					continue;
+				
+				if(!(this.ItemTable[TargetItemName] & this.Settings.TransferTypesHuman))
+					continue;
+				
+				GrabAnyItem = true;
+				
+				this.ItemDropTime[TargetItem.GetEntityIndex()] <- t;
+				::HelperLib.DropItemNoFireEvents(Target, TargetItemName);
+				
+				if (this.Settings.TransferSwitch == 1)
+				{
+					TargetItem.Kill();
+					
+					Giver.GiveItemWithSkin(TargetItemName, 0);
+					Giver.SwitchToItem(TargetItemName);
+					
+					local w = Giver.GetActiveWeapon();
+					FireGameEvent("weapon_given",
+					{
+						userid = Giver.GetPlayerUserId()
+						giver = Target.GetPlayerUserId()
+						weapon = ::WeaponLib.GetWeaponIDFromName(TargetItemName)
+						weaponentid = w ? w.GetEntityIndex() : 0
+					});
+				}
+				else if (this.Settings.TransferSwitch == 2)
+				{
+					local Weapon = Giver.GetActiveWeapon();
+					
+					TargetItem.Kill();
+					Giver.GiveItemWithSkin(TargetItemName, 0);
+					Giver.SwitchToItem(TargetItemName);
+					
+					local w = Giver.GetActiveWeapon();
+					FireGameEvent("weapon_given",
+					{
+						userid = Giver.GetPlayerUserId()
+						giver = Target.GetPlayerUserId()
+						weapon = ::WeaponLib.GetWeaponIDFromName(TargetItemName)
+						weaponentid = w ? w.GetEntityIndex() : 0
+					});
+					
+					if(Weapon)
+					{
+						NetProps.SetPropEntity(Giver, "m_hActiveWeapon", null);
+						Giver.SwitchToItem(Weapon.GetClassname());
+					}
+				}
+				else
+				{
+					DoEntFire("!self", "Use", "", 0.0, Giver, TargetItem);
+					
+					::TimerLib.AddTimer(0.0, function()
+					{
+						if(TargetItem.IsValid() && Target.IsValid() && TargetItem.GetOwnerEntity() == Giver)
+						{
+							FireGameEvent("weapon_given",
+							{
+								userid = Giver.GetPlayerUserId()
+								giver = Target.GetPlayerUserId()
+								weapon = ::WeaponLib.GetWeaponIDFromName(TargetItemName)
+								weaponentid = TargetItem.GetEntityIndex()
+							});
+						}
+						
+						return false;
+					});
+				}
+				
+				break;
+			}
+			
+			if(!GrabAnyItem)
+				return;
+			
+			if(this.Settings.TransferSounds)
+			{
+				EmitSoundOn("UI/LittleReward.wav", Giver);
+			}
+			
+			if(this.Settings.TransferVocalize)
+			{
+				this.Vocalize(Giver, ItemType);
+			}
+			
+			if(this.Settings.TransferNotifies & 1)
+			{
+				local UserLan, Text;
+				local GiverName = Giver.GetPlayerName();
+				local TargetName = Target.GetPlayerName();
+				local ItemNameText; 
+				
+				local FormatPhraseEx = ::PrintLib.FormatPhraseEx.bindenv(::PrintLib);
+				
+				foreach(player in ::HelperLib.GetHumans())
+				{
+					UserLan = Convars.GetClientConvarValue("cl_language", player.GetEntityIndex());
+					
+					ItemNameText = (TargetItemName in this.Phrases) ? FormatPhraseEx(UserLan, this.Phrases[TargetItemName]) : TargetItemName;
+					
+					Text = FormatPhraseEx(UserLan, this.Phrases.Grabbed, GiverName, ItemNameText, TargetName);
+					
+					if(Text != "")
+					{
+						ClientPrint(player, HUD_PRINTTALK, Text);
+					}
+				}
+			}
+		}
+		else if(TransType == 2)//Swap
+		{
+			local GiverItemName = GiverItem.GetClassname();
+			local TargetItem = ::HelperLib.GetPlayerWeaponSlot(Target, Slot);
+			local TargetItemName = TargetItem.GetClassname();
+			
+			this.ItemDropTime[GiverItem.GetEntityIndex()] <- Time();
+			::HelperLib.DropItemNoFireEvents(Giver, GiverItemName);
+			
+			this.ItemDropTime[TargetItem.GetEntityIndex()] <- Time();
+			::HelperLib.DropItemNoFireEvents(Target, TargetItemName);
+			
+			DoEntFire("!self", "Use", "", 0.0, Giver, TargetItem);
+			DoEntFire("!self", "Use", "", 0.0, Target, GiverItem);
+			DoEntFire("!self", "RunScriptCode", format("self.SwitchToItem(\"%s\")", TargetItemName), 0.0, null, Giver);
+			
+			::TimerLib.AddTimer(0.0, function()
+			{
+				if(TargetItem.IsValid() && Target.IsValid() && TargetItem.GetOwnerEntity() == Giver)
+				{
+					FireGameEvent("weapon_given",
+					{
+						userid = Giver.GetPlayerUserId()
+						giver = Target.GetPlayerUserId()
+						weapon = ::WeaponLib.GetWeaponIDFromName(TargetItemName)
+						weaponentid = TargetItem.GetEntityIndex()
+					});
+				}
+				
+				if(GiverItem.IsValid() && Giver.IsValid() && GiverItem.GetOwnerEntity() == Target)
+				{
+					FireGameEvent("weapon_given",
+					{
+						userid = Target.GetPlayerUserId()
+						giver = Giver.GetPlayerUserId()
+						weapon = ::WeaponLib.GetWeaponIDFromName(GiverItemName)
+						weaponentid = GiverItem.GetEntityIndex()
+					});
+				}
+				
+				return false;
+			});
+			
+			if(this.Settings.TransferSounds)
+			{
+				EmitSoundOn("UI/LittleReward.wav", Giver);
+			}
+			
+			if(this.Settings.TransferVocalize)
+			{
+				local TargetItemType = -1;
+				if(TargetItem)
+				{
+					if(TargetItemName in this.ItemTable)
+						TargetItemType = this.ItemTable[TargetItemName];
+				}
+				
+				this.Vocalize(Giver, TargetItemType);
+				this.Vocalize(Target, ItemType);
+			}
+			
+			if(this.Settings.TransferNotifies & 2)
+			{
+				local UserLan, Text;
+				local GiverName = Giver.GetPlayerName();
+				local TargetName = Target.GetPlayerName();
+				local ItemNameText; 
+				
+				local FormatPhraseEx = ::PrintLib.FormatPhraseEx.bindenv(::PrintLib);
+				
+				foreach(player in ::HelperLib.GetHumans())
+				{
+					UserLan = Convars.GetClientConvarValue("cl_language", player.GetEntityIndex());
+					
+					ItemNameText = (GiverItemName in this.Phrases) ? FormatPhraseEx(UserLan, this.Phrases[GiverItemName]) : GiverItemName;
+					
+					Text = FormatPhraseEx(UserLan, this.Phrases.Switched, GiverName, ItemNameText, TargetName);
+					
+					if(Text != "")
+					{
+						ClientPrint(player, HUD_PRINTTALK, Text);
+					}
+					
+					ItemNameText = (TargetItemName in this.Phrases) ? FormatPhraseEx(UserLan, this.Phrases[TargetItemName]) : TargetItemName;
+					
+					Text = FormatPhraseEx(UserLan, this.Phrases.Gave, TargetName, ItemNameText, GiverName);
+					
+					if(Text != "")
+					{
+						ClientPrint(player, HUD_PRINTTALK, Text);
+					}
+				}
+			}
+		}
+		else if(TransType == 4)//Give
+		{
+			local GiverItemName = GiverItem.GetClassname();
+			
+			this.ItemDropTime[GiverItem.GetEntityIndex()] <- Time();
+			::HelperLib.DropItemNoFireEvents(Giver, GiverItemName);
+			
+			if (this.Settings.TransferSwitch == 1)
+			{
+				GiverItem.Kill();
+				
+				Target.GiveItemWithSkin(GiverItemName, 0);
+				Target.SwitchToItem(GiverItemName);
+				
+				local w = Target.GetActiveWeapon();
+				FireGameEvent("weapon_given",
+				{
+					userid = Target.GetPlayerUserId()
+					giver = Giver.GetPlayerUserId()
+					weapon = ::WeaponLib.GetWeaponIDFromName(GiverItemName)
+					weaponentid = w.GetEntityIndex()
+				});
+			}
+			else if (this.Settings.TransferSwitch == 2)
+			{
+				local Weapon = Target.GetActiveWeapon();
+				
+				GiverItem.Kill();
+				
+				Target.GiveItemWithSkin(GiverItemName, 0);
+				Target.SwitchToItem(GiverItemName);
+				
+				local w = Target.GetActiveWeapon();
+				FireGameEvent("weapon_given",
+				{
+					userid = Target.GetPlayerUserId()
+					giver = Giver.GetPlayerUserId()
+					weapon = ::WeaponLib.GetWeaponIDFromName(GiverItemName)
+					weaponentid = w.GetEntityIndex()
+				});
+				
+				if(Weapon)
+				{
+					NetProps.SetPropEntity(Target, "m_hActiveWeapon", null);
+					Target.SwitchToItem(Weapon.GetClassname());
+				}
+			}
+			else
+			{
+				DoEntFire("!self", "Use", "", 0.0, Target, GiverItem);
+				
+				::TimerLib.AddTimer(0.0, function()
+				{
+					if(GiverItem.IsValid() && Giver.IsValid() && GiverItem.GetOwnerEntity() == Target)
+					{
+						FireGameEvent("weapon_given",
+						{
+							userid = Target.GetPlayerUserId()
+							giver = Giver.GetPlayerUserId()
+							weapon = ::WeaponLib.GetWeaponIDFromName(GiverItemName)
+							weaponentid = GiverItem.GetEntityIndex()
+						});
+					}
+					
+					return false;
+				});
+			}
+			
+			if(this.Settings.TransferSounds)
+			{
+				EmitSoundOn("UI/LittleReward.wav", Target);
+				EmitSoundOn("UI/BigReward.wav", Giver);
+			}
+			
+			if(this.Settings.TransferVocalize)
+			{
+				this.Vocalize(Target, ItemType);
+			}
+			
+			if(this.Settings.TransferNotifies & 4)
+			{
+				local UserLan, Text;
+				local GiverName = Giver.GetPlayerName();
+				local TargetName = Target.GetPlayerName();
+				local ItemNameText; 
+				
+				local FormatPhraseEx = ::PrintLib.FormatPhraseEx.bindenv(::PrintLib);
+				
+				foreach(player in ::HelperLib.GetHumans())
+				{
+					UserLan = Convars.GetClientConvarValue("cl_language", player.GetEntityIndex());
+					
+					ItemNameText = (GiverItemName in this.Phrases) ? FormatPhraseEx(UserLan, this.Phrases[GiverItemName]) : GiverItemName;
+					
+					Text = FormatPhraseEx(UserLan, this.Phrases.Gave, GiverName, ItemNameText, TargetName);
+					
+					if(Text != "")
+					{
+						ClientPrint(player, HUD_PRINTTALK, Text);
+					}
+				}
+			}
+		}
+	}
+	
+	/*
+	weapon_adrenaline				= 1
+	weapon_pain_pills				= 2
+	weapon_molotov					= 4
+	weapon_pipe_bomb				= 8
+	weapon_vomitjar					= 16
+	weapon_first_aid_kit			= 32
+	weapon_upgradepack_explosive	= 64
+	weapon_upgradepack_incendiary	= 128
+	weapon_defibrillator			= 256
+	*/
 	VocalizeTable =
 	{
 		Nick = 
 		{
-			Pipe = ["takepipebomb01", "takepipebomb02"]
-			Molo = ["takemolotov01", "takemolotov02"]
-			Kit = ["takefirstaid01", "takefirstaid02", "takefirstaid03", "takefirstaid04", "takefirstaid05"]
+			[1] = ["Adrenaline02"],
+			[2] = ["TakePills01", "TakePills02", "TakePills03", "TakePills04"],
+			[4] = ["TakeMolotov01", "TakeMolotov02"],
+			[8] = ["TakePipeBomb01", "TakePipeBomb02"],
+			[16] = ["BoomerJar04", "BoomerJar07"],
+			[32] = ["TakeFirstAid01", "TakeFirstAid02", "TakeFirstAid03", "TakeFirstAid04", "TakeFirstAid05"],
+			[64] = ["ExplosiveAmmo03"],
+			[128] = ["IncendAmmo02"],
+			[256] = ["Defibrillator03", "Defibrillator05"],
 		}
 		Coach = 
 		{
-			Pipe = ["takepipebomb01", "takepipebomb02", "takepipebomb03"]
-			Molo = ["takemolotov01", "takemolotov02"]
-			Kit = ["takefirstaid01", "takefirstaid02", "takefirstaid03"]
+			[1] = ["Adrenaline02"],
+			[2] = ["TakePills01", "TakePills02", "TakePills03", "TakePills04", "TakePills05", "TakePills06"],
+			[4] = ["TakeMolotov01", "TakeMolotov02"],
+			[8] = ["TakePipeBomb01", "TakePipeBomb02", "TakePipeBomb03"],
+			[16] = ["BoomerJar02", "BoomerJar03", "BoomerJar06", "BoomerJar08"],
+			[32] = ["TakeFirstAid01", "TakeFirstAid02", "TakeFirstAid03"],
+			[64] = ["ExplosiveAmmo03"],
+			[128] = ["IncendAmmo02"],
+			[256] = ["Defibrillator03", "Defibrillator04"],
 		}
 		Ellis = 
 		{
-			Pipe = ["takepipebomb01", "takepipebomb02", "takepipebomb03"]
-			Molo = ["takemolotov01", "takemolotov02", "takemolotov03", "takemolotov04", "takemolotov05", "takemolotov06", "takemolotov07", "takemolotov08"]
-			Kit = ["takefirstaid01", "takefirstaid02", "takefirstaid03", "takefirstaid04"]
+			[1] = ["Adrenaline02"],
+			[2] = ["TakePills01", "TakePills02", "TakePills03"],
+			[4] = ["TakeMolotov01", "TakeMolotov02", "TakeMolotov03", "TakeMolotov04", "TakeMolotov05", "TakeMolotov06", "TakeMolotov07", "TakeMolotov08"],
+			[8] = ["TakePipeBomb01", "TakePipeBomb02", "TakePipeBomb03"],
+			[16] = ["BoomerJar06", "BoomerJar07", "BoomerJar16", "BoomerJar17", "BoomerJar25"],
+			[32] = ["TakeFirstAid01", "TakeFirstAid02", "TakeFirstAid03", "TakeFirstAid04"],
+			[64] = ["ExplosiveAmmo05", "ExplosiveAmmo06"],
+			[128] = ["IncendAmmo04", "IncendAmmo05"],
+			[256] = ["Defibrillator05", "Defibrillator06"],
 		}
 		Rochelle =
 		{
-			Pipe = ["takepipebomb01", "takepipebomb02"]
-			Molo = ["takemolotov01", "takemolotov02", "takemolotov03", "takemolotov04"]
-			Kit = ["takefirstaid01", "takefirstaid02", "takefirstaid03"]
+			[1] = ["Adrenaline02"],
+			[2] = ["TakePills01", "TakePills02", "TakePills03",  "TakePills04"],
+			[4] = ["TakeMolotov01", "TakeMolotov02", "TakeMolotov03", "TakeMolotov04"],
+			[8] = ["TakePipeBomb01", "TakePipeBomb02"],
+			[16] = ["BoomerJar05", "BoomerJar06"],
+			[32] = ["TakeFirstAid01", "TakeFirstAid02", "TakeFirstAid03"],
+			[64] = ["ExplosiveAmmo06"],
+			[128] = ["IncendAmmo04"],
+			[256] = ["Defibrillator04", "Defibrillator05"],
 		}
 		Bill = 
 		{
-			Pipe = ["TakePipeBomb01", "TakePipeBomb02", "TakePipeBomb03", "TakePipeBomb04"]
-			Molo = ["TakeMolotov01", "TakeMolotov02", "TakeMolotov03"]
-			Kit = ["TakeFirstAid01", "TakeFirstAid02", "TakeFirstAid03"]
+			[1] = ["TakePills01", "TakePills03"],
+			[2] = ["TakePills01", "TakePills02", "TakePills03"],
+			[4] = ["TakeMolotov01", "TakeMolotov02", "TakeMolotov03"],
+			[8] = ["TakePipeBomb01", "TakePipeBomb02", "TakePipeBomb03", "TakePipeBomb04"],
+			[16] = ["TakePipeBomb04"],
+			[32] = ["TakeFirstAid01", "TakeFirstAid02", "TakeFirstAid03"],
+			[64] = ["TakeMolotov03"],
+			[128] = ["GnericWeaponPickup03", "NiceJob08", "NiceShot14", "Yes03", "Yes04"],
+			[256] = ["TakePills01", "TakePills03"],
 		}
 		Francis = 
 		{
-			Pipe = ["TakePipeBomb01", "TakePipeBomb02", "TakePipeBomb03", "TakePipeBomb04", "TakePipeBomb05"]
-			Molo = ["TakeMolotov01", "TakeMolotov02", "TakeMolotov03"]
-			Kit = ["TakeFirstAid01", "TakeFirstAid02", "TakeFirstAid03", "TakeFirstAid04"]
+			[1] = ["TakePills01"],
+			[2] = ["TakePills01", "TakePills02", "TakePills03"],
+			[4] = ["TakeMolotov01", "TakeMolotov02", "TakeMolotov03"],
+			[8] = ["TakePipeBomb01", "TakePipeBomb02", "TakePipeBomb03", "TakePipeBomb04", "TakePipeBomb05"],
+			//[16] = [],
+			[32] = ["TakeFirstAid01", "TakeFirstAid02", "TakeFirstAid03", "TakeFirstAid04"],
+			[64] = ["TakePipeBomb04", "TakePipeBomb05"],
+			[256] = ["TakePills01"],
+			[128] = ["NiceJob01", "NiceJob02", "NiceJob07", "NiceJob14", "NiceJob17"],
 		}
 		Louis = 
 		{
-			Pipe = ["TakePipeBomb01", "TakePipeBomb02", "TakePipeBomb03", "takepipebomb05"]
-			Molo = ["TakeMolotov01", "TakeMolotov02", "TakeMolotov03"]
-			Kit = ["TakeFirstAid01", "TakeFirstAid02", "TakeFirstAid03"]
+			[1] = ["TakePills01"],
+			[2] = ["TakePills01", "TakePills02"],
+			[4] = ["TakeMolotov01", "TakeMolotov02", "TakeMolotov03"],
+			[8] = ["TakePipeBomb01", "TakePipeBomb02", "TakePipeBomb03", "TakePipeBomb05"],
+			[16] = ["GenericResponses23"],
+			[32] = ["TakeFirstAid01", "TakeFirstAid02", "TakeFirstAid03"],
+			[64] = ["TakePipeBomb01"],
+			[128] = ["ReactionPositive05", "ReactionPositive06", "ReactionPositive07", "ReactionPositive09", "ReactionPositive10"],
+			[256] = ["TakePills01"],
 		}
 		Zoey = 
 		{
-			Pipe = ["TakePipeBomb02", "takepipebomb04"]
-			Molo = ["TakeMolotov02", "takemolotov04", "takemolotov05", "takemolotov07"]
-			Kit = ["TakeFirstAid01", "TakeFirstAid02", "TakeFirstAid03", "takefirstaid05"]
+			[1] = ["TakePills03", "TakePills06"],
+			[2] = ["Generic20", "TakePills01", "TakePills03", "TakePills05", "TakePills06"],
+			[4] = ["TakeMolotov02", "TakeMolotov04", "TakeMolotov05", "TakeMolotov07"],
+			[8] = ["TakePipeBomb02", "TakePipeBomb04"],
+			[16] = ["TakePipeBomb04"],
+			[32] = ["TakeFirstAid01", "TakeFirstAid02", "TakeFirstAid03", "TakeFirstAid05"],
+			[24] = ["TakePipeBomb04"],
+			[128] = ["Hurrah04", "Hurrah08", "Hurrah11", "NiceJob01", "NiceJob18", "NiceJob36", "NiceJob48", "NiceJob51", "NiceJob57", "NiceShot08", "NiceShot16", "PositiveNoise14", "ReactionNegativeSpecial11", "YouAreWelcome16"],
+			[256] = ["TakePills03", "TakePills06"],
 		}
 	}
 	
-	CharNameToModelName =
+	CharNameToTalkerName =
 	{
-		Nick = "gambler"
-		Rochelle = "producer"
-		Coach = "coach"
-		Ellis = "mechanic"
+		Nick = "Gambler"
+		Rochelle = "Producer"
+		Coach = "Coach"
+		Ellis = "Mechanic"
 		Bill = "NamVet"
 		Zoey = "TeenGirl"
 		Francis = "Biker"
@@ -805,231 +906,246 @@ IncludeScript("EventLib/OnPlayerRunCmd");
 	
 	Vocalize = function (Player, Type)
 	{
-		if(!ItemTransfer.Settings.TransferVocalize || Time() < ItemTransfer.Settings.TransferVocalize)
-			return;
-		
-		if(Type != 4 && Type != 8 && Type != 32)//molotov, pipe, medkit
-			return;
-
 		local CharName = GetCharacterDisplayName(Player);
-		local Vocal = "";
-		local Model = "";
-		if(CharName in ItemTransfer.VocalizeTable)
-		{
-			if(Type == 4)//molotov
-				Vocal = ItemTransfer.VocalizeTable[CharName].Molo[RandomInt(0, ItemTransfer.VocalizeTable[CharName].Molo.len()-1)];
-			else if (Type == 8)//pipe
-				Vocal = ItemTransfer.VocalizeTable[CharName].Pipe[RandomInt(0, ItemTransfer.VocalizeTable[CharName].Pipe.len()-1)];
-			else if (Type == 32)//medkit
-				Vocal = ItemTransfer.VocalizeTable[CharName].Kit[RandomInt(0, ItemTransfer.VocalizeTable[CharName].Kit.len()-1)];
-				
-			Model = ItemTransfer.CharNameToModelName[CharName];
-			
-			Player.PlayScene(format("scenes/%s/%s.vcd", Model, Vocal), 0.1);
-		}
+		if(!(CharName in this.VocalizeTable) || !(CharName in this.CharNameToTalkerName))
+			return;
+		if(!(Type in this.VocalizeTable[CharName]))
+			return;
+		
+		local scenes = this.VocalizeTable[CharName][Type];
+		local vocal = scenes[RandomInt(0, scenes.len()-1)];
+		local name = this.CharNameToTalkerName[CharName];
+		
+		Player.PlayScene(format("scenes/%s/%s.vcd", name, vocal), 0.1);
 	}
 	
-	UpdateSurvivorTable = function()
+	Humans = []
+	Bots = []
+	GiveIndex = 0
+	GrabIndex = 0
+	
+	UpdateSurvivors = function()
 	{
-		ItemTransfer.SurvivorTable <- {};
+		this.Humans.clear();
+		this.Bots.clear();
 		
-		local index = 0;
-		local player = null;
-		while(player = Entities.FindByClassname(player, "player"))
+		local player;
+		for(local i = 1; i <= MaxClients; i++)
 		{
-			if(player.IsSurvivor())
+			player = PlayerInstanceFromIndex(i);
+			if(player && player.IsSurvivor())
 			{
-				ItemTransfer.SurvivorTable[index] <- player.GetPlayerUserId();
-				index++;
+				if(IsPlayerABot(player))
+				{
+					this.Bots.append(player.GetPlayerUserId());
+				}
+				else
+				{
+					this.Humans.append(player.GetPlayerUserId());
+				}
 			}
 		}
 		
 		return false;
-	}
-	
-	SurvivorTable = {}
-	
-	UpdateBotTable = function()
-	{
-		ItemTransfer.BotTable <- {};
-		
-		local index = 0;
-		local player = null;
-		while(player = Entities.FindByClassname(player, "player"))
-		{
-			if(IsPlayerABot(player) && player.IsSurvivor())
-			{
-				ItemTransfer.BotTable[index] <- player.GetPlayerUserId();
-				index++;
-			}
-		}
-		
-		return false;
-	}
-	
-	BotTable = {}
-	BotCount =
-	{
-		Grab = 0
-		Give = 0
 	}
 	
 	BotGiveScanner = function()
 	{
-		if(Director.IsPlayingIntro() || !ItemTransfer.BotTable.len())
+		if(Director.IsPlayingIntro() || !(0 in this.Bots))
 			return true;
 			
 		local BotID = 0;
-		if(ItemTransfer.BotCount.Give in ItemTransfer.BotTable)
+		if(this.GiveIndex in this.Bots)
 		{
-			BotID = ItemTransfer.BotTable[ItemTransfer.BotCount.Give];
-			ItemTransfer.BotCount.Give++;
+			BotID = this.Bots[this.GiveIndex];
+			this.GiveIndex++;
 		}
 		else
 		{
-			BotID = ItemTransfer.BotTable[0];
-			ItemTransfer.BotCount.Give = 0;
-		}
-		
-		if(!BotID)
-		{
-			ItemTransfer.UpdateBotTable();
-			return true;
-		}	
-			
-		local CurrentTime = Time();
-		
-		if (BotID in ItemTransfer.NextTransferTime)
-		{
-			if(CurrentTime <= ItemTransfer.NextTransferTime[BotID])
-				return true;
+			BotID = this.Bots[0];
+			this.GiveIndex = 0;
 		}
 		
 		local Bot = GetPlayerFromUserID(BotID);
 		if(!Bot)
 		{
-			ItemTransfer.UpdateBotTable();
+			this.UpdateSurvivors();
 			return true;
-		}
-		if(Bot.IsDying() || Bot.IsDead() || Bot.IsIncapacitated() || Bot.IsHangingFromLedge())
-			return true;
-		if(HelperLib.GetCurrentUseAction(Bot) == UseAction_Healing)
-			return true;
+		}	
+			
+		local t = Time();
 		
-		local InvTable = {};
-		GetInvTable(Bot, InvTable);
-		local HumanInvTable = {};
-		local Item = null;
-		local ItemType = 0;
-		local ItemClassname = "";
-		
-		foreach(slotname, weaponarray in ItemTransfer.SlotTable)
+		if(BotID in this.NextTransferTime)
 		{
-			if (!(slotname in InvTable))
+			if(t <= this.NextTransferTime[BotID])
+				return true;
+		}
+		
+		if(!Bot.IsSurvivor() || Bot.IsDead() || Bot.IsDying() || Bot.IsIncapacitated() || Bot.IsImmobilized() || Bot.IsDominatedBySpecialInfected())
+			return true;
+		
+		local BotInvTable = {};
+		GetInvTable(Bot, BotInvTable);
+		
+		local player, weapon;
+		local HumanInvTable = {};
+		
+		local Item;
+		local ItemType;
+		local ItemClassname;
+		
+		local humans = null;
+		
+		foreach(slotname, arr in this.SlotTable)
+		{
+			if (!(slotname in BotInvTable))
 				continue;
 			
-			Item = InvTable[slotname];
+			Item = BotInvTable[slotname];
 			ItemClassname = Item.GetClassname();
 				
-			if (ItemClassname in ItemTransfer.ItemTable)
-				ItemType = ItemTransfer.ItemTable[ItemClassname];
+			if (ItemClassname in this.ItemTable)
+				ItemType = this.ItemTable[ItemClassname];
 			else 
 				continue;
 				
-			if (!(ItemType & ItemTransfer.Settings.TransferTypesGive))
+			if (!(ItemType & this.Settings.TransferTypesGive))
 				continue;
 			
-			foreach(idx, PlayerID in ItemTransfer.SurvivorTable)
+			if(humans == null)
 			{
-				local player = GetPlayerFromUserID(PlayerID);
-				if(!player)
-					continue;
-				if(IsPlayerABot(player) || !player.IsSurvivor() || player.IsDying() || player.IsDead() || player.IsIncapacitated() || player.IsHangingFromLedge())
-					continue;
-				
-				local ActiveWeapon = player.GetActiveWeapon();
-				if(ActiveWeapon && ActiveWeapon.GetClassname() == "weapon_chainsaw" && player.GetButtonMask() & IN_ATTACK)
-					continue;
-				
-				if (PlayerID in ItemTransfer.NextTransferTime)
+				humans = [];
+				foreach(idx, userid in this.Humans)
 				{
-					if(CurrentTime <= ItemTransfer.NextTransferTime[PlayerID])
-						return true;
+					player = GetPlayerFromUserID(userid);
+					if(!player)
+						continue;
+					if(IsPlayerABot(player) || !player.IsSurvivor() || player.IsDead() || player.IsDying() || player.IsIncapacitated() || player.IsImmobilized() || player.IsDominatedBySpecialInfected())
+						continue;
+					
+					weapon = player.GetActiveWeapon();
+					if(weapon && weapon.GetClassname() == "weapon_chainsaw" && player.GetButtonMask() & IN_ATTACK)
+						continue;
+					
+					if(userid in this.NextTransferTime)
+					{
+						if(t <= this.NextTransferTime[userid])
+							return true;
+					}
+					
+					humans.append(player);
 				}
-				
+			}
+			
+			foreach(idx, player in humans)
+			{
+				HumanInvTable.clear();
 				GetInvTable(player, HumanInvTable);
 				
-				if (slotname in HumanInvTable)
+				if(slotname in HumanInvTable)
 					continue;
-				if((Bot.GetOrigin() - player.GetOrigin()).Length() > ItemTransfer.Settings.GiveDistance)
+				if((Bot.GetOrigin() - player.GetOrigin()).Length() > this.Settings.GiveDistance)
 					continue;
 					
-				ItemTransfer.ItemDropTime[Item.GetEntityIndex()] <- Time();
-				HelperLib.DropItemNoFireEvents(Bot, ItemClassname);
+				this.ItemDropTime[Item.GetEntityIndex()] <- Time();
+				::HelperLib.DropItemNoFireEvents(Bot, ItemClassname);
 				
 				if (ItemTransfer.Settings.TransferSwitch == 1)
 				{
 					Item.Kill();
-					player.GiveItemWithSkin(ItemClassname, 0);
 					
+					player.GiveItemWithSkin(ItemClassname, 0);
 					player.SwitchToItem(ItemClassname);
+					
+					local w = player.GetActiveWeapon();
+					FireGameEvent("weapon_given",
+					{
+						userid = player.GetPlayerUserId()
+						giver = Bot.GetPlayerUserId()
+						weapon = ::WeaponLib.GetWeaponIDFromName(ItemClassname)
+						weaponentid = w.GetEntityIndex()
+					});
 				}
 				else if (ItemTransfer.Settings.TransferSwitch == 2)
 				{
-					local TargetActiveWeapon = player.GetActiveWeapon();
-					
 					Item.Kill();
-					player.GiveItemWithSkin(ItemClassname, 0);
 					
+					player.GiveItemWithSkin(ItemClassname, 0);
 					player.SwitchToItem(ItemClassname);
 					
-					if(TargetActiveWeapon)
-						player.SwitchToItem(TargetActiveWeapon.GetClassname());
+					local w = player.GetActiveWeapon();
+					FireGameEvent("weapon_given",
+					{
+						userid = player.GetPlayerUserId()
+						giver = Bot.GetPlayerUserId()
+						weapon = ::WeaponLib.GetWeaponIDFromName(ItemClassname)
+						weaponentid = w.GetEntityIndex()
+					});
+					
+					if(weapon)
+					{
+						NetProps.SetPropEntity(player, "m_hActiveWeapon", null);
+						player.SwitchToItem(weapon.GetClassname());
+					}
 				}
 				else
 				{
-					//Item.SetOrigin(player.GetCenter());
 					DoEntFire("!self", "Use", "", 0.0, player, Item);
+					
+					::TimerLib.AddTimer(0.0, function(args)
+					{
+						if(args.item.IsValid() && args.bot.IsValid() && args.item.GetOwnerEntity() == args.player)
+						{
+							FireGameEvent("weapon_given",
+							{
+								userid = args.player.GetPlayerUserId()
+								giver = args.bot.GetPlayerUserId()
+								weapon = ::WeaponLib.GetWeaponIDFromName(args.name)
+								weaponentid = args.item.GetEntityIndex()
+							});
+						}
+						
+						return false;
+					}, {bot = Bot, player = player, item = Item, name = ItemClassname});
 				}
 				
-				if(ItemTransfer.Settings.TransferSounds)
+				if(this.Settings.TransferSounds)
 				{
-					player.PrecacheScriptSound("UI/LittleReward.wav");
-					Bot.PrecacheScriptSound("UI/BigReward.wav");
 					EmitSoundOn("UI/LittleReward.wav", player);
 					EmitSoundOn("UI/BigReward.wav", Bot);
 				}
 				
-				if(ItemTransfer.Settings.TransferVocalize)
+				if(this.Settings.TransferVocalize)
 				{
-					ItemTransfer.Vocalize(player, ItemType);
+					this.Vocalize(player, ItemType);
 				}
 				
-				if(ItemTransfer.Settings.TransferNotifies & 4 && Time() >= 60.0)
+				if(this.Settings.TransferNotifies & 4)
 				{
-					foreach(human in HelperLib.GetHumans())
+					local UserLan, Text;
+					local GiverName = Bot.GetPlayerName();
+					local TargetName = player.GetPlayerName();
+					local ItemNameText;
+					
+					local FormatPhraseEx = ::PrintLib.FormatPhraseEx.bindenv(::PrintLib);
+					
+					foreach(player in ::HelperLib.GetHumans())
 					{
-						local UserLan = Convars.GetClientConvarValue("cl_language", human.GetEntityIndex());
-						local Text;
+						UserLan = Convars.GetClientConvarValue("cl_language", player.GetEntityIndex());
 						
-						if (UserLan in ItemTransfer.Phrases.Gave)
-							Text = ItemTransfer.Phrases.Gave[UserLan];
-						else 
-							Text = ItemTransfer.Phrases.Gave.english;
-							
-						Text = HelperLib.StringReplace(Text, "{1}", Bot.GetPlayerName());
-						Text = HelperLib.StringReplace(Text, "{3}", player.GetPlayerName());
+						ItemNameText = (ItemClassname in this.Phrases) ? FormatPhraseEx(UserLan, this.Phrases[ItemClassname]) : ItemClassname;
 						
-						if(UserLan in ItemTransfer.Phrases[ItemClassname])
-							Text = HelperLib.StringReplace(Text, "{2}", ItemTransfer.Phrases[ItemClassname][UserLan]);
-						else
-							Text = HelperLib.StringReplace(Text, "{2}", ItemTransfer.Phrases[ItemClassname].english);
+						Text = FormatPhraseEx(UserLan, this.Phrases.Gave, GiverName, ItemNameText, TargetName);
 						
-						ClientPrint(human, HUD_PRINTTALK, "\x01" + Text);
+						if(Text != "")
+						{
+							ClientPrint(player, HUD_PRINTTALK, Text);
+						}
 					}
 				}
 				
-				ItemTransfer.NextTransferTime[BotID] <- CurrentTime + 1.5;
+				this.NextTransferTime[player.GetPlayerUserId()] <- t + 0.5;
+				this.NextTransferTime[BotID] <- t + 3.0;
 				break;
 			}
 		}
@@ -1039,161 +1155,164 @@ IncludeScript("EventLib/OnPlayerRunCmd");
 	
 	BotGrabScanner = function()
 	{
-		if(Director.IsPlayingIntro() || !ItemTransfer.BotTable.len())
+		if(Director.IsPlayingIntro() || !(0 in this.Bots))
 			return true;
 			
 		local BotID = 0;
-		if(ItemTransfer.BotCount.Grab in ItemTransfer.BotTable)
+		if(this.GrabIndex in this.Bots)
 		{
-			BotID = ItemTransfer.BotTable[ItemTransfer.BotCount.Grab];
-			ItemTransfer.BotCount.Grab++;
+			BotID = this.Bots[this.GrabIndex];
+			this.GrabIndex++;
 		}
 		else
 		{
-			BotID = ItemTransfer.BotTable[0];
-			ItemTransfer.BotCount.Grab = 0;
-		}
-		
-		if(!BotID)
-		{
-			ItemTransfer.UpdateBotTable();
-			return true;
-		}	
-		
-		local CurrentTime = Time();
-		
-		if (BotID in ItemTransfer.NextTransferTime)
-		{
-			if(CurrentTime <= ItemTransfer.NextTransferTime[BotID])
-				return true;
+			BotID = this.Bots[0];
+			this.GrabIndex = 0;
 		}
 		
 		local Bot = GetPlayerFromUserID(BotID);
 		if(!Bot)
 		{
-			ItemTransfer.UpdateBotTable();
+			this.UpdateSurvivors();
 			return true;
+		}	
+		
+		local t = Time();
+		
+		if(BotID in this.NextTransferTime)
+		{
+			if(t <= this.NextTransferTime[BotID])
+				return true;
 		}
-		if(Bot.IsDying() || Bot.IsDead() || Bot.IsIncapacitated() || Bot.IsHangingFromLedge())
-			return true;
-		if(HelperLib.GetCurrentUseAction(Bot) == UseAction_Healing)
+		
+		if(!Bot.IsSurvivor() || Bot.IsDead() || Bot.IsDying() || Bot.IsIncapacitated() || Bot.IsImmobilized() || Bot.IsDominatedBySpecialInfected())
 			return true;
 		
+		local pos = Bot.GetOrigin();
 		local InvTable = {};
 		GetInvTable(Bot, InvTable);
 		local Item = null;
-		local ItemType = 0;
-		local ItemIndex = 0;
-		local ItemName = "";
+		local ItemIndex;
+		local ItemType;
+		local ItemName;
 		
-		local NearItems = [];
+		local Count = 0;
+		local WeaponNames = {};
+		local NearItems = {};
 		
-		foreach(slotname, weaponarray in ItemTransfer.SlotTable)
+		local GetWeaponNameFromID = ::WeaponLib.GetWeaponNameFromID.bindenv(::WeaponLib);
+		local CanSeeOtherEntity = ::HelperLib.CanSeeOtherEntity.bindenv(::HelperLib);
+		local slot;
+		
+		foreach(slotname, weaponarray in this.SlotTable)
 		{
-			if (slotname in InvTable)
+			if(slotname in InvTable)
 				continue;
 			
-			foreach(idx, weaponname in weaponarray)
+			foreach(i, w in weaponarray)
 			{
-				if (!(ItemTransfer.ItemTable[weaponname] & ItemTransfer.Settings.TransferTypesGrab))
+				WeaponNames[w] <- slotname;
+				Count++;
+			}
+		}
+		
+		if(Count <= 0)
+			return true;
+		
+		Count = 0;
+		
+		while(Item = Entities.FindByClassnameWithin(Item, "weapon_*", pos, this.Settings.GrabDistance))
+		{
+			if(Item.GetOwnerEntity())
+				continue;
+			
+			ItemIndex = Item.GetEntityIndex();
+			if(ItemIndex in this.ItemDropTime)
+			{
+				if(t - this.ItemDropTime[ItemIndex] <= this.Settings.TransferTimeout)
 					continue;
-				
-				if(!NearItems.len())
-				{
-					Item = null;
-					while (Item = Entities.FindByClassnameWithin(Item, "weapon_*", Bot.GetOrigin(), ItemTransfer.Settings.GrabDistance))
-					{
-						if(HelperLib.GetOwner(Item) || !HelperLib.CanSeeOtherEntity(Bot, Item))
-							continue;
-						
-						ItemIndex = Item.GetEntityIndex();
-						if(ItemIndex in ItemTransfer.ItemDropTime)
-						{
-							if(CurrentTime - ItemTransfer.ItemDropTime[ItemIndex] <= ItemTransfer.Settings.TransferTimeout)
-								continue;
-						}
-						
-						if(NetProps.HasProp(Item, "m_itemCount"))
-						{
-							if(NetProps.GetPropInt(Item, "m_itemCount") <= 0)
-							{
-								if(NetProps.HasProp(Item, "m_spawnflags"))
-								{
-									if(!(NetProps.GetPropInt(Item, "m_spawnflags") & 8))
-									{
-										continue;
-									}
-								}
-								else
-									continue;
-							}
-						}
-						
-						ItemName = HelperLib.StringReplace(Item.GetClassname(), "_spawn", "");
-						if (ItemName in ItemTransfer.ItemTable)
-							ItemType = ItemTransfer.ItemTable[ItemName];
-						else 
-							continue;
-						
-						NearItems.append({item = Item, name = ItemName, type = ItemType});
-					}
-					
-					if(!NearItems.len())
-						return true;
-				}
-				
-				foreach(idx, tbl in NearItems)
-				{
-					if(tbl.name != weaponname)
-						continue;
-					
-					Item = tbl.item;
-					ItemType = tbl.type;
-					
-					local ActiveWeapon = Bot.GetActiveWeapon();
-					
-					DoEntFire("!self", "Use", "", 0.0, Bot, Item);
-					
-					if(ActiveWeapon)
-						Bot.SwitchToItem(ActiveWeapon.GetClassname());
-					
-					if(ItemTransfer.Settings.TransferVocalize)
-					{
-						ItemTransfer.Vocalize(Bot, ItemType);
-					}
-					
-					if(ItemTransfer.Settings.TransferNotifies & 1 && Time() >= 60.0)
-					{
-						foreach(human in HelperLib.GetHumans())
-						{
-							local UserLan = Convars.GetClientConvarValue("cl_language", human.GetEntityIndex());
-							local Text;
-							
-							if (UserLan in ItemTransfer.Phrases.BotGrabbed)
-								Text = ItemTransfer.Phrases.BotGrabbed[UserLan];
-							else 
-								Text = ItemTransfer.Phrases.BotGrabbed.english;
-								
-							Text = HelperLib.StringReplace(Text, "{1}", Bot.GetPlayerName());
-							
-							if(UserLan in ItemTransfer.Phrases[weaponname])
-								Text = HelperLib.StringReplace(Text, "{2}", ItemTransfer.Phrases[weaponname][UserLan]);
-							else
-								Text = HelperLib.StringReplace(Text, "{2}", ItemTransfer.Phrases[weaponname].english);
-							
-							ClientPrint(human, HUD_PRINTTALK, "\x01" + Text);
-						}
-					}
-					
-					break;
-				}
-				
-				if(Item)
-					return true;
 			}
 			
-			if(Item)
-				return true;
+			if(NetProps.HasProp(Item, "m_weaponID"))
+			{
+				if(NetProps.GetPropInt(Item, "m_itemCount") <= 0)
+				{
+					if(!(NetProps.GetPropInt(Item, "m_spawnflags") & 8))
+					{
+						continue;
+					}
+				}
+				
+				ItemName = GetWeaponNameFromID(NetProps.GetPropInt(Item, "m_weaponID"));
+			}
+			else
+			{
+				ItemName = Item.GetClassname();
+			}
+			
+			if(!(ItemName in WeaponNames))
+				continue;
+			
+			slot = WeaponNames[ItemName];
+			if(slot in NearItems)
+				continue;
+			
+			if(ItemName in this.ItemTable)
+				ItemType = this.ItemTable[ItemName];
+			else 
+				continue;
+			
+			if(!CanSeeOtherEntity(Bot, Item))
+				continue;
+			
+			NearItems[slot] <- {item = Item, name = ItemName, type = ItemType};
+			Count++;
+		}
+		
+		if(Count <= 0)
+			return true;
+		
+		this.NextTransferTime[BotID] <- t + 1.5;
+		
+		local humans;
+		if(this.Settings.TransferNotifies & 1)
+			humans = ::HelperLib.GetHumans();
+		
+		foreach(slotname, tbl in NearItems)
+		{
+			Item = tbl.item;
+			ItemName = tbl.name;
+			ItemType = tbl.type;
+			
+			DoEntFire("!self", "Use", "", 0.0, Bot, Item);
+			
+			if(this.Settings.TransferVocalize)
+			{
+				this.Vocalize(Bot, ItemType);
+			}
+			
+			if(this.Settings.TransferNotifies & 1)
+			{
+				local UserLan, Text;
+				local TargetName = Bot.GetPlayerName();
+				local ItemNameText; 
+				
+				local FormatPhraseEx = ::PrintLib.FormatPhraseEx.bindenv(::PrintLib);
+				
+				foreach(player in humans)
+				{
+					UserLan = Convars.GetClientConvarValue("cl_language", player.GetEntityIndex());
+					
+					ItemNameText = (ItemName in this.Phrases) ? FormatPhraseEx(UserLan, this.Phrases[ItemName]) : ItemName;
+					
+					Text = FormatPhraseEx(UserLan, this.Phrases.BotGrabbed, TargetName, ItemNameText);
+					
+					if(Text != "")
+					{
+						ClientPrint(player, HUD_PRINTTALK, Text);
+					}
+				}
+			}
 		}
 		
 		return true;
@@ -1205,32 +1324,78 @@ IncludeScript("EventLib/OnPlayerRunCmd");
 	OnGameEvent_round_start_post_nav = function (params)
 	{
 		ItemTransfer.LoadSettings();
+	
+		if(!(ItemTransfer.Settings.TransferMethod))
+		{
+			::EventLib.OnPlayerRunCmd.Scanner.ItemTransfer <- function(a,b,c){};
+			delete ::EventLib.OnPlayerRunCmd.Scanner.ItemTransfer;
+		}
+		
+		local weaponname;
+		foreach(slotname, weaponarray in ItemTransfer.SlotTable)
+		{
+			for(local i = weaponarray.len()-1; i >= 0; i--)
+			{
+				weaponname = weaponarray[i];
+				if((!(weaponname in ItemTransfer.ItemTable)) || !(ItemTransfer.ItemTable[weaponname] & ItemTransfer.Settings.TransferTypesGrab))
+					weaponarray.remove(i);
+			}
+		}
+		
+		if(ItemTransfer.Settings.TransferVocalize)
+		{
+			TimerLib.AddTimer(60.0, function()
+			{
+				ItemTransfer.Settings.TransferVocalize = true;
+				return false;
+			});
+			
+			ItemTransfer.Settings.TransferVocalize = false;
+		}
 		
 		if (ItemTransfer.Settings.TransferNotifies != 0)
+		{
 			ItemTransfer.LoadPhrases();
+			
+			TimerLib.AddTimer(60.0, function(n)
+			{
+				ItemTransfer.Settings.TransferNotifies = n;
+				return false;
+			}, ItemTransfer.Settings.TransferNotifies);
+			
+			ItemTransfer.Settings.TransferNotifies = 0;
+		}
 		else
 		{
 			delete ItemTransfer.Phrases;
 			delete ItemTransfer.LoadPhrases;
 		}
 		
-		local StartAuto = function()
+		TimerLib.AddTimerByName("IT_StartAuto", ItemTransfer.Settings.TransferStartAuto, function()
 		{
-			if (ItemTransfer.Settings.TimerBotGive)
-				TimerLib.AddTimerByName("IT_AutoGive", ItemTransfer.Settings.TimerBotGive, ItemTransfer.BotGiveScanner, null, TIMER_REPEAT);
-			if (ItemTransfer.Settings.TimerBotGrab)
-				TimerLib.AddTimerByName("IT_AutoGrab", ItemTransfer.Settings.TimerBotGrab, ItemTransfer.BotGrabScanner, null, TIMER_REPEAT);
-				
+			if(this.Settings.TimerBotGive)
+				::TimerLib.AddTimerByName("IT_AutoGive", this.Settings.TimerBotGive, this.BotGiveScanner.bindenv(::ItemTransfer), null, TIMER_REPEAT);
+			if(this.Settings.TimerBotGrab)
+				::TimerLib.AddTimerByName("IT_AutoGrab", this.Settings.TimerBotGrab, this.BotGrabScanner.bindenv(::ItemTransfer), null, TIMER_REPEAT);
 			return false;
-		}
-		
-		if (ItemTransfer.Settings.TransferStartAuto)
-			TimerLib.AddTimerByName("IT_StartAuto", ItemTransfer.Settings.TransferStartAuto, StartAuto);
-		else
-			StartAuto();
+		}.bindenv(::ItemTransfer));
 			
-		TimerLib.AddTimer(1.0, ItemTransfer.UpdateBotTable);
-		TimerLib.AddTimer(1.0, ItemTransfer.UpdateSurvivorTable);
+		DoEntFire("!self", "RunScriptCode", "::ItemTransfer.UpdateSurvivors();", 1.0, null, Entities.First());
+		
+		if(!("ItemTransferCache" in getroottable()))
+		{
+			::ItemTransferCache <- true;
+			
+			Entities.First().PrecacheScriptSound("UI/BigReward.wav");
+			Entities.First().PrecacheScriptSound("UI/LittleReward.wav");
+			Entities.First().PrecacheScriptSound("Hint.BigReward");
+			Entities.First().PrecacheScriptSound("Hint.LittleReward");
+			
+			PrecacheSound("UI/BigReward.wav");
+			PrecacheSound("UI/LittleReward.wav");
+			PrecacheSound("Hint.BigReward");
+			PrecacheSound("Hint.LittleReward");
+		}
 		
 		ItemTransferEvents.OnGameEvent_round_start_post_nav = function (params) {}
 	}
@@ -1240,27 +1405,26 @@ IncludeScript("EventLib/OnPlayerRunCmd");
 		if(params.team != 2)
 			return;
 		
-		TimerLib.AddTimer(1.0, ItemTransfer.UpdateBotTable);
-		TimerLib.AddTimer(1.0, ItemTransfer.UpdateSurvivorTable);
+		DoEntFire("!self", "RunScriptCode", "::ItemTransfer.UpdateSurvivors();", 0.01, null, Entities.First());
 	}
 	
 	OnGameEvent_round_end = function (params)
 	{
-		TimerLib.KillTimer("IT_AutoGive");
-		TimerLib.KillTimer("IT_AutoGrab");
-		TimerLib.KillTimer("IT_StartAuto");
+		::TimerLib.KillTimer("IT_AutoGive");
+		::TimerLib.KillTimer("IT_AutoGrab");
+		::TimerLib.KillTimer("IT_StartAuto");
 	}
 	OnGameEvent_map_transition = function (params)
 	{
-		ItemTransferEvents.OnGameEvent_round_end({});
+		this.OnGameEvent_round_end({});
 	}
 	OnGameEvent_mission_lost = function (params)
 	{
-		ItemTransferEvents.OnGameEvent_round_end({});
+		this.OnGameEvent_round_end({});
 	}
 	OnGameEvent_finale_vehicle_leaving = function (params)
 	{
-		ItemTransferEvents.OnGameEvent_round_end({});
+		this.OnGameEvent_round_end({});
 	}
 	/*
 	OnGameEvent_spawner_give_item = function (params)
@@ -1293,184 +1457,180 @@ IncludeScript("EventLib/OnPlayerRunCmd");
 	*/
 	OnGameEvent_weapon_fire = function (params)
 	{	
-		//14 = pipe, 13 = molotov, 25 = vomitjar
-		if(params.weaponid == 14 || params.weaponid == 13 || params.weaponid == 25)
+		switch(params.weaponid)
 		{
-			local player = GetPlayerFromUserID(params.userid);
-			if(!player)
-				return;
-			if(!player.IsSurvivor())
-				return;
-			
-			ItemTransfer.NextTransferTime[params.userid] <- Time() + 2.0;
+			case 13: //molotov
+			case 14: //pipe
+			case 25: //vomitjar
+			{
+				local player = GetPlayerFromUserID(params.userid);
+				if(!player)
+					return;
+				if(!player.IsSurvivor())
+					return;
+				
+				this.NextTransferTime[params.userid] <- Time() + 2.0;
+				break;
+			}
 		}
-	}
+	}.bindenv(::ItemTransfer)
 	
 	OnGameEvent_weapon_given = function (params)
 	{
-		local Giver = GetPlayerFromUserID(params.giver);
+		local t = Time();
+		local GiverID = params.giver;
+		local Giver = GetPlayerFromUserID(GiverID);
 		if(!Giver)
 			return;
 		if(!IsPlayerABot(Giver))
-			ItemTransfer.NextTransferTime[params.giver] <- Time() + 2.0;
-
-		local weapon = params.weapon;
+			this.NextTransferTime[GiverID] <- t + 2.0;
+		
+		local weaponid = params.weapon;
 		//15 = pills, 23 == adrenaline
-		if(weapon == 15 || weapon == 23)
+		if(weaponid != 15 && weaponid != 23)
+			return;
+		
+		local TargetID = params.userid;
+		local Target = GetPlayerFromUserID(TargetID);
+		if(!Target)
+			return;
+		
+		if (!(TargetID in this.NextTransferTime))
+			this.NextTransferTime[TargetID] <- 0.0;
+		
+		if((this.Settings.TransferNotifies & 4))
 		{
-			local Target = GetPlayerFromUserID(params.userid);
-			local TargetID = params.userid;
-			
-			if (!(TargetID in ItemTransfer.NextTransferTime))
-				ItemTransfer.NextTransferTime[TargetID] <- 0.0;
-			
-			if((ItemTransfer.Settings.TransferNotifies & 4) && ItemTransfer.NextTransferTime[TargetID] < Time() && Time() >= 60.0)
+			if(this.NextTransferTime[TargetID] < t)
 			{
-				local ItemClassname;
-
-				if(weapon == 23)
-					ItemClassname = "weapon_adrenaline";
-				else
-					ItemClassname = "weapon_pain_pills";
-					
-				foreach(player in HelperLib.GetHumans())
+				local ItemClassname = (weaponid == 23) ? "weapon_adrenaline" : "weapon_pain_pills";
+				local UserLan, Text;
+				local GiverName = Giver.GetPlayerName();
+				local TargetName = Target.GetPlayerName();
+				local ItemNameText;
+				
+				local FormatPhraseEx = ::PrintLib.FormatPhraseEx.bindenv(::PrintLib);
+				
+				foreach(player in ::HelperLib.GetHumans())
 				{
-					local UserLan = Convars.GetClientConvarValue("cl_language", player.GetEntityIndex());
-					local Text;
+					UserLan = Convars.GetClientConvarValue("cl_language", player.GetEntityIndex());
 					
-					if (UserLan in ItemTransfer.Phrases.Gave)
-						Text = ItemTransfer.Phrases.Gave[UserLan];
-					else 
-						Text = ItemTransfer.Phrases.Gave.english;
-						
-					Text = HelperLib.StringReplace(Text, "{1}", Giver.GetPlayerName());
-					Text = HelperLib.StringReplace(Text, "{3}", Target.GetPlayerName());
+					ItemNameText = (ItemClassname in this.Phrases) ? FormatPhraseEx(UserLan, this.Phrases[ItemClassname]) : ItemClassname;
 					
-					if(UserLan in ItemTransfer.Phrases[ItemClassname])
-						Text = HelperLib.StringReplace(Text, "{2}", ItemTransfer.Phrases[ItemClassname][UserLan]);
-					else
-						Text = HelperLib.StringReplace(Text, "{2}", ItemTransfer.Phrases[ItemClassname].english);
+					Text = FormatPhraseEx(UserLan, this.Phrases.Gave, GiverName, ItemNameText, TargetName);
 					
-					ClientPrint(player, HUD_PRINTTALK, "\x01" + Text);
+					if(Text != "")
+					{
+						ClientPrint(player, HUD_PRINTTALK, "\x01" + Text);
+					}
 				}
 			}
-			
-			if(ItemTransfer.Settings.TimerBotGive && IsPlayerABot(Target))
-			{
-				ItemTransfer.NextTransferTime[TargetID] <- Time() + 3.0;
-			}
 		}
-	}
+	}.bindenv(::ItemTransfer)
 	
 	OnGameEvent_weapon_drop = function (params)
 	{
 		if (!("propid" in params))
 			return;
 		
-		ItemTransfer.ItemDropTime[params.propid] <- Time();
-	}
+		this.ItemDropTime[params.propid] <- Time();
+	}.bindenv(::ItemTransfer)
 	
 	OnGameEvent_player_shoved = function (params)
 	{
-		if (!(ItemTransfer.Settings.TransferMethod & 1))
-			return;
-		if (!("userid" in params))
+		if(!(this.Settings.TransferMethod & 1))
 			return;
 		
-		local Victim = GetPlayerFromUserID(params.userid);
+		local Victim = "userid" in params ? GetPlayerFromUserID(params.userid) : null;
 		if(!Victim)
 			return;
 		
-		local Attacker = GetPlayerFromUserID(params.attacker);
+		local Attacker = "attacker" in params ? GetPlayerFromUserID(params.attacker) : null;
 		if(!Attacker)
 			return;
 		
-		ItemTransfer.TransferItem(Attacker, Victim, true);
-	}
+		this.TransferItem(Attacker, Victim, true);
+	}.bindenv(::ItemTransfer)
 	
 	OnGameEvent_player_bot_replace = function (params)
 	{
-		if(params.player in ItemTransfer.NextTransferTime)
+		local player = params.player;
+		local bot = params.player;
+		
+		if(player in this.NextTransferTime)
 		{
-			ItemTransfer.NextTransferTime[params.bot] <- ItemTransfer.NextTransferTime[params.player];
-			delete ItemTransfer.NextTransferTime[params.player];
+			this.NextTransferTime[bot] <- this.NextTransferTime[player];
+			delete this.NextTransferTime[player];
 		}
-	}
+	}.bindenv(::ItemTransfer)
+	
 	OnGameEvent_player_bot_replace = function (params)
 	{
-		if(params.bot in ItemTransfer.NextTransferTime)
+		local player = params.player;
+		local bot = params.player;
+		
+		if(bot in this.NextTransferTime)
 		{
-			ItemTransfer.NextTransferTime[params.player] <- ItemTransfer.NextTransferTime[params.bot];
-			delete ItemTransfer.NextTransferTime[params.bot];
+			this.NextTransferTime[player] <- this.NextTransferTime[bot];
+			delete this.NextTransferTime[bot];
 		}
-	}
+	}.bindenv(::ItemTransfer)
 }
 
 __CollectEventCallbacks(::ItemTransferEvents, "OnGameEvent_", "GameEventCallbacks", ::RegisterScriptGameEventListener);
 
-function EventLib::OnPlayerRunCmd::Scanner::ItemTransfer (Player, PlayerID, Button)
+::EventLib.OnPlayerRunCmd.Scanner.ItemTransfer <- function(Player, PlayerID, Button)
 {
-	if((Button & ItemTransfer.Settings.TransferButton && ItemTransfer.Settings.TransferMethod & 2) || (Button & BUTTON_SHOVE && ItemTransfer.Settings.TransferMethod & 1))
+	switch(this.Settings.TransferMethod & 3)
 	{
-		if (PlayerID in ItemTransfer.NextTransferTime)
+		case 3:
 		{
-			if(Time() <= ItemTransfer.NextTransferTime[PlayerID])
-				return;
-		}
-		
-		local LookingPlayer = null;
-		local pos = Player.EyePosition();
-		local vec = Player.GetForwardVector();
-		local dot_saved = 0.0;
-		vec.z = 0.0;
-		
-		foreach(i, survivorid in ItemTransfer.SurvivorTable)
-		{
-			if(survivorid == PlayerID)
-				continue;
-			
-			local survivor = GetPlayerFromUserID(survivorid);
-			if(survivor)
+			if(Button & BUTTON_SHOVE)
+				break;
+			if(Button & this.Settings.TransferButton)
 			{
-				if(!survivor.IsSurvivor())
-					continue;
-				
-				local vec2 = survivor.GetOrigin() - pos;
-				vec2.z = 0.0;
-				local dot = vec.x*vec2.x + vec.y*vec2.y;
-				if(dot < 0.0)
-					continue;
-				
-				local vec_len = (vec.LengthSqr())*(vec2.LengthSqr());
-				if(vec_len == 0.0)
-					continue;
-					
-				dot = dot*dot/vec_len;
-				
-				if(dot > 0.8 && dot > dot_saved)
-				{
-					dot_saved = dot;
-					LookingPlayer = survivor;
-				}
+				if(!this.Settings.TransferHoldButton || (Player.GetButtonMask() & this.Settings.TransferHoldButton))
+					break;
 			}
+			
+			return;
 		}
-		
-		//local LookingPlayer = HelperLib.GetLookingEntity(Player);
-		if(!LookingPlayer)
-			return;
-		//if(!LookingPlayer.IsPlayer())
-			//return;
-		if(LookingPlayer.IsDominatedBySpecialInfected())
-			return;
-		
-		local delay = function(args)
+		case 1:
 		{
-			if(args.Player.IsValid() && args.LookingPlayer.IsValid())
-				ItemTransfer.TransferItem(args.Player, args.LookingPlayer, args.Button);
+			if(!(Button & BUTTON_SHOVE))
+				return;
+			
+			break;
 		}
-		
-		TimerLib.AddTimer(0.1, delay, {Player = Player, LookingPlayer = LookingPlayer, Button = Button & BUTTON_SHOVE});
-		
-		//ItemTransfer.TransferItem(Player, LookingPlayer, Button & BUTTON_SHOVE);
+		case 2:
+		{
+			if(!(Button & this.Settings.TransferButton))
+				return;
+			if(this.Settings.TransferHoldButton && !(Player.GetButtonMask() & this.Settings.TransferHoldButton))
+				return;
+			
+			break;
+		}
+		default:
+		{
+			return;
+		}
 	}
-}
+	
+	if(PlayerID in this.NextTransferTime)
+	{
+		if(Time() <= this.NextTransferTime[PlayerID])
+			return;
+	}
+	
+	local max = (this.Settings.GiveDistance > this.Settings.GrabDistance) ? this.Settings.GiveDistance : this.Settings.GrabDistance;
+	local LookingPlayer = ::HelperLib.GetLookingEntityEx(Player, ["player"], max);
+	if(!LookingPlayer)
+		return;
+	
+	::TimerLib.AddTimer(0.1, function()
+	{
+		if(Player.IsValid() && LookingPlayer.IsValid())
+			this.TransferItem(Player, LookingPlayer, ((Button & BUTTON_SHOVE) != 0));
+		return false;
+	}.bindenv(this));
+}.bindenv(::ItemTransfer)
