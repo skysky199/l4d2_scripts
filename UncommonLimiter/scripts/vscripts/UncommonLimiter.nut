@@ -10,6 +10,7 @@ IncludeScript("HelperLib/HelperLib");
 	Settings = 
 	{
 		Enable = 1
+		Mode = 0
 		Ceda = 30
 		Mudman = 30
 		Roadcrew = 30
@@ -30,6 +31,7 @@ IncludeScript("HelperLib/HelperLib");
 			local Array = 
 			[
 				"Enable = 1"
+				"Mode = 0"
 				"Ceda = 30"
 				"Mudman = 30"
 				"Roadcrew = 30"
@@ -90,7 +92,16 @@ IncludeScript("HelperLib/HelperLib");
 				delete UncommonLimiter.Counter[17];
 			
 			if(UncommonLimiter.Counter.len() <= 0)
+			{
 				UncommonLimiter.Settings.Enable = 0;
+			}
+			else if(UncommonLimiter.Settings.Mode == 1)
+			{
+				foreach(i, tbl in UncommonLimiter.Counter)
+				{
+					tbl.infecteds <- [];
+				}
+			}
 		}
 		
 		delete LoadSettings;
@@ -122,49 +133,110 @@ IncludeScript("HelperLib/HelperLib");
 		{
 			IncludeScript("EventLib/OnInfectedSpawned");
 			
-			EventLib.OnInfectedSpawned.Scanner.UncommonLimiter <- function (Entity, EntityIndex, Gender)
+			::EventLib.OnInfectedSpawned.Scanner.UncommonLimiter <- function (Entity, EntityIndex, Gender)
 			{
-				if(Gender in UncommonLimiter.Counter)
+				if(Gender in this.Counter)
 				{
-					if(UncommonLimiter.Counter[Gender].current >= UncommonLimiter.Counter[Gender].max)
+					local tbl = this.Counter[Gender];
+					
+					switch(this.Settings.Mode)
 					{
-						UncommonLimiter.Pending++;
-						
-						if(Director.GetCommonInfectedCount() <= 60)
+						case 1:
 						{
-							local pending = UncommonLimiter.Pending;
-							if(pending >= 5)
+							local infected;
+							for(local i = tbl.current-1; i >= 0; i--)
 							{
-								UncommonLimiter.Pending = pending - 6;
-								
-								local pos = Entity.GetOrigin();	
-								for(local i = 5; i > 0; i--)
+								infected = tbl.infecteds[i];
+								if(infected == null || !infected.IsValid())
 								{
-									ZSpawn({type = 0, pos = pos});
-								}
-								
-								if(NetProps.GetPropInt(Entity, "m_mobRush"))
-								{
-									local ent = Entity;
-									while(ent = Entities.Next(ent))
-									{
-										if(ent.GetClassname() == "infected")
-											NetProps.SetPropInt(ent, "m_mobRush", 1);
-									}
+									tbl.infecteds[i] = tbl.infecteds[tbl.current-1];
+									tbl.current--;
+									tbl.infecteds.pop();
 								}
 							}
+							
+							if((tbl.current + 1) > tbl.max)
+							{
+								this.Pending++;
+								
+								if(Director.GetCommonInfectedCount() <= 60)
+								{
+									if(this.Pending >= 5)
+									{
+										this.Pending = this.Pending - 6;
+										
+										local pos = Entity.GetOrigin();	
+										for(local i = 5; i > 0; i--)
+										{
+											ZSpawn({type = 0, pos = pos});
+										}
+										
+										if(NetProps.GetPropInt(Entity, "m_mobRush"))
+										{
+											local ent = Entity;
+											while(ent = Entities.FindByClassname(ent, "infected"))
+											{
+												NetProps.SetPropInt(ent, "m_mobRush", 1);
+											}
+										}
+									}
+								}
+								
+								Entity.Kill();
+							}
+							else
+							{
+								tbl.current++;
+								tbl.infecteds.append(Entity.weakref());
+							}
+							
+							break;
 						}
-						
-						Entity.Kill();
+						default:
+						{
+							if(tbl.current >= tbl.max)
+							{
+								this.Pending++;
+								
+								if(Director.GetCommonInfectedCount() <= 60)
+								{
+									if(this.Pending >= 5)
+									{
+										this.Pending = this.Pending - 6;
+										
+										local pos = Entity.GetOrigin();	
+										for(local i = 5; i > 0; i--)
+										{
+											ZSpawn({type = 0, pos = pos});
+										}
+										
+										if(NetProps.GetPropInt(Entity, "m_mobRush"))
+										{
+											local ent = Entity;
+											while(ent = Entities.FindByClassname(ent, "infected"))
+											{
+												NetProps.SetPropInt(ent, "m_mobRush", 1);
+											}
+										}
+									}
+								}
+								
+								Entity.Kill();
+							}
+							else
+							{
+								tbl.current++;
+							}
+							
+							break;
+						}
 					}
-					else
-						UncommonLimiter.Counter[Gender].current++;
 				}
-			}
+			}.bindenv(::UncommonLimiter)
 		}
 		else
 		{
-			try {delete EventLib.OnInfectedSpawned.Scanner.UncommonLimiter;}
+			try {delete ::EventLib.OnInfectedSpawned.Scanner.UncommonLimiter;}
 			catch(a){}
 			
 			delete ::UncommonLimiter;
