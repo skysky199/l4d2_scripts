@@ -174,52 +174,54 @@ if (!("SuicideWhenMapTransCache" in getroottable()))
 		if (!steamid)
 			return false;
 
-		if (steamid in SuicideWhenMapTrans.RegPlayers)
+		if (steamid in this.RegPlayers)
 			return true;
 		return false;
 	}
 	
 	function GetMeetReqSurvivor()
 	{
-		local AliveSurvivors = HelperLib.GetAliveSurvivors();
+		local AliveSurvivors = ::HelperLib.GetAliveSurvivors();
 		
 		if (AliveSurvivors.len() <= 1)
 			return null;
 			
 		local TempPlayer = null;
+		local TPHealth;
+		local TPTempHealth;
+		local PHealth;
+		local PTempHealth;
 		
 		foreach(player in AliveSurvivors)
 		{
-			if (player.GetEntityIndex() in SuicideWhenMapTrans.HasKilled)
+			if (player.GetEntityIndex() in this.HasKilled)
 				continue;
 			
-			if (!IsPlayerABot(player) && (SuicideWhenMapTrans.Settings.SearchTarget == 1 && !HasRegistered(player) || SuicideWhenMapTrans.Settings.SearchTarget == 0))
+			if (!IsPlayerABot(player) && (this.Settings.SearchTarget == 1 && !HasRegistered(player) || this.Settings.SearchTarget == 0))
 				continue;
-			if (SuicideWhenMapTrans.Settings.SkipHealing && HelperLib.GetCurrentUseAction(player) == UseAction_Healing)
+			if (this.Settings.SkipHealing && ::HelperLib.GetCurrentUseAction(player) == UseAction_Healing)
 				continue;
-				
-			local CharName = GetCharacterDisplayName(player);
 			
 			if (player.IsIncapacitated())
 				return player;
 				
 			local Health = player.GetHealth();
 			
-			if (SuicideWhenMapTrans.Settings.ThresholdTemp > 0 && Health >= 40 && (floor(player.GetHealthBuffer())) > SuicideWhenMapTrans.Settings.ThresholdTemp)
+			if (this.Settings.ThresholdTemp > 0 && Health >= 40 && (floor(player.GetHealthBuffer())) > this.Settings.ThresholdTemp)
 				continue;
 				
-			if (Health <= SuicideWhenMapTrans.Settings.Threshold)
+			if (Health <= this.Settings.Threshold)
 			{
 				if (TempPlayer != null)
 				{
-					local TPHealth = TempPlayer.GetHealth();
-					local TPTempHealth = TempPlayer.GetHealthBuffer();
-					local PHealth = player.GetHealth();
-					local PTempHealth = player.GetHealthBuffer();
+					TPHealth = TempPlayer.GetHealth();
+					TPTempHealth = TempPlayer.GetHealthBuffer();
+					PHealth = player.GetHealth();
+					PTempHealth = player.GetHealthBuffer();
 					
-					if(!HelperLib.IsLastStrike(TempPlayer) && HelperLib.IsLastStrike(player) && HelperLib.GetMaxIncapCount() > 1)
+					if(!::HelperLib.IsLastStrike(TempPlayer) && ::HelperLib.IsLastStrike(player) && ::HelperLib.GetMaxIncapCount() > 1)
 						TempPlayer = player;
-					else if (TPHealth == 1 && PHealth == 1 && HelperLib.GetReviveCount(TempPlayer) < HelperLib.GetReviveCount(player))
+					else if (TPHealth == 1 && PHealth == 1 && ::HelperLib.GetReviveCount(TempPlayer) < ::HelperLib.GetReviveCount(player))
 						TempPlayer = player;
 					else if (TPHealth > PHealth)
 						TempPlayer = player;
@@ -227,7 +229,9 @@ if (!("SuicideWhenMapTransCache" in getroottable()))
 						TempPlayer = player;
 				}
 				else
+				{
 					TempPlayer = player;
+				}
 			}
 		}
 		return TempPlayer;
@@ -286,11 +290,11 @@ if (!("SuicideWhenMapTransCache" in getroottable()))
 				return;
 			
 			Health = Convars.GetFloat("survivor_incap_health").tointeger();
-			FireGameEvent("player_incapacitated_start", {userid = player.GetPlayerUserId(), attacker = 0, attackerentid = 0, weapon = " ", type = 0});
+			FireGameEvent("player_incapacitated_start", {userid = player.GetPlayerUserId(), attacker = 0, attackerentid = 0, weapon = "", type = 0});
 			NetProps.SetPropInt(player, "m_isIncapacitated", 1);
 			player.SetHealth(Health);
 			player.SetHealthBuffer(0.0);
-			FireGameEvent("player_incapacitated", {userid = player.GetPlayerUserId(), attacker = 0, attackerentid = 0, weapon = " ", type = 0});
+			FireGameEvent("player_incapacitated", {userid = player.GetPlayerUserId(), attacker = 0, attackerentid = 0, weapon = "", type = 0});
 		}
 		
 		Reg = function (player)
@@ -563,9 +567,7 @@ if (!("SuicideWhenMapTransCache" in getroottable()))
 		{
 			if(survivor.IsIncapacitated())
 			{
-				NetProps.SetPropInt(survivor, "m_isIncapacitated", 0);
-				survivor.SetHealth(1);
-				survivor.SetHealthBuffer(revive_health);
+				survivor.ReviveFromIncap();
 			}
 		}
 		
