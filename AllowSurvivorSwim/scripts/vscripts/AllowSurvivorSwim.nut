@@ -3,7 +3,6 @@
 */
 
 IncludeScript("HelperLib/HelperLib");
-IncludeScript("TimerLib/TimerLib");
 IncludeScript("EventLib/OnTakeDamage");
 IncludeScript("EventLib/OnThink");
 
@@ -88,75 +87,26 @@ IncludeScript("EventLib/OnThink");
 		delete LoadSettings;
 	}
 	
+	Survivors = []
+	
 	UpdateSurvivors = function()
 	{
 		this.Survivors.clear();
 		local player = null;
-		while(player = Entities.FindByClassname(player, "player"))
+		for(local i = 1; i <= MaxClients; i++)
 		{
-			if(player.IsSurvivor())
-				this.Survivors.append(player.GetPlayerUserId());
-		}
-	}
-	
-	Survivors = []
-	
-	CalculateAir = function(args)
-	{
-		local PlayerID = args.playerid;
-		if(!this.IsSwimming.rawin(PlayerID))
-			return false;
-		local Player = GetPlayerFromUserID(PlayerID);
-		if(!Player)
-			return false;
-		if(Player.IsDead() || Player.IsDying())
-			return false;
-		
-		local Max = args.max;
-		local Current = args.current;
-		
-		local WaterLevel = NetProps.GetPropInt(Player, "m_nWaterLevel");
-		if(WaterLevel >= 3)
-			Current -= args.loss;
-		else
-			Current = Max;
-		
-		if(Current > Max)
-			Current = Max;
-		else if(Current < 0)
-			Current = 0;
-		
-		if(Current <= 0)
-		{
-			if(!args.isincooldown)
+			player = PlayerInstanceFromIndex(i);
+			if(player && player.IsSurvivor())
 			{
-				local func = ::EventLib.OnTakeDamage.Survivor.AllowSurvivorSwim;
-				delete ::EventLib.OnTakeDamage.Survivor.AllowSurvivorSwim;
-				Player.TakeDamage(args.damage, DMG_DROWN, Entities.First());
-				::EventLib.OnTakeDamage.Survivor.AllowSurvivorSwim <- func;
-				
-				args.isincooldown = true;
-				TimerLib.AddTimer(args.cooldown, function(){args.isincooldown = false;});
+				this.Survivors.append(player.GetPlayerUserId());
 			}
 		}
-		
-		if(this.Settings.PrintAir)
-		{
-			local result = Current*100/Max;
-			if(result < 100 || args.current != Current)
-				ClientPrint(Player, HUD_PRINTCENTER, format("%d%%", result));
-		}
-		
-		args.current = Current;
-		
-		return true;
 	}
 	
 	IsSwimming = {}
+	AirRemain = {}
+	InCooldown = {}
 }
-
-::AllowSurvivorSwim.UpdateSurvivors = ::AllowSurvivorSwim.UpdateSurvivors.bindenv(::AllowSurvivorSwim);
-::AllowSurvivorSwim.CalculateAir = ::AllowSurvivorSwim.CalculateAir.bindenv(::AllowSurvivorSwim);
 
 ::AllowSurvivorSwimEvents <-
 {
@@ -182,9 +132,14 @@ __CollectEventCallbacks(::AllowSurvivorSwimEvents, "OnGameEvent_", "GameEventCal
 
 ::EventLib.OnThink.Scanner.AllowSurvivorSwim <- function()
 {
+	local Player, IsBot, WaterLevel
+	local CurrentAir, AirPercent, func;
+	local Velocity, Buttons;
+	local t = Time();
+	
 	foreach(idx, playerid in this.Survivors)
 	{
-		local Player = GetPlayerFromUserID(playerid);
+		Player = GetPlayerFromUserID(playerid);
 		if(!Player)
 			continue;
 		if(!Player.IsSurvivor() || Player.IsDead() || Player.IsDying())
@@ -197,11 +152,10 @@ __CollectEventCallbacks(::AllowSurvivorSwimEvents, "OnGameEvent_", "GameEventCal
 			continue;
 		}
 		
-		local IsBot = IsPlayerABot(Player);
-		local WaterLevel = NetProps.GetPropInt(Player, "m_nWaterLevel");
-		local IsSwimming = this.IsSwimming.rawin(playerid);
+		IsBot = IsPlayerABot(Player);
+		WaterLevel = NetProps.GetPropInt(Player, "m_nWaterLevel");
 		
-		if(!IsSwimming)
+		if(!this.IsSwimming.rawin(playerid))
 		{
 			if((IsBot && WaterLevel >= 3) || (!IsBot && WaterLevel >= 2))
 			{
@@ -209,275 +163,140 @@ __CollectEventCallbacks(::AllowSurvivorSwimEvents, "OnGameEvent_", "GameEventCal
 				this.IsSwimming[playerid] <- true;
 				
 				if(this.Settings.AirLossRate > 0 && this.Settings.DrowningDamage > 0.0)
-				{
-					TimerLib.AddTimer(0.01, this.CalculateAir, 
-					{
-						playerid = playerid,
-						max = this.Settings.Air,
-						current = this.Settings.Air
-						loss = this.Settings.AirLossRate,
-						damage = this.Settings.DrowningDamage
-						cooldown = this.Settings.DamageCooldown
-						isincooldown = false
-					}, TIMER_REPEAT);
-				}
+					this.AirRemain[playerid] <- this.Settings.Air;
 			}
 			else
 			{
 				continue;
 			}
 		}
+		else if(this.AirRemain.rawin(playerid))
+		{
+			CurrentAir = this.AirRemain[playerid];
+			
+			if(WaterLevel >= 3)
+			{
+				CurrentAir -= this.Settings.AirLossRate;
+				
+				if(CurrentAir > this.Settings.Air)
+					CurrentAir = this.Settings.Air;
+				else if(CurrentAir < 0)
+					CurrentAir = 0;
+			}
+			else
+			{
+				CurrentAir = this.Settings.Air;
+			}
+			
+			if(CurrentAir <= 0)
+			{
+				if(!this.InCooldown.rawin(playerid) || this.InCooldown[playerid] <= t)
+				{
+					func = ::EventLib.OnTakeDamage.Survivor.AllowSurvivorSwim;
+					::EventLib.OnTakeDamage.Survivor.AllowSurvivorSwim = function(a,b,c,d,e,f,g,h,i,j,k){};
+					Player.TakeDamage(this.Settings.DrowningDamage, DMG_DROWN, Entities.First());
+					::EventLib.OnTakeDamage.Survivor.AllowSurvivorSwim <- func;
+					
+					this.InCooldown[playerid] <- t + this.Settings.DamageCooldown;
+				}
+			}
+			
+			if(this.Settings.PrintAir)
+			{
+				AirPercent = CurrentAir*100/this.Settings.Air;
+				if(AirPercent < 100 || this.AirRemain[playerid] != CurrentAir)
+					ClientPrint(Player, HUD_PRINTCENTER, format("%d%%", AirPercent));
+			}
+			
+			this.AirRemain[playerid] = CurrentAir;
+		}
 		
 		NetProps.SetPropInt(Player , "m_nDrownDmgRate", -100);
-			
-		switch(WaterLevel)
+		
+		if(WaterLevel <= 0)
 		{
-			case 0: case -1://It shouldn’t result in -1, but just in case.
+			delete this.IsSwimming[playerid];
+			DoEntFire("!self", "EnableLedgeHang", "", 0.0, null, Player);
+		}
+		else
+		{
+			if(Player.IsDominatedBySpecialInfected())
 			{
-				delete this.IsSwimming[playerid];
-				DoEntFire("!self", "EnableLedgeHang", "", 0.0, null, Player);
-				break;
-			}
-			case 1:
-			{
-				if(Player.IsDominatedBySpecialInfected())
+				Velocity = Player.GetVelocity();
+				if(this.Settings.SinkWhenCaught)
 				{
-					local Velocity = Player.GetVelocity();
-					if(this.Settings.SinkWhenCaught)
+					if(NetProps.GetPropInt(Player, "m_fFlags") & FL_ONGROUND)
 					{
-						if(NetProps.GetPropInt(Player, "m_fFlags") & FL_ONGROUND)
-						{
-							break;
-						}
-						else
-						{
-							Velocity.z = this.Settings.DownSpeed;
-						}
+						continue;
 					}
 					else
 					{
-						Velocity.z = this.Settings.UpSpeed;
+						Velocity.z = this.Settings.DownSpeed;
 					}
-					
-					Player.SetVelocity(Velocity);
 				}
-				else if(Player.IsIncapacitated())
+				else
 				{
-					local Velocity = Player.GetVelocity();
-					if(this.Settings.SinkWhenIncapped)
-					{
-						if(NetProps.GetPropInt(Player, "m_fFlags") & FL_ONGROUND)
-						{
-							break;
-						}
-						else
-						{
-							Velocity.z = this.Settings.DownSpeed;
-						}
-					}
-					else
-					{
-						Velocity.z = this.Settings.UpSpeed;
-					}
-					
-					Player.SetVelocity(Velocity);
+					Velocity.z = this.Settings.UpSpeed;
 				}
 				
-				break;
+				Player.SetVelocity(Velocity);
 			}
-			case 2:
+			else if(Player.IsIncapacitated())
 			{
-				if(Player.IsDominatedBySpecialInfected())
+				Velocity = Player.GetVelocity();
+				if(this.Settings.SinkWhenIncapped)
 				{
-					local Velocity = Player.GetVelocity();
-					if(this.Settings.SinkWhenCaught)
+					if(NetProps.GetPropInt(Player, "m_fFlags") & FL_ONGROUND)
 					{
-						if(NetProps.GetPropInt(Player, "m_fFlags") & FL_ONGROUND)
-						{
-							break;
-						}
-						else
-						{
-							Velocity.z = this.Settings.DownSpeed;
-						}
+						continue;
 					}
 					else
 					{
-						Velocity.z = this.Settings.UpSpeed;
+						Velocity.z = this.Settings.DownSpeed;
 					}
-					
-					Player.SetVelocity(Velocity);
-				}
-				else if(Player.IsIncapacitated())
-				{
-					local Velocity = Player.GetVelocity();
-					if(this.Settings.SinkWhenIncapped)
-					{
-						if(NetProps.GetPropInt(Player, "m_fFlags") & FL_ONGROUND)
-						{
-							break;
-						}
-						else
-						{
-							Velocity.z = this.Settings.DownSpeed;
-						}
-					}
-					else
-					{
-						Velocity.z = this.Settings.UpSpeed;
-					}
-					
-					Player.SetVelocity(Velocity);
 				}
 				else
 				{
-					local Velocity = Player.GetVelocity();
-					local buttons = Player.GetButtonMask();
-					
-					if(IsBot || (buttons & IN_JUMP))
-					{
-						Velocity.z = this.Settings.JumpSpeed;
-					}
-					else if(buttons & IN_DUCK)
-					{
-						if(this.Settings.AllowDive)
-						{
-							if(NetProps.GetPropInt(Player, "m_fFlags") & FL_ONGROUND)
-							{
-								break;
-							}
-							else
-							{
-								Velocity.z = this.Settings.DuckDownSpeed;
-							}
-						}
-						else
-						{
-							Velocity.z = this.Settings.UpSpeed;
-						}
-					}
-					else
-					{
-						if(this.Settings.AllowDive)
-						{
-							if(NetProps.GetPropInt(Player, "m_fFlags") & FL_ONGROUND)
-							{
-								break;
-							}
-							else
-							{
-								Velocity.z = this.Settings.DownSpeed;
-							}
-						}
-						else
-						{
-							Velocity.z = this.Settings.UpSpeed;
-						}
-					}
-					
-					Player.SetVelocity(Velocity);
+					Velocity.z = this.Settings.UpSpeed;
 				}
-				break;
+				
+				Player.SetVelocity(Velocity);
 			}
-			default:
+			else if(WaterLevel >= 2)
 			{
-				if(Player.IsDominatedBySpecialInfected())
+				Velocity = Player.GetVelocity();
+				Buttons = Player.GetButtonMask();
+				
+				if(IsBot || (Buttons & IN_JUMP))
 				{
-					local Velocity = Player.GetVelocity();
-					if(this.Settings.SinkWhenCaught)
-					{
-						if(NetProps.GetPropInt(Player, "m_fFlags") & FL_ONGROUND)
-						{
-							break;
-						}
-						else
-						{
-							Velocity.z = this.Settings.DownSpeed;
-						}
-					}
-					else
-					{
-						Velocity.z = this.Settings.UpSpeed;
-					}
-					
-					Player.SetVelocity(Velocity);
-				}
-				else if(Player.IsIncapacitated())
-				{
-					local Velocity = Player.GetVelocity();
-					if(this.Settings.SinkWhenIncapped)
-					{
-						if(NetProps.GetPropInt(Player, "m_fFlags") & FL_ONGROUND)
-						{
-							break;
-						}
-						else
-						{
-							Velocity.z = this.Settings.DownSpeed;
-						}
-					}
-					else
-					{
-						Velocity.z = this.Settings.UpSpeed;
-					}
-					
-					Player.SetVelocity(Velocity);
+					Velocity.z = (WaterLevel == 2) ? this.Settings.JumpSpeed : this.Settings.UpSpeed;
 				}
 				else
 				{
-					local Velocity = Player.GetVelocity();
-					local buttons = Player.GetButtonMask();
-					
-					if(IsBot || buttons & IN_JUMP)
+					if(this.Settings.AllowDive)
 					{
-						Velocity.z = this.Settings.UpSpeed;
-					}
-					else if(buttons & IN_DUCK)
-					{
-						if(this.Settings.AllowDive)
+						if(NetProps.GetPropInt(Player, "m_fFlags") & FL_ONGROUND)
 						{
-							if(NetProps.GetPropInt(Player, "m_fFlags") & FL_ONGROUND)
-							{
-								break;
-							}
-							else
-							{
-								Velocity.z = this.Settings.DuckDownSpeed;
-							}
+							continue;
 						}
 						else
 						{
-							Velocity.z = this.Settings.UpSpeed;
+							Velocity.z = (Buttons & IN_DUCK) ? this.Settings.DuckDownSpeed : this.Settings.DownSpeed;
 						}
 					}
 					else
 					{
-						if(this.Settings.AllowDive)
-						{
-							if(NetProps.GetPropInt(Player, "m_fFlags") & FL_ONGROUND)
-							{
-								break;
-							}
-							else
-							{
-								Velocity.z = this.Settings.DownSpeed;
-							}
-						}
-						else
-						{
-							Velocity.z = this.Settings.UpSpeed;
-						}
+						Velocity.z = this.Settings.UpSpeed;
 					}
-					
-					Player.SetVelocity(Velocity);
 				}
-				break;
+				
+				Player.SetVelocity(Velocity);
 			}
 		}
 	}
 }.bindenv(::AllowSurvivorSwim)
 
-function EventLib::OnTakeDamage::Survivor::AllowSurvivorSwim (Victim, VictimID, AttackerPlayer, AttackerEntity, AttackerID, Inflictor, Damage, DamageType, Weapon, DamagePosition, damagetable)
+::EventLib.OnTakeDamage.Survivor.AllowSurvivorSwim <- function(Victim, VictimID, AttackerPlayer, AttackerEntity, AttackerID, Inflictor, Damage, DamageType, Weapon, DamagePosition, damagetable)
 {
 	if(DamageType & DMG_DROWN)
 	{
