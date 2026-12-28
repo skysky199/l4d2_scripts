@@ -126,6 +126,58 @@ IncludeScript("EventLib/OnThink");
 			DoEntFire("!self", "RunScriptCode", "::AllowSurvivorSwim.UpdateSurvivors()", 0.01, null, Entities.First());
 		}
 	}
+	
+	OnGameEvent_player_bot_replace = function (params)
+	{
+		local player = params.player;
+		local bot = params.bot;
+		
+		if(player in this.IsSwimming)
+		{
+			this.IsSwimming[bot] <- this.IsSwimming[player];
+			delete this.IsSwimming[player];
+			
+			local Player = GetPlayerFromUserID(bot);
+			if(Player && Player.IsSurvivor())
+				DoEntFire("!self", "DisableLedgeHang", "", 0.0, null, Player);
+		}
+		if(player in this.AirRemain)
+		{
+			this.AirRemain[bot] <- this.AirRemain[player];
+			delete this.AirRemain[player];
+		}
+		if(player in this.InCooldown)
+		{
+			this.InCooldown[bot] <- this.InCooldown[player];
+			delete this.InCooldown[player];
+		}
+	}.bindenv(::AllowSurvivorSwim)
+	
+	OnGameEvent_bot_player_replace = function (params)
+	{
+		local player = params.player;
+		local bot = params.bot;
+		
+		if(bot in this.IsSwimming)
+		{
+			this.IsSwimming[player] <- this.IsSwimming[bot];
+			delete this.IsSwimming[bot];
+			
+			local Player = GetPlayerFromUserID(player);
+			if(Player && Player.IsSurvivor())
+				DoEntFire("!self", "DisableLedgeHang", "", 0.0, null, Player);
+		}
+		if(bot in this.AirRemain)
+		{
+			this.AirRemain[player] <- this.AirRemain[bot];
+			delete this.AirRemain[bot];
+		}
+		if(bot in this.InCooldown)
+		{
+			this.InCooldown[player] <- this.InCooldown[bot];
+			delete this.InCooldown[bot];
+		}
+	}.bindenv(::AllowSurvivorSwim)
 }
 
 __CollectEventCallbacks(::AllowSurvivorSwimEvents, "OnGameEvent_", "GameEventCallbacks", ::RegisterScriptGameEventListener);
