@@ -13,6 +13,8 @@ IncludeScript("EventLib/OnPlayerRunCmd");
 		Enable = 3
 		AllowDeploy = 0
 		BotChance = 50
+		ForceReload = 3
+		SwitchWhenFull = 0
 	}
 	
 	function LoadSettings()
@@ -26,6 +28,8 @@ IncludeScript("EventLib/OnPlayerRunCmd");
 				"Enable = 3"
 				"AllowDeploy = 0"
 				"BotChance = 50"
+				"ForceReload = 3"
+				"SwitchWhenFull = 0"
 			]
 			
 			HelperLib.SaveTable("AdvancedUpgradePacks/Settings", {}, Array);
@@ -57,6 +61,10 @@ IncludeScript("EventLib/OnPlayerRunCmd");
 		else if(AdvancedUpgradePacks.Settings.BotChance > 100)
 			AdvancedUpgradePacks.Settings.BotChance = 100;
 		
+		AdvancedUpgradePacks.Settings.ForceReload = AdvancedUpgradePacks.Settings.ForceReload.tointeger();
+		
+		AdvancedUpgradePacks.Settings.SwitchWhenFull = AdvancedUpgradePacks.Settings.SwitchWhenFull.tointeger();
+		
 		delete LoadSettings;
 	}
 	
@@ -74,7 +82,7 @@ IncludeScript("EventLib/OnPlayerRunCmd");
 		{
 			delete ::AdvancedUpgradePacks;
 			delete ::AdvancedUpgradePacksEvents;
-			delete EventLib.OnPlayerRunCmd.Scanner.AdvancedUpgradePacks;
+			delete ::EventLib.OnPlayerRunCmd.Scanner.AdvancedUpgradePacks;
 			return;
 		}
 		
@@ -86,7 +94,7 @@ IncludeScript("EventLib/OnPlayerRunCmd");
 				if(!Player)
 					return;
 				
-				HelperLib.StopUsing(Player);
+				::HelperLib.StopUsing(Player);
 			}
 		}
 		
@@ -118,7 +126,7 @@ IncludeScript("EventLib/OnPlayerRunCmd");
 			}
 		}
 		
-		HelperLib.StopUsing(Player);
+		::HelperLib.StopUsing(Player);
 	}.bindenv(::AdvancedUpgradePacks)
 	
 	OnGameEvent_weapon_reload = function (params)
@@ -236,30 +244,64 @@ __CollectEventCallbacks(::AdvancedUpgradePacksEvents, "OnGameEvent_", "GameEvent
 			if(!upgrade)
 				return;
 			
-			if((NetProps.GetPropInt(Weapon, "m_upgradeBitVec") & 3) || NetProps.GetPropInt(Weapon, "m_nUpgradedPrimaryAmmoLoaded") <= 0)
+			local upgrade_bit = NetProps.GetPropInt(Weapon, "m_upgradeBitVec");
+			local clip = Weapon.Clip1();
+			local maxclip1 = Weapon.GetMaxClip1();
+			
+			local IsShotgun = NetProps.HasProp(Weapon, "m_reloadState");
+			
+			if(((this.Settings.SwitchWhenFull & 1) && IsShotgun) || ((this.Settings.SwitchWhenFull & 2) && !IsShotgun))
 			{
-				local clip = Weapon.Clip1();
+				if(clip < maxclip1)
+					return;
+			}
+			
+			local TriggerReload;
+			if(this.Settings.ForceReload & 3)
+				TriggerReload = IsShotgun ? ((this.Settings.ForceReload & 1) != 0) : ((this.Settings.ForceReload & 2) != 0);
+			else
+				TriggerReload = false;
+			
+			if((upgrade_bit & 3) || NetProps.GetPropInt(Weapon, "m_nUpgradedPrimaryAmmoLoaded") <= 0)
+			{
+				
 				local ammotype = NetProps.GetPropInt(Weapon, "m_iPrimaryAmmoType");
 				local ammo = NetProps.GetPropIntArray(Player, "m_iAmmo", ammotype) + clip;
-				NetProps.SetPropIntArray(Player, "m_iAmmo", ammo, ammotype);
-				Weapon.SetClip1(0);
+				
+				if(TriggerReload)
+				{
+					if(IsShotgun)
+					{
+						NetProps.SetPropIntArray(Player, "m_iAmmo", ammo, ammotype);
+						Weapon.SetClip1(0);
+						if(clip < maxclip1)
+						{
+							NetProps.SetPropInt(Weapon, "m_reloadNumShells", maxclip1);
+							NetProps.SetPropInt(Weapon, "m_shellsInserted", 1);
+							NetProps.SetPropFloat(Weapon, "m_reloadStartTime", Time());
+						}
+					}
+					else
+					{
+						NetProps.SetPropIntArray(Player, "m_iAmmo", ammo, ammotype);
+						Weapon.SetClip1(0);
+					}
+				}
 				
 				if(PlayerID in this.IsUpgradeEnable)
 				{
-					HelperLib.SetUpgradeAmmoLoaded(Weapon, 0);
-					HelperLib.SetUpgrade(Weapon, HelperLib.GetUpgrade(Weapon) & (~3));
+					NetProps.SetPropInt(Weapon, "m_nUpgradedPrimaryAmmoLoaded", 0);
+					NetProps.SetPropInt(Weapon, "m_upgradeBitVec", upgrade_bit & (~3));
 					
 					delete this.IsUpgradeEnable[PlayerID];
 				}
 				else
 				{
-					local maxclip1 = Weapon.GetMaxClip1();
-					
-					HelperLib.SetUpgradeAmmoLoaded(Weapon, maxclip1 <= ammo ? maxclip1 : ammo);
+					NetProps.SetPropInt(Weapon, "m_nUpgradedPrimaryAmmoLoaded", maxclip1 <= ammo ? maxclip1 : ammo);
 					if(upgrade == 1)
-						HelperLib.SetUpgrade(Weapon, (HelperLib.GetUpgrade(Weapon) & (~2)) | 1);
+						NetProps.SetPropInt(Weapon, "m_upgradeBitVec", (upgrade_bit & (~2)) | 1);
 					else
-						HelperLib.SetUpgrade(Weapon, (HelperLib.GetUpgrade(Weapon) & (~1)) | 2);
+						NetProps.SetPropInt(Weapon, "m_upgradeBitVec", (upgrade_bit & (~1)) | 2);
 					
 					this.IsUpgradeEnable[PlayerID] <- true;
 				}
@@ -279,7 +321,7 @@ __CollectEventCallbacks(::AdvancedUpgradePacksEvents, "OnGameEvent_", "GameEvent
 		else
 		{
 			this.WaitDoubleClick[PlayerID] <- true;
-			TimerLib.AddTimer(0.2, function(scope)
+			::TimerLib.AddTimer(0.2, function(scope)
 			{
 				if(PlayerID in scope.WaitDoubleClick)
 					delete scope.WaitDoubleClick[PlayerID];

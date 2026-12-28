@@ -28,6 +28,8 @@ Description of settings:
 | `Enable` | `3` | Which one allows conversion?<br>`1` = incendiary ammo pack<br>`2` = explosive ammo pack<br>Add numbers together. |
 | `AllowDeploy` | `0` | If conversion is allowed, which one allows deploying?<br>`1` = incendiary ammo pack<br>`2` = explosive ammo pack<br>Add numbers together. |
 | `BotChance` | `50` | If a bot has an upgraded ammo pack, each reload has a chance (in %) to reload upgraded ammo. |
+| `ForceReload` | `3` | Trigger forced reload:<br>1 = shotguns.<br>2 = non-shotguns.<br>Add numbers together. |
+| `SwitchWhenFull` | `0` | Magazine ammo must >= max magazine size to trigger switching:<br>1 = shotguns.<br>2 = non-shotguns.<br>Add numbers together. |
 
 ---
 
@@ -53,3 +55,5 @@ Description of settings:
 | `Enable` | `3` | 哪些升級彈藥包可以轉換?<br>`1` = 燃燒彈藥包<br>`2` = 爆炸彈藥包<br>將數字相加 |
 | `AllowDeploy` | `0` | 如果可以轉換 哪些升級彈藥包可以部署?<br>`1` = 燃燒彈藥包<br>`2` = 爆炸彈藥包<br>將數字相加 |
 | `BotChance` | `50` | 如果Bot 身上有升級彈藥包 每次換彈有此機率(%)變成升級彈藥 |
+| `ForceReload` | `3` | 觸發強制換彈:<br>1 = 霰彈槍<br>2 = 霰彈槍以外<br>將數字相加 |
+| `SwitchWhenFull` | `0` | 彈匣數必須 >= 最大彈匣數才能觸發切換:<br>1 = 霰彈槍<br>2 = 霰彈槍以外<br>將數字相加 |
