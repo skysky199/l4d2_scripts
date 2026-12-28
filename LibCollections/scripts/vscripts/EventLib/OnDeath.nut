@@ -240,10 +240,19 @@ if ("OnDeath" in ::EventLib)
 						
 						break;
 					}
-					case "infected":
+					case "infected"://called twice sometimes
 					{
-						foreach(func in this.OnDeath.Common)
-							func(Victim, entityid, AttackerPlayer, AttackerEntity, AttackerID, DamageDone, type, HitGroup);
+						if(!(entityid in this.OnDeath._IsAboutToDie))//Prevent multiple fires
+						{
+							this.OnDeath._IsAboutToDie[entityid] <- true;
+							
+							foreach(func in this.OnDeath.Common)
+								func(Victim, entityid, AttackerPlayer, AttackerEntity, AttackerID, DamageDone, type, HitGroup);
+							
+							DoEntFire("!self", "RunScriptCode", format("if(%d in ::EventLib.OnDeath._IsAboutToDie){delete ::EventLib.OnDeath._IsAboutToDie[%d];}", entityid, entityid), 0.1, null, Entities.First());
+						}
+						
+						
 						break;
 					}
 					default:

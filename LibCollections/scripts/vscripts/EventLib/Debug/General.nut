@@ -1804,7 +1804,7 @@ if("OnDisconnected" in EventLib)
 }
 
 /*
-	On OnConsoleCommand Events
+	On Console Command Events
 	*Note:
 		Fire when a user does a scripted_user_func argument at console.
 		
