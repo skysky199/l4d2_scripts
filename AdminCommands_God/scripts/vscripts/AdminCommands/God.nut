@@ -4,10 +4,10 @@
 
 IncludeScript("EventLib/OnTakeDamage");
 
-if("EventLib_LoadAllowTakeDamage" in getroottable() && "AllowTakeDamage" in ::AdminCommands)
+if("ScriptedModeHooksLoader" in getroottable() && "AllowTakeDamage" in ::AdminCommands)
 {
-	if(::EventLib_LoadAllowTakeDamage.Funcs.find(::AdminCommands.AllowTakeDamage) == null)
-		::EventLib_LoadAllowTakeDamage.Funcs.append(::AdminCommands.AllowTakeDamage);
+	if(::ScriptedModeHooksLoader.Hooks.AllowTakeDamage.Funcs.find(::AdminCommands.AllowTakeDamage) == null)
+		::ScriptedModeHooksLoader.Hooks.AllowTakeDamage.Funcs.append(::AdminCommands.AllowTakeDamage);
 }
 
 if("God" in ::AdminCommands.Phrases)
