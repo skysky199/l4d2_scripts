@@ -30,6 +30,8 @@ Description of settings:
 | :--- | :---: | :--- |
 | `Targets` | `511/511/511` | Allowed targets:<br>`1` = Smoker<br>`2` = Boomer<br>`4` = Hunter<br>`8` = Spitter<br>`16` = Jockey<br>`32` = Charger<br>`64` = Witch<br>`128` = Tank<br>`256` = Common infecteds<br>`512` = Survivor<br>Add numbers together. |
 | `StartleWitch` | `1` | If `1`, placing a pipe bomb on Witch will draw her attention. |
+| `ForceInfectedRunAway` | `0` | If 1, placing a pipe bomb on a CI will make it run away. |
+| `AllowThrowAttach` | `0` | If 1, allows pipe bomb to be thrown and attached to targets. |
 | `IgniteTimes`<br>`VomitTimes` | `5`<br>`5` | Times molotov/vomit juice can ignite/hit with vomit.<br>※The vomit effect duration for CI and witch is fixed to infinite. |
 | `IgniteDuration`<br>`VomitDuration` | `5.0`<br>`5.0` | molotov/vomit juice's burning/vomit effect duration in secs. |
 | `ShoveOnly` | `1` | If `1`, ignore `Button` and effects are applied by shoving and touching the target only.<br><br>※`HoldButton` is always effective. |
@@ -66,6 +68,8 @@ References:
 | :--- | :---: | :--- |
 | `Targets` | `511/511/511` | 允許應用的目標<br>`1` = Smoker<br>`2` = Boomer<br>`4` = Hunter<br>`8` = Spitter<br>`16` = Jockey<br>`32` = Charger<br>`64` = Witch<br>`128` = Tank<br>`256` = 所有普感<br>`512` = 倖存者<br>將數字相加 |
 | `StartleWitch` | `1` | 如果是 `1` 放置小白炸彈在 Witch 身上會吸引 Witch 的注意 |
+| `ForceInfectedRunAway` | `0` | 如果是 `1` 放置小白炸彈在普感身上會讓他跑走 |
+| `AllowThrowAttach` | `0` | 如果是 `1` 允許用丟的附著小白炸彈 |
 | `IgniteTimes`<br>`VomitTimes` | `5`<br>`5` | 火/膽 能夠點燃/上嘔吐物的次數<br>※膽汁效果對 CI 與 Witch 固定為無限 |
 | `IgniteDuration`<br>`VomitDuration` | `5.0`<br>`5.0` | 火/膽 點燃/上嘔吐物的效果時間 (秒) |
 | `ShoveOnly` | `1` | 如果 `1` 忽略 `Button` 且使用推並碰觸到目標才能應用效果<br><br>※`HoldButton` 始終有效 |
