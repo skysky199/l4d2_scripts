@@ -1,0 +1,36 @@
+"Games"
+{
+	"left4dead2"
+	{
+		"MemPatches"
+		{
+			"skip_GiveTarget"
+			{
+				"signature"		"CBaseBeltItem::SecondaryAttack"
+				"linux"
+				{
+					"offset"	"92"
+					"verify"	"\x8b\x15\xdc\xb7\xfa"
+					"patch"		"\xe9\x87\x00\x00\x00"
+				}
+				"windows"
+				{
+					"offset"	"71"
+					"verify"	"\x74\x09"
+					"patch"		"\x90\x90"
+				}
+			}
+		}
+		
+		"Signatures"
+		{
+			"CBaseBeltItem::SecondaryAttack"
+			{
+				"library"	"server"
+				"linux"		"@_ZN13CBaseBeltItem15SecondaryAttackEv"
+				"windows"	"\x53\x56\x8b\xd9\xe8\x2A\x2A\x2A\x2A\x8b\xf0\x85\xf6\x0f\x84\xb1\x00\x00\x00\x8b\x06\x8b\x90\x68\x01\x00\x00\x8b\xce\xff\xd2\x84\xc0\x0f\x84\x9d\x00\x00\x00"
+				// 53 56 8b d9 e8 ? ? ? ? 8b f0 85 f6 0f 84 b1 00 00 00 8b 06 8b 90 68 01 00 00 8b ce ff d2 84 c0 0f 84 9d 00 00 00
+			}
+		}
+	}
+}
