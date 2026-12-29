@@ -7,7 +7,7 @@
 ## English
 
 Disable the native pill/adrenaline shove-giving mechanic.  
-Tested on: SourceMod 1.12.0.7260.
+Tested on: SourceMod 1.12.0.7260.  
 ※Since I don't have a Linux machine, I can't verify whether it works. 
 
 ### Requirements
@@ -19,7 +19,7 @@ Tested on: SourceMod 1.12.0.7260.
 ## 中文
 
 禁用原生的止痛藥/腎上腺素用推可給予的機制  
-測試版本: SourceMod 1.12.0.7260
+測試版本: SourceMod 1.12.0.7260  
 ※因為我沒有Linux設備 所以我不知道有沒有效  
 
 ### 需求
