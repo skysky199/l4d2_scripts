@@ -1,4 +1,4 @@
-# Left 4 Dead 2 Scripts
+# Left 4 Dead 2 Plugins
 
 English | [中文](README_zh-TW.md)
 
