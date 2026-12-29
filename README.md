@@ -7,4 +7,5 @@ Left 4 Dead 2 (L4D2) SourceMod plugins.
 | Plugin | Overview |
 | --- | --- |
 | [disable_give_pills](disable_give_pills) | Disable the native pill/adrenaline shove-giving mechanic. |
+| [fast_actions](fast_actions) | Plugin version of [Fast Actions in Safe and Finale Area](../main/FastActions). |
 | [idle_reload_fix](idle_reload_fix) | Plugin version of [Idle Reload Fix](../main/IdleReloadFix). |
