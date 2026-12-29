@@ -18,7 +18,7 @@ public Plugin myinfo =
 
 #define MAXENTITIES 2048
 
-int g_iWitchAttackTargetRef[MAXENTITIES+1];
+int g_iWitchAttackTargetRef[MAXENTITIES];
 
 public void OnPluginStart()
 {
@@ -82,7 +82,7 @@ void Event_Player_Death(Event event, const char[] name, bool dontBroadcast)
 	if(0 < client <= MaxClients && IsClientInGame(client) && GetClientTeam(client) == 2)
 	{
 		int client_ref = EntIndexToEntRef(client);
-		for(int i = 0; i <= MAXENTITIES; i++)
+		for(int i = 0; i < MAXENTITIES; i++)
 		{
 			if(g_iWitchAttackTargetRef[i] == client_ref)
 			{
@@ -99,7 +99,7 @@ void Event_Bot_Player_Replace(Event event, const char[] name, bool dontBroadcast
 	{
 		int client_ref = EntIndexToEntRef(client);
 		int health;
-		for(int i = 0; i <= MAXENTITIES; i++)
+		for(int i = 0; i < MAXENTITIES; i++)
 		{
 			if(g_iWitchAttackTargetRef[i] == client_ref)
 			{
