@@ -9,3 +9,4 @@ Left 4 Dead 2 (L4D2) 的 SourceMod 插件
 | [disable_give_pills](disable_give_pills) | 禁用原生的止痛藥/腎上腺素用推可給予的機制 |
 | [fast_actions](fast_actions) | [Fast Actions in Safe and Finale Area](../main/FastActions) 的插件版本 |
 | [idle_reload_fix](idle_reload_fix) | [Idle Reload Fix](../main/IdleReloadFix) 的插件版本 |
+| [idle_witch_retreat_fix](idle_witch_retreat_fix) | [Idle Witch Retreat Fix](../main/IdleWitchRetreatFix) 的插件版本 |
