@@ -1,1 +1,0 @@
-IncludeScript("StaggerInfectedAfterHurt.nut")

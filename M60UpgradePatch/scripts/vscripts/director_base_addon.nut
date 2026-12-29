@@ -1,1 +1,0 @@
-IncludeScript("M60UpgradePatch")

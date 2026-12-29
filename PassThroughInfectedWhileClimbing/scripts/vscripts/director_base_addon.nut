@@ -1,1 +1,0 @@
-IncludeScript("PassThroughInfectedWhileClimbing")
