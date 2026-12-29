@@ -1,6 +1,6 @@
 # Left 4 Dead 2 Plugins
 
-English | [中文](README_zh-TW.md)
+[English](README.md) | 中文
 
 Left 4 Dead 2 (L4D2) 的 SourceMod 插件
 
