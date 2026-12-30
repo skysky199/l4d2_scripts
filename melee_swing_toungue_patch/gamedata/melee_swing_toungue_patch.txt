@@ -1,0 +1,99 @@
+"Games"
+{
+	"left4dead2"
+	{
+		"MemPatches"
+		{
+			"skip_IsTongueVictim"
+			{
+				"signature"		"CTerrorMeleeWeapon::PrimaryAttack"
+				"linux"
+				{
+					"offset"	"72"
+					"verify"	"\x74\x66"
+					"patch"		"\x90\x90"
+				}
+				"windows"
+				{
+					"offset"	"65"
+					"verify"	"\x0f\x85\xa6\x00\x00\x00"
+					"patch"		"\x90\x90\x90\x90\x90\x90"
+				}
+			}
+		}
+		"Functions"
+		{
+			"CTerrorMeleeWeapon::TestMeleeSwingCollision"
+			{
+				"signature"		"CTerrorMeleeWeapon::TestMeleeSwingCollision"
+				"callconv"		"thiscall"
+				"return"		"bool"
+				"this"			"entity"
+				"arguments"
+				{
+					"vecSwing"
+					{
+						"type"		"vectorptr"
+					}
+				}
+			}
+			
+			"CTongue::OnTongueShot"
+			{
+				"signature"		"CTongue::OnTongueShot"
+				"callconv"		"thiscall"
+				"return"		"void"
+				"this"			"entity"
+				"arguments"
+				{
+					"shooter"
+					{
+						"type"		"int"
+					}
+					"damage"
+					{
+						"type"		"float"
+					}
+					"damage_type"
+					{
+						"type"		"int"
+					}
+					"pos"
+					{
+						"type"		"vectorptr"
+					}
+					"bulletDir"
+					{
+						"type"		"vectorptr"
+					}
+				}
+			}
+		}
+		"Signatures"
+		{
+			"CTerrorMeleeWeapon::PrimaryAttack"
+			{
+				"library"	"server"
+				"linux"		"@_ZN18CTerrorMeleeWeapon13PrimaryAttackEv"
+				"windows"	"\x56\x57\x8b\xf1\xe8\x2A\x2A\x2A\x2A\x8b\xf8\x85\xff\x0f\x84\xda\x00\x00\x00"
+				// 56 57 8b f1 e8 ? ? ? ? 8b f8 85 ff 0f 84 da 00 00 00
+			}
+			
+			"CTerrorMeleeWeapon::TestMeleeSwingCollision"
+			{
+				"library"	"server"
+				"linux"		"@_ZN18CTerrorMeleeWeapon23TestMeleeSwingCollisionERK6Vector"
+				"windows"	"\x53\x8b\xdc\x83\xec\x08\x83\xe4\xf0\x83\xc4\x04\x55\x8b\x6b\x04\x89\x6c\x24\x04\x8b\xec\x81\xec\x48\x02\x00\x00\xa1\x2A\x2A\x2A\x2A\x33\xc5\x89\x45\xfc\x56\x8b\x73\x08\x57\x89\x4d\x98\xe8\x2A\x2A\x2A\x2A\x8b\xf8\x85\xff\x0f\x84\x2A\x2A\x2A\x2A\x8b\x45\x98\x8b\x88\xdc\x17\x00\x00\x51"
+				// 53 8b dc 83 ec 08 83 e4 f0 83 c4 04 55 8b 6b 04 89 6c 24 04 8b ec 81 ec 48 02 00 00 a1 ? ? ? ? 33 c5 89 45 fc 56 8b 73 08 57 89 4d 98 e8 ? ? ? ? 8b f8 85 ff 0f 84 ? ? ? ? 8b 45 98 8b 88 dc 17 00 00 51
+			}
+			
+			"CTongue::OnTongueShot"
+			{
+				"library"	"server"
+				"linux"		"@_ZN7CTongue12OnTongueShotEP13CTerrorPlayerfjRK6VectorS4_"
+				"windows"	"\x55\x8b\xec\x83\xec\x14\x53\x8b\xd9\x8b\x83\x38\x04\x00\x00\x56\x83\xce\xff\x57\x89\x5d\xfc\x3b\xc6\x0f\x84\x2A\x2A\x2A\x2A\x8b\x15\x2A\x2A\x2A\x2A\x8b\xc8\x81\xe1\xff\x0f\x00\x00"
+				//55 8b ec 83 ec 14 53 8b d9 8b 83 38 04 00 00 56 83 ce ff 57 89 5d fc 3b c6 0f 84 ? ? ? ? 8b 15 ? ? ? ? 8b c8 81 e1 ff 0f 00 00
+			}
+		}
+	}
+}

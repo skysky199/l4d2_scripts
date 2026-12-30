@@ -1,0 +1,35 @@
+"Games"
+{
+	"left4dead2"
+	{
+		"MemPatches"
+		{
+			"skip_IsTongueVictim"
+			{
+				"signature"		"CTerrorMeleeWeapon::SecondaryAttack"
+				"linux"
+				{
+					"offset"	"84"
+					"verify"	"\x0f\x84\xde\x00\x00\x00"
+					"patch"		"\x90\x90\x90\x90\x90\x90"
+				}
+				"windows"
+				{
+					"offset"	"48"
+					"verify"	"\x0f\x85\xaa\x00\x00\x00"
+					"patch"		"\x90\x90\x90\x90\x90\x90"
+				}
+			}
+		}
+		"Signatures"
+		{
+			"CTerrorMeleeWeapon::SecondaryAttack"
+			{
+				"library"	"server"
+				"linux"		"@_ZN18CTerrorMeleeWeapon15SecondaryAttackEv"
+				"windows"	"\x56\x57\x8b\xf1\xe8\x2A\x2A\x2A\x2A\x8b\xf8\x85\xff\x0f\x84\xcd\x00\x00\x00\x8b\x06\x8b\x90\x7c\x06"
+				// 56 57 8b f1 e8 ? ? ? ? 8b f8 85 ff 0f 84 cd 00 00 00 8b 06 8b 90 7c 06
+			}
+		}
+	}
+}
