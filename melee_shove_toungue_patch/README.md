@@ -17,7 +17,7 @@ Allow you to shove while being grabbed by smoker when holding a melee weapon.
 
 ## 中文
 
-被Smoker用舌頭抓住時 如果拿著近戰武器 可以使用推
+被Smoker用舌頭抓住時 如果拿著近戰武器 可以使用推  
 ※因為我沒有Linux設備 所以無法驗證有效性 
 
 ### 需求
