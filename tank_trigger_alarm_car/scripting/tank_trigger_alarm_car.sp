@@ -52,6 +52,10 @@ public void OnPluginStart()
 			SetFailState("Failed to enable MemoryPatch: skip_AlarmBrokenByTank");
 		}
 	}
+	else
+	{
+		delete gd;
+	}
 }
 
 public void OnEntityCreated(int entity, const char[] classname)
