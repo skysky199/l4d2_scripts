@@ -13,3 +13,4 @@ Left 4 Dead 2 (L4D2) SourceMod plugins.
 | [melee_shove_toungue_patch](melee_shove_toungue_patch) | Allow you to shove while being grabbed by smoker when holding a melee weapon. |
 | [melee_swing_toungue_patch](melee_swing_toungue_patch) | Allow you to swing melee weapon while being grabbed by smoker. |
 | [smartlook_patch](smartlook_patch) | Remove the cooldown of smartlook (vocalize command). |
+| [tank_trigger_alarm_car](tank_trigger_alarm_car) | Plugin version of [Tank Trigger Alarm Car](../main/TankTriggerAlarmCar). |
