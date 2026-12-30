@@ -1,0 +1,36 @@
+"Games"
+{
+	"left4dead2"
+	{
+		"MemPatches"
+		{
+			"skip_CooldownTime"
+			{
+				"signature"	"CTerrorPlayer::ClientCommand"
+				"linux"
+				{
+					"offset"	"12562"
+					"verify"	"\x0f\x87\x4f\xcf\xff\xff"
+					"patch"		"\x90\x90\x90\x90\x90\x90"
+				}
+				"windows"
+				{
+					"offset"	"9694"
+					"verify"	"\x0f\x87\x00\x06\x00\x00"
+					"patch"		"\x90\x90\x90\x90\x90\x90"
+				}
+			}
+		}
+		
+		"Signatures"
+		{
+			"CTerrorPlayer::ClientCommand"
+			{
+				"library"	"server"
+				"linux"		"@_ZN13CTerrorPlayer13ClientCommandERK8CCommand"
+				"windows"	"\x55\x8b\xec\x81\xec\x84\x02\x00\x00\xa1\x2A\x2A\x2A\x2A\x33\xc5\x89\x45\xfc\x53\x8b\x5d\x08\x83\x3b\x00\x56\x57\x8b\xf1\x89\x9d\xf4\xfd\xff\xff\xbf\x2A\x2A\x2A\x2A"
+				// 55 8b ec 81 ec 84 02 00 00 a1 ? ? ? ? 33 c5 89 45 fc 53 8b 5d 08 83 3b 00 56 57 8b f1 89 9d f4 fd ff ff bf ? ? ? ?
+			}
+		}
+	}
+}
