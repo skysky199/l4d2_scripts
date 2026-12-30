@@ -17,7 +17,7 @@
 Dissolves the witch, common or special infected when killed.
 
 Plugin version: [[L4D & L4D2] Dissolve Infected](https://forums.alliedmods.net/showthread.php?t=306789)  
-※With a slight modification to the original, and all clients need to install the [texture fix](../../misc/DissolveMissingTextures), otherwise, black and purple blocks will appear.  
+※With a slight modification to the original, ~and all clients need to install the [texture fix](../../misc/DissolveMissingTextures), otherwise, black and purple blocks will appear.~ As long as DissolveTime is 0.3 seconds or less, the black and purple blocks won't appear.  
 If you don’t want the hassle, don’t want special effects, or don’t know how to use plugins, you can use [Ragdoll Fader](../../main/RagdollFader) instead.
 
 ### Setting file
@@ -47,7 +47,7 @@ Path: `\ems\dissolveinfected\settings.tbl`
 Witch/普感/特感死亡後 ~~驅魔~~消散掉
 
 插件版: [[L4D & L4D2] Dissolve Infected](https://forums.alliedmods.net/showthread.php?t=306789)  
-※微改 並且所有客戶端都需要裝[材質修復](../../misc/DissolveMissingTextures) 否則會出現黑紫格子  
+※微改 ~並且所有客戶端都需要裝[材質修復](../../misc/DissolveMissingTextures) 否則會出現黑紫格子~ 只要 DissolveTime 不大於0.3秒就不會有紫黑格子  
 如果你不想這麼麻煩/不想要特效/不會用插件 可以用[Ragdoll Fader](../../main/RagdollFader)代替
 
 ### 設定檔
