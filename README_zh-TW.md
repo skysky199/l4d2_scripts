@@ -10,3 +10,5 @@ Left 4 Dead 2 (L4D2) 的 SourceMod 插件
 | [fast_actions](fast_actions) | [Fast Actions in Safe and Finale Area](../main/FastActions) 的插件版本 |
 | [idle_reload_fix](idle_reload_fix) | [Idle Reload Fix](../main/IdleReloadFix) 的插件版本 |
 | [idle_witch_retreat_fix](idle_witch_retreat_fix) | [Idle Witch Retreat Fix](../main/IdleWitchRetreatFix) 的插件版本 |
+| [melee_shove_toungue_patch](melee_shove_toungue_patch) | 被Smoker用舌頭抓住時 如果拿著近戰武器 可以使用推 |
+| [melee_swing_toungue_patch](melee_swing_toungue_patch) | 被Smoker用舌頭抓住時 如果拿著近戰武器 可以攻擊 |

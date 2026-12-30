@@ -10,3 +10,5 @@ Left 4 Dead 2 (L4D2) SourceMod plugins.
 | [fast_actions](fast_actions) | Plugin version of [Fast Actions in Safe and Finale Area](../main/FastActions). |
 | [idle_reload_fix](idle_reload_fix) | Plugin version of [Idle Reload Fix](../main/IdleReloadFix). |
 | [idle_witch_retreat_fix](idle_witch_retreat_fix) | Plugin version of [Idle Witch Retreat Fix](../main/IdleWitchRetreatFix). |
+| [melee_shove_toungue_patch](melee_shove_toungue_patch) | Allow you to shove while being grabbed by smoker when holding a melee weapon. |
+| [melee_swing_toungue_patch](melee_swing_toungue_patch) | Allow you to swing melee weapon while being grabbed by smoker. |
