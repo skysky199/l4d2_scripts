@@ -85,67 +85,27 @@ IncludeScript("EventLib/OnDeath");
 		}
 		
 		if (!(DissolveInfected.Settings.DissolveInfected & 1))
-			delete EventLib.OnDeath.Common.DissolveInfected;
+			delete ::EventLib.OnDeath.Common.DissolveInfected;
 		if (!(DissolveInfected.Settings.DissolveInfected & 2))
-			delete EventLib.OnDeath.Witch.DissolveInfected;
+			delete ::EventLib.OnDeath.Witch.DissolveInfected;
 		if (!(DissolveInfected.Settings.DissolveInfected & 4))
-			delete EventLib.OnDeath.Smoker.DissolveInfected;
+			delete ::EventLib.OnDeath.Smoker.DissolveInfected;
 		if (!(DissolveInfected.Settings.DissolveInfected & 8))
-			delete EventLib.OnDeath.Boomer.DissolveInfected;
+			delete ::EventLib.OnDeath.Boomer.DissolveInfected;
 		if (!(DissolveInfected.Settings.DissolveInfected & 16))
-			delete EventLib.OnDeath.Hunter.DissolveInfected;
+			delete ::EventLib.OnDeath.Hunter.DissolveInfected;
 		if (!(DissolveInfected.Settings.DissolveInfected & 32))
-			delete EventLib.OnDeath.Spitter.DissolveInfected;
+			delete ::EventLib.OnDeath.Spitter.DissolveInfected;
 		if (!(DissolveInfected.Settings.DissolveInfected & 64))
-			delete EventLib.OnDeath.Jockey.DissolveInfected;
+			delete ::EventLib.OnDeath.Jockey.DissolveInfected;
 		if (!(DissolveInfected.Settings.DissolveInfected & 128))
-			delete EventLib.OnDeath.Charger.DissolveInfected;
+			delete ::EventLib.OnDeath.Charger.DissolveInfected;
 		if (!(DissolveInfected.Settings.DissolveInfected & 256))
-			delete EventLib.OnDeath.Tank.DissolveInfected;
+			delete ::EventLib.OnDeath.Tank.DissolveInfected;
 		
 		if (DissolveInfected.Settings.DissolveFader == 1)
 		{
 			delete DissolveInfected.CreateFader;
-			
-			DissolveInfected.DissolveTarget = function(Index, Target, Original, IsPlayer)
-			{
-				local dissolver = SpawnEntityFromTable("env_entity_dissolver", {dissolvetype = 2, magnitude = 1});
-				if(!dissolver)
-					return;
-				
-				local time = DissolveInfected.Settings.DissolveTime;
-				if(DissolveInfected.Settings.DissolveTimeMin && DissolveInfected.Settings.DissolveTimeMax)
-					time = RandomFloat(DissolveInfected.Settings.DissolveTimeMin, DissolveInfected.Settings.DissolveTimeMax);
-				
-				if(!IsPlayer)
-				{
-					//Prevent common infected from crashing the server when taking damage from the dissolver.
-					//Maybe no need for VScript ver., but just in case.
-					NetProps.SetPropInt(Original, "m_takedamage", 0);
-					
-					DoEntFire("!self", "Kill", "", 2.5, null, Original);
-				}
-				
-				//No need, since all textures are patched.
-				//NetProps.SetPropFloat(dissolver, "m_flFadeOutStart", 0.0);//Fixes broken particles
-				
-				DissolveInfected.Dissolvers[Index] = dissolver;
-				
-				DoEntFire("!self", "Dissolve", "!activator", 0.0, Target, dissolver);
-				DoEntFire("!self", "Kill", "", 0.1, null, dissolver);
-				DoEntFire("!self", "Kill", "", time, null, Target);
-				
-				local ent = SpawnEntityFromTable("func_ragdoll_fader", {})
-				if(ent)
-				{
-					ent.SetOrigin(Original.GetOrigin());
-					NetProps.SetPropVector(ent, "m_Collision.m_vecMaxs", Vector(50.0, 50.0, 50.0));
-					NetProps.SetPropVector(ent, "m_Collision.m_vecMins", Vector(-50.0, -50.0, -50.0));
-					NetProps.SetPropInt(ent, "m_Collision.m_nSolidType", 2);
-					
-					DoEntFire("!self", "Kill", "", 0.1, null, ent);
-				}
-			}
 		}
 		else
 		{
@@ -153,38 +113,6 @@ IncludeScript("EventLib/OnDeath");
 		}
 		
 		delete LoadSettings;
-	}
-	
-	PrecacheTextures = function(player = null)
-	{
-		local textures = 
-		[
-			"sprites/blueglow1.vmt",
-			"effects/combinemuzzle1_nocull.vmt",
-			"effects/combinemuzzle2.vmt",
-			"effects/combinemuzzle2_nocull.vmt",
-			"effects/fire_embers3.vmt",
-			"effects/spark.vmt",
-			"effects/tesla_glow_noz.vmt"
-		];
-		
-		if(player)
-		{
-			foreach(i, tex in textures)
-			{
-				player.PrecacheModel(tex);
-			}
-		}
-		else
-		{
-			local players = HelperLib.GetHumans();
-			
-			foreach(i, tex in textures)
-			{
-				foreach(player in players)
-					player.PrecacheModel(tex);
-			}
-		}
 	}
 	
 	Dissolvers = array(25, null) //MAX_DISSOLVE = 25
@@ -206,7 +134,7 @@ IncludeScript("EventLib/OnDeath");
 	
 	HasChance = function()
 	{
-		return (RandomInt(1, 100) <= DissolveInfected.Settings.DissolveChance);
+		return (RandomInt(1, 100) <= this.Settings.DissolveChance);
 	}
 	
 	AttachFakeRagdoll = function(target)
@@ -223,7 +151,7 @@ IncludeScript("EventLib/OnDeath");
 	
 	GetDissolveIndex = function()
 	{
-		foreach(i, ent in DissolveInfected.Dissolvers)
+		foreach(i, ent in this.Dissolvers)
 		{
 			if(!ent)
 				return i;
@@ -233,15 +161,20 @@ IncludeScript("EventLib/OnDeath");
 		return -1;
 	}
 	
-	DissolveTarget = function(Index, Target, Original, IsPlayer)
+	DissolveTarget = function(Index, TargetRagdoll, Original, IsPlayer)
 	{
-		local dissolver = SpawnEntityFromTable("env_entity_dissolver", {dissolvetype = 2, magnitude = 1});
+		local dissolver = SpawnEntityFromTable("env_entity_dissolver", {});
 		if(!dissolver)
 			return;
 		
-		local time = DissolveInfected.Settings.DissolveTime;
-		if(DissolveInfected.Settings.DissolveTimeMin && DissolveInfected.Settings.DissolveTimeMax)
-			time = RandomFloat(DissolveInfected.Settings.DissolveTimeMin, DissolveInfected.Settings.DissolveTimeMax);
+		local time;
+		if(this.Settings.DissolveTimeMin && this.Settings.DissolveTimeMax)
+			time = RandomFloat(this.Settings.DissolveTimeMin, this.Settings.DissolveTimeMax);
+		else
+			time = this.Settings.DissolveTime;
+		
+		if(time < 0.0)
+			time = 0.0;
 		
 		if(!IsPlayer)
 		{
@@ -252,14 +185,25 @@ IncludeScript("EventLib/OnDeath");
 			DoEntFire("!self", "Kill", "", 2.5, null, Original);
 		}
 		
-		//No need, since all textures are patched.
-		//NetProps.SetPropFloat(dissolver, "m_flFadeOutStart", 0.0);//Fixes broken particles
+		this.Dissolvers[Index] = dissolver.weakref();
 		
-		DissolveInfected.Dissolvers[Index] = dissolver;
-		
-		DoEntFire("!self", "Dissolve", "!activator", 0.0, Target, dissolver);
+		DoEntFire("!self", "Dissolve", "!activator", 0.0, TargetRagdoll, dissolver);
 		DoEntFire("!self", "Kill", "", 0.1, null, dissolver);
-		DoEntFire("!self", "Kill", "", time, null, Target);
+		DoEntFire("!self", "Kill", "", time, null, TargetRagdoll);
+		
+		if(this.Settings.DissolveFader == 1)
+		{
+			local ent = SpawnEntityFromTable("func_ragdoll_fader", {})
+			if(ent)
+			{
+				ent.SetOrigin(Original.GetOrigin());
+				NetProps.SetPropVector(ent, "m_Collision.m_vecMaxs", Vector(50.0, 50.0, 50.0));
+				NetProps.SetPropVector(ent, "m_Collision.m_vecMins", Vector(-50.0, -50.0, -50.0));
+				NetProps.SetPropInt(ent, "m_Collision.m_nSolidType", 2);
+				
+				DoEntFire("!self", "Kill", "", 0.1, null, ent);
+			}
+		}
 	}
 }
 
@@ -269,109 +213,75 @@ IncludeScript("EventLib/OnDeath");
 	{
 		DissolveInfected.LoadSettings();
 		
-		if(IsModelPrecached("sprites/blueglow1.vmt"))
-			PrecacheModel("sprites/blueglow1.vmt");
-		if(IsModelPrecached("effects/spark.vmt"))
-			PrecacheModel("effects/spark.vmt");
-			
-		if(DissolveInfected.Settings.DissolveFader == 0)
-			DoEntFire("!self", "RunScriptCode", "DirectorScript.DissolveInfected.CreateFader()", 2.0, null, Entities.First());
+		local textures = 
+		[
+			"sprites/blueglow1.vmt",
+			"effects/combinemuzzle1_nocull.vmt",
+			"effects/combinemuzzle2.vmt",
+			"effects/combinemuzzle2_nocull.vmt",
+			"effects/fire_embers3.vmt",
+			"effects/spark.vmt",
+			"effects/tesla_glow_noz.vmt"
+		];
+		foreach(i, texture in textures)
+		{
+			if(!IsModelPrecached(texture))
+				PrecacheModel(texture);
+		}
 		
-		DoEntFire("!self", "RunScriptCode", "DirectorScript.DissolveInfected.PrecacheTextures()", 0.5, null, Entities.First());
+		if(DissolveInfected.Settings.DissolveFader == 0)
+			DoEntFire("!self", "RunScriptCode", "::DissolveInfected.CreateFader()", 2.0, null, Entities.First());
 		
 		DissolveInfectedEvents.OnGameEvent_round_start_post_nav = function (params){};
-	}
-	
-	OnGameEvent_player_spawn = function (params)
-	{
-		if(!("LoadSettings" in DissolveInfected) && DissolveInfected.Settings.DissolveFader == 0)
-			DoEntFire("!self", "RunScriptCode", "DirectorScript.DissolveInfected.CreateFader()", 2.0, null, Entities.First());
-		
-		DissolveInfectedEvents.OnGameEvent_player_spawn = function (params){};
-	}
-	
-	OnGameEvent_player_team = function (params)
-	{
-		if(params.isbot || params.disconnect)
-			return;
-		
-		local Player = GetPlayerFromUserID(params.userid);
-		if(Player)
-			DoEntFire("!self", "RunScriptCode", "DirectorScript.DissolveInfected.PrecacheTextures(self)", 0.01, null, Player);
-	}
-	
-	OnGameEvent_round_end = function (params)
-	{
-		local ent = Entities.FindByName(null, "RagdollFader");
-		if(ent)
-			ent.Kill();
-	}
-	OnGameEvent_map_transition = function (params)
-	{
-		DissolveInfectedEvents.OnGameEvent_round_end({});
-	}
-	OnGameEvent_mission_lost = function (params)
-	{
-		DissolveInfectedEvents.OnGameEvent_round_end({});
-	}
-	OnGameEvent_finale_vehicle_leaving = function (params)
-	{
-		DissolveInfectedEvents.OnGameEvent_round_end({});
 	}
 }
 
 __CollectEventCallbacks(::DissolveInfectedEvents, "OnGameEvent_", "GameEventCallbacks", ::RegisterScriptGameEventListener);
 
-
-function EventLib::OnDeath::Smoker::DissolveInfected (Victim, VictimID, AttackerPlayer, AttackerEntity, AttackerID, Damage, DamageType, HitGroup)
+::EventLib.OnDeath.Smoker.DissolveInfected <- function(Victim, VictimID, AttackerPlayer, AttackerEntity, AttackerID, Damage, DamageType, HitGroup)
 {
-	if(DissolveInfected.HasChance())
+	if(this.HasChance())
 	{
-		local Index = DissolveInfected.GetDissolveIndex();
-		
+		local Index = this.GetDissolveIndex();
 		if(Index == -1)
 			return;
 		
-		local fake = DissolveInfected.AttachFakeRagdoll(Victim);
-		
+		local fake = this.AttachFakeRagdoll(Victim);
 		if(!fake)
 			return;
 		
-		HelperLib.SetRenderMode(fake, RENDER_NONE);
+		::HelperLib.SetRenderMode(fake, RENDER_NONE);
 		
-		DissolveInfected.DissolveTarget(Index, fake, Victim, true);
+		this.DissolveTarget(Index, fake, Victim, true);
 	}
-}
+}.bindenv(::DissolveInfected)
 
-EventLib.OnDeath.Boomer.DissolveInfected <- EventLib.OnDeath.Smoker.DissolveInfected;
-EventLib.OnDeath.Hunter.DissolveInfected <- EventLib.OnDeath.Smoker.DissolveInfected;
-EventLib.OnDeath.Spitter.DissolveInfected <- EventLib.OnDeath.Smoker.DissolveInfected;
-EventLib.OnDeath.Jockey.DissolveInfected <- EventLib.OnDeath.Smoker.DissolveInfected;
-EventLib.OnDeath.Charger.DissolveInfected <- EventLib.OnDeath.Smoker.DissolveInfected;
-EventLib.OnDeath.Tank.DissolveInfected <- EventLib.OnDeath.Smoker.DissolveInfected;
+::EventLib.OnDeath.Boomer.DissolveInfected <- ::EventLib.OnDeath.Smoker.DissolveInfected;
+::EventLib.OnDeath.Hunter.DissolveInfected <- ::EventLib.OnDeath.Smoker.DissolveInfected;
+::EventLib.OnDeath.Spitter.DissolveInfected <- ::EventLib.OnDeath.Smoker.DissolveInfected;
+::EventLib.OnDeath.Jockey.DissolveInfected <- ::EventLib.OnDeath.Smoker.DissolveInfected;
+::EventLib.OnDeath.Charger.DissolveInfected <- ::EventLib.OnDeath.Smoker.DissolveInfected;
+::EventLib.OnDeath.Tank.DissolveInfected <- ::EventLib.OnDeath.Smoker.DissolveInfected;
 
-function EventLib::OnDeath::Witch::DissolveInfected (Victim, VictimID, AttackerPlayer, AttackerEntity, AttackerID, Damage, DamageType, HitGroup)
+::EventLib.OnDeath.Witch.DissolveInfected <- function(Victim, VictimID, AttackerPlayer, AttackerEntity, AttackerID, Damage, DamageType, HitGroup)
 {
-	if(DissolveInfected.HasChance())
+	if(this.HasChance())
 	{
-		local Index = DissolveInfected.GetDissolveIndex();
-		
+		local Index = this.GetDissolveIndex();
 		if(Index == -1)
 			return;
 		
-		local fake = DissolveInfected.AttachFakeRagdoll(Victim);
-		
+		local fake = this.AttachFakeRagdoll(Victim);
 		if(!fake)
 			return;
 		
-		HelperLib.SetRenderFX(Victim, RENDERFX_FADE_FAST);
-		HelperLib.SetRenderMode(fake, RENDER_NONE);
+		::HelperLib.SetRenderFX(Victim, RENDERFX_FADE_FAST);
+		::HelperLib.SetRenderMode(fake, RENDER_NONE);
 		
 		Victim.TakeDamage(1.0, DMG_BLAST, null);//Trick taht makes the infected become ragdolls quickly.
 		
-		DissolveInfected.DissolveTarget(Index, fake, Victim, false);
+		this.DissolveTarget(Index, fake, Victim, false);
 	}
-}
+}.bindenv(::DissolveInfected)
 
-EventLib.OnDeath.Common.DissolveInfected <- EventLib.OnDeath.Witch.DissolveInfected;
-
+::EventLib.OnDeath.Common.DissolveInfected <- ::EventLib.OnDeath.Witch.DissolveInfected;
