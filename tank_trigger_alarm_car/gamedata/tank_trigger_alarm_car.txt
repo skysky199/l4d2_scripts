@@ -1,0 +1,45 @@
+"Games"
+{
+	"left4dead2"
+	{
+		"MemPatches"
+		{
+			"skip_AlarmBrokenByTank"
+			{
+				"signature"		"CCarProp::OnTakeDamage"
+				"linux"
+				{
+					"offset"	"165"
+					"verify"	"\xc6\x86\x10\x17\x00\x00\x01"
+					"patch"		"\xe9\x8f\xff\xff\xff\x90\x90"
+				}
+				"windows"
+				{
+					"offset"	"116"
+					"verify"	"\xc6\x87\x08\x17\x00\x00\x01\xe8\xf0\x46\xff\xff"
+					"patch"		"\xe9\x07\x00\x00\x00\x90\x90\x90\x90\x90\x90\x90"
+				}
+			}
+			"skip_AlarmBrokenByTank_1"//Listen Server?
+			{
+				"signature"		"CCarProp::OnTakeDamage"
+				"windows"
+				{
+					"offset"	"116"
+					"verify"	"\xc6\x87\x08\x17\x00\x00\x01\xe8\xd0\x46\xff\xff"
+					"patch"		"\xe9\x07\x00\x00\x00\x90\x90\x90\x90\x90\x90\x90"
+				}
+			}
+		}
+		"Signatures"
+		{
+			"CCarProp::OnTakeDamage"
+			{
+				"library"	"server"
+				"linux"		"@_ZN8CCarProp12OnTakeDamageERK15CTakeDamageInfo"
+				"windows"	"\x55\x8b\xec\x53\x8b\x5d\x08\x8b\x43\x34\x57\x8b\xf9\x83\xf8\xff\x0f\x84\x8e\x00\x00\x00\x8b\x15"
+				// 55 8b ec 53 8b 5d 08 8b 43 34 57 8b f9 83 f8 ff 0f 84 8e 00 00 00 8b 15
+			}
+		}
+	}
+}
