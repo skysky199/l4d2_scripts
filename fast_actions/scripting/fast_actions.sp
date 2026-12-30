@@ -10,7 +10,7 @@ public Plugin myinfo =
 	name = "fast_actions",
 	author = "skysky199 (STEAM_1:0:56199937)",
 	description = "Fast Actions in Safe and Finale Area (https://steamcommunity.com/sharedfiles/filedetails/?id=3323821505) plugin ver.",
-	version = "1.0",
+	version = "1.1",
 	url = "https://github.com/skysky199/l4d2_scripts/tree/sourcemod/fast_actions"
 }
 
@@ -192,5 +192,37 @@ public void L4D2_BackpackItem_StartAction_Post(int client, int entity, any type)
 		{
 			L4D_StopReviveAction(client);
 		}
+	}
+}
+
+public void L4D2_BackpackItem_StartAction_PostHandled(int client, int entity, any type)
+{
+	if(g_bResetConvar)
+	{
+		switch(type)
+		{
+			case L4D2WeaponId_FirstAidKit:
+			{
+				SetConVarFloat(g_hCvar_first_aid_kit_use_duration, g_flRestoreValue);
+			}
+			case L4D2WeaponId_Defibrillator:
+			{
+				SetConVarFloat(g_hCvar_defibrillator_use_duration, g_flRestoreValue);
+			}
+			case L4D2WeaponId_IncendiaryAmmo, L4D2WeaponId_FragAmmo:
+			{
+				SetConVarFloat(g_hCvar_upgrade_pack_use_duration, g_flRestoreValue);
+			}
+			case L4D2WeaponId_Gascan: 
+			{
+				SetConVarFloat(g_hCvar_gas_can_use_duration, g_flRestoreValue);
+			}
+			case L4D2WeaponId_ColaBottles:
+			{
+				SetConVarFloat(g_hCvar_cola_bottles_use_duration, g_flRestoreValue);
+			}
+		}
+		
+		g_bResetConvar = false;
 	}
 }
