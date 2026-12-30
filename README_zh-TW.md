@@ -12,3 +12,4 @@ Left 4 Dead 2 (L4D2) 的 SourceMod 插件
 | [idle_witch_retreat_fix](idle_witch_retreat_fix) | [Idle Witch Retreat Fix](../main/IdleWitchRetreatFix) 的插件版本 |
 | [melee_shove_toungue_patch](melee_shove_toungue_patch) | 被Smoker用舌頭抓住時 如果拿著近戰武器 可以使用推 |
 | [melee_swing_toungue_patch](melee_swing_toungue_patch) | 被Smoker用舌頭抓住時 如果拿著近戰武器 可以攻擊 |
+| [smartlook_patch](smartlook_patch) | 移除smartlook(語音指令)的冷卻時間 |
