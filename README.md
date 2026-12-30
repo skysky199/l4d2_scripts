@@ -12,3 +12,4 @@ Left 4 Dead 2 (L4D2) SourceMod plugins.
 | [idle_witch_retreat_fix](idle_witch_retreat_fix) | Plugin version of [Idle Witch Retreat Fix](../main/IdleWitchRetreatFix). |
 | [melee_shove_toungue_patch](melee_shove_toungue_patch) | Allow you to shove while being grabbed by smoker when holding a melee weapon. |
 | [melee_swing_toungue_patch](melee_swing_toungue_patch) | Allow you to swing melee weapon while being grabbed by smoker. |
+| [smartlook_patch](smartlook_patch) | Remove the cooldown of smartlook (vocalize command). |
