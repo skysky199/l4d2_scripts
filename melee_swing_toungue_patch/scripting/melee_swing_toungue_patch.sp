@@ -9,12 +9,13 @@ public Plugin myinfo =
 	name = "melee_swing_toungue_patch",
 	author = "skysky199 (STEAM_1:0:56199937)",
 	description = "Allow you to swing melee weapon while being grabbed by smoker.",
-	version = "1.0",
+	version = "1.1",
 	url = "https://github.com/skysky199/l4d2_scripts/tree/sourcemod/melee_swing_toungue_patch"
 }
 
 #define GAMEDATA_FILE "melee_swing_toungue_patch"
 
+DynamicDetour g_hDetourPrimaryAttack;
 DynamicDetour g_hDetourSwingCollision;
 DynamicDetour g_hDetourOnTongueShot;
 
@@ -38,6 +39,7 @@ public void OnPluginStart()
 	}
 	
 	MemoryPatch hPatch = MemoryPatch.CreateFromConf(gd, "skip_IsTongueVictim");
+	g_hDetourPrimaryAttack = DynamicDetour.FromConf(gd, "CTerrorMeleeWeapon::PrimaryAttack");
 	g_hDetourSwingCollision = DynamicDetour.FromConf(gd, "CTerrorMeleeWeapon::TestMeleeSwingCollision");
 	g_hDetourOnTongueShot = DynamicDetour.FromConf(gd, "CTongue::OnTongueShot");
 	delete gd;
@@ -54,6 +56,16 @@ public void OnPluginStart()
 	
 	if(g_bBlockCutTougue)
 	{
+		if(g_hDetourPrimaryAttack == null)
+		{
+			SetFailState("Failed to load detour CTerrorMeleeWeapon::PrimaryAttack");
+		}
+		
+		if(!g_hDetourPrimaryAttack.Enable(Hook_Pre, Detour_PrimaryAttack_Pre))
+		{
+			SetFailState("Failed to enable detour CTerrorMeleeWeapon::PrimaryAttack");
+		}
+		
 		if(g_hDetourSwingCollision == null)
 		{
 			SetFailState("Failed to load detour CTerrorMeleeWeapon::TestMeleeSwingCollision");
@@ -84,6 +96,16 @@ void ConVarChanged_BlockCutTougue(ConVar convar, const char[] oldValue, const ch
 	
 	if(g_bBlockCutTougue)
 	{
+		if(g_hDetourPrimaryAttack == null)
+		{
+			SetFailState("Failed to load detour CTerrorMeleeWeapon::PrimaryAttack");
+		}
+		
+		if(!g_hDetourPrimaryAttack.Enable(Hook_Pre, Detour_PrimaryAttack_Pre))
+		{
+			SetFailState("Failed to enable detour CTerrorMeleeWeapon::PrimaryAttack");
+		}
+		
 		if(g_hDetourSwingCollision == null)
 		{
 			SetFailState("Failed to load detour CTerrorMeleeWeapon::TestMeleeSwingCollision");
@@ -106,6 +128,16 @@ void ConVarChanged_BlockCutTougue(ConVar convar, const char[] oldValue, const ch
 	}
 	else
 	{
+		if(g_hDetourPrimaryAttack == null)
+		{
+			SetFailState("Failed to load detour CTerrorMeleeWeapon::PrimaryAttack");
+		}
+		
+		if(!g_hDetourPrimaryAttack.Disable(Hook_Pre, Detour_PrimaryAttack_Pre))
+		{
+			SetFailState("Failed to disable detour CTerrorMeleeWeapon::PrimaryAttack");
+		}
+		
 		if(g_hDetourSwingCollision == null)
 		{
 			SetFailState("Failed to load detour CTerrorMeleeWeapon::TestMeleeSwingCollision");
@@ -128,7 +160,26 @@ void ConVarChanged_BlockCutTougue(ConVar convar, const char[] oldValue, const ch
 	}
 }
 
-int g_iTongueAttacker[MAXPLAYERS];
+float g_flPrimaryAttackStartTime[MAXPLAYERS+1];
+int g_iTongueAttacker;
+
+//pThis = weapon_melee
+MRESReturn Detour_PrimaryAttack_Pre(int pThis, DHookReturn hReturn, DHookParam hParams)
+{
+	if(pThis <= MaxClients || !IsValidEntity(pThis))
+	{
+		return MRES_Ignored;
+	}
+
+	int owner = GetEntPropEnt(pThis, Prop_Send, "m_hOwnerEntity");
+	if(0 < owner <= MaxClients && IsClientInGame(owner))
+	{
+		g_flPrimaryAttackStartTime[owner] = GetGameTime();
+	}
+
+	return MRES_Ignored;
+}
+
 //pThis = weapon_melee
 MRESReturn Detour_TestMeleeSwingCollision_Pre(int pThis, DHookReturn hReturn, DHookParam hParams)
 {
@@ -140,7 +191,7 @@ MRESReturn Detour_TestMeleeSwingCollision_Pre(int pThis, DHookReturn hReturn, DH
 	int owner = GetEntPropEnt(pThis, Prop_Send, "m_hOwnerEntity");
 	if(0 < owner <= MaxClients && IsClientInGame(owner))
 	{
-		g_iTongueAttacker[owner] = GetEntPropEnt(owner, Prop_Send, "m_tongueOwner");
+		g_iTongueAttacker = GetEntPropEnt(owner, Prop_Send, "m_tongueOwner");
 	}
 
 	return MRES_Ignored;
@@ -148,16 +199,7 @@ MRESReturn Detour_TestMeleeSwingCollision_Pre(int pThis, DHookReturn hReturn, DH
 
 MRESReturn Detour_TestMeleeSwingCollision_Post(int pThis, DHookReturn hReturn, DHookParam hParams)
 {
-	if(pThis <= MaxClients || !IsValidEntity(pThis))
-	{
-		return MRES_Ignored;
-	}
-	
-	int owner = GetEntPropEnt(pThis, Prop_Send, "m_hOwnerEntity");
-	if(0 < owner <= MaxClients && IsClientInGame(owner))
-	{
-		g_iTongueAttacker[owner] = 0;
-	}
+	g_iTongueAttacker = 0;
 	
 	return MRES_Ignored;
 }
@@ -165,7 +207,7 @@ MRESReturn Detour_TestMeleeSwingCollision_Post(int pThis, DHookReturn hReturn, D
 //pThis = ability_tongue
 MRESReturn Detour_OnTongueShot_Pre(int pThis, DHookReturn hReturn, DHookParam hParams)
 {
-	if(pThis <= MaxClients || !IsValidEntity(pThis))
+	if(g_iTongueAttacker <= 0 || pThis <= MaxClients || !IsValidEntity(pThis))
 	{
 		return MRES_Ignored;
 	}
@@ -174,8 +216,12 @@ MRESReturn Detour_OnTongueShot_Pre(int pThis, DHookReturn hReturn, DHookParam hP
 	if(0 < owner <= MaxClients && IsClientInGame(owner))
 	{
 		int victim = GetEntPropEnt(owner, Prop_Send, "m_tongueVictim");
-		if(g_iTongueAttacker[victim] == owner)
-			return MRES_Supercede;
+		if(g_iTongueAttacker == owner)
+		{
+			float GrabStartTime = GetEntPropFloat(victim, Prop_Send, "m_tongueVictimTimer", 0);
+			if(g_flPrimaryAttackStartTime[victim] > GrabStartTime)
+				return MRES_Supercede;
+		}
 	}
 	
 	return MRES_Ignored;

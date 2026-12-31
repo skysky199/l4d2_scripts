@@ -23,6 +23,17 @@
 		}
 		"Functions"
 		{
+			"CTerrorMeleeWeapon::PrimaryAttack"
+			{
+				"signature"		"CTerrorMeleeWeapon::PrimaryAttack"
+				"callconv"		"thiscall"
+				"return"		"void"
+				"this"			"entity"
+				"arguments"
+				{
+				}
+			}
+			
 			"CTerrorMeleeWeapon::TestMeleeSwingCollision"
 			{
 				"signature"		"CTerrorMeleeWeapon::TestMeleeSwingCollision"
