@@ -160,7 +160,7 @@ public void OnActionCreated(BehaviorAction action, int actor, const char[] name)
 
 Action OnWitchRetreated(BehaviorAction action, int actor, float interval, ActionResult result)
 {
-    action.Update = INVALID_FUNCTION;
+	action.Update = INVALID_FUNCTION;
 	
 	int target_ref = g_iWitchAttackTargetRef[actor];
 	if(target_ref == INVALID_ENT_REFERENCE)
@@ -189,5 +189,5 @@ Action OnWitchRetreated(BehaviorAction action, int actor, float interval, Action
 		}
 	}
 	
-    return Plugin_Continue;
+	return Plugin_Continue;
 } 
