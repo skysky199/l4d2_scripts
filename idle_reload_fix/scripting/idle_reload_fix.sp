@@ -67,8 +67,8 @@ void Event_Player_Team(Event event, const char[] name, bool dontBroadcast)
 		return;
 	
 	int client = GetClientOfUserId(event.GetInt("userid"));
-    if(client <= 0)
-        return;
+	if(client <= 0)
+		return;
 	
 	RequestFrame(UnReload, EntIndexToEntRef(client));
 }
