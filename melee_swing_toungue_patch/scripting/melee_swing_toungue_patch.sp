@@ -92,7 +92,7 @@ public void OnPluginStart()
 
 void ConVarChanged_BlockCutTougue(ConVar convar, const char[] oldValue, const char[] newValue)
 {
-    g_bBlockCutTougue = convar.BoolValue;
+	g_bBlockCutTougue = convar.BoolValue;
 	
 	if(g_bBlockCutTougue)
 	{
